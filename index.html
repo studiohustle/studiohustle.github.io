@@ -928,6 +928,10 @@ html body .sheet .lb-hype.sent, html body .lb-hype.sent:disabled { background: #
 /* Build 317: the flight between tours: a full-screen night-blue scene sized like a phone, centred on any screen */
 .flight { position: fixed; inset: 0; z-index: 9500; background: #1E1B33; overflow: hidden; font-family: var(--body); }   /* opaque from its first frame: the new map never shows between the album panel and the flight */
 .flight.off { opacity: 0; transition: opacity .25s; }
+.flight.sky-day { background: linear-gradient(180deg, #A9D8FF 0%, #CBE8F6 50%, #E3F7E6 100%); } .flight.sky-eve { background: linear-gradient(180deg, #C8BDF5 0%, #E9C6EE 45%, #FFD6C4 100%); }   /* Build 333: pastel skies */
+.flight .fl-clouds { position: absolute; inset: 0; } .flight .fl-cl { position: absolute; animation: flCl 9s ease-in-out infinite alternate; } .flight .fl-cl:nth-child(2n) { animation-duration: 12s; animation-direction: alternate-reverse; }
+@keyframes flCl { from { transform: translateX(-10px); } to { transform: translateX(14px); } }
+.flight.sky-day .fl-path path, .flight.sky-eve .fl-path path { filter: drop-shadow(0 2px 0 rgba(90,80,160,.3)); }
 @keyframes flIn { from { opacity: 0; } to { opacity: 1; } }
 .flight .fl-stage { position: absolute; left: 50%; top: 50%; width: 402px; height: 874px; transform-origin: 50% 50%; }
 .flight .fl-b { position: absolute; width: 118px; display: flex; flex-direction: column; align-items: center; gap: 8px; transform-origin: 59px 59px; }
@@ -982,6 +986,11 @@ html body .sheet .lb-hype.sent, html body .lb-hype.sent:disabled { background: #
 .eu-out .fwf { transform-box: fill-box; transform-origin: center; opacity: 0; animation: fwFlash 3.3s ease-out infinite; }
 @keyframes fwFlash { 0%, 16% { transform: scale(.2); opacity: 0; } 18% { opacity: .55; } 30%, 100% { transform: scale(1.2); opacity: 0; } }
 .eu-out .fwp { opacity: 0; animation: fwSpark 3.3s infinite; }
+/* Build 333: Monaco finale motion: sweeping searchlights and yachts drifting across the harbour */
+.eu-out .msl { transform-box: fill-box; transform-origin: 50% 100%; animation: mSweep 6s ease-in-out infinite alternate; }
+@keyframes mSweep { from { transform: rotate(-24deg); } to { transform: rotate(24deg); } }
+.eu-out .myt { animation: mYacht 26s ease-in-out infinite alternate; } .eu-out .myt.b { animation-duration: 34s; animation-direction: alternate-reverse; } .eu-out .myt.c { animation-duration: 21s; animation-delay: -8s; }
+@keyframes mYacht { from { transform: translateX(-18px); } to { transform: translateX(26px); } }
 @keyframes fwSpark { 0%, 16% { transform: translate(0, 0); opacity: 0; animation-timing-function: cubic-bezier(.15, .8, .3, 1); } 17% { opacity: 1; }
   40% { transform: translate(var(--dx), var(--dy)); opacity: 1; animation-timing-function: ease-in; } 62% { opacity: .9; } 70% { opacity: .3; } 76% { opacity: .85; }
   92% { transform: translate(var(--dx), calc(var(--dy) + 30px)); opacity: 0; } 100% { transform: translate(var(--dx), calc(var(--dy) + 30px)); opacity: 0; } }
@@ -1020,6 +1029,7 @@ html body .sheet .lb-hype.sent, html body .lb-hype.sent:disabled { background: #
 .lb-rstep { width: 100%; } .lb-rpick { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; } .lb-rpick .crk { width: auto; } .lb-rpick b { font: 400 16px var(--display); } .lb-rpick small { font: 700 11.5px var(--body); opacity: .7; }
 .lb-lock { display: none; } .sbtn.lk .lb-lock { display: grid; place-items: center; position: absolute; right: -5px; bottom: -5px; width: 20px; height: 20px; border-radius: 50%; background: #5E5980; border: 2px solid #fff; } .side-r .sbtn.lk .lb-lock { right: auto; left: -5px; } .sbtn.lk > svg { opacity: .45; } .sbtn.lk .bang { display: none !important; }
 .lb-lockpop { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 8px 8px 16px; text-align: center; } .lb-lockpop .crk { width: auto; } .lb-lockpop b { font: 400 20px var(--display); } .lb-lockpop p { margin: 0; font: 700 14px var(--body); color: var(--muted); max-width: 280px; }
+.lb-ago { color: var(--muted); } .lb-ago.on { color: #3E8E5A; font-weight: 800; }
 .rk-grid { margin-top: 6px; display: grid; grid-template-columns: 1fr; gap: 10px; padding: 4px 0 12px; }
 .rkc { position: relative; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 14px 12px; border-radius: 16px; background: linear-gradient(#352C66, #2A2452); box-shadow: inset 0 0 0 2px rgba(255,255,255,.08); text-align: center; }
 .rkc.cur { background: linear-gradient(#5B4AA8, #3A2F78); box-shadow: 0 0 0 3px #FFD93D, 0 6px 16px rgba(30,26,51,.3); }
@@ -3478,7 +3488,7 @@ const tourOf = () => (S && S.tour === 'eu') ? 'eu' : 'usa';
 const setTour = () => { LOCATIONS = tourOf() === 'eu' ? EU_LOCS : USA_LOCS; };
 // the tour after an album is set by the album number, so the rotation never drifts: the run for album 11, 13, 15 ... is Europe,
 // 12, 14, 16 ... is the USA. A player already past album 10 when this ships finishes the run they're on, then lands on the right tour.
-const nextTour = albums => albums >= 10 && (albums - 10) % 2 === 0 ? 'eu' : 'usa';
+const nextTour = albums => albums >= 10 && Math.floor((albums - 10) / 2) % 2 === 0 ? 'eu' : 'usa';   // Build 333: two albums on each tour before flying (fewer cutscenes); was every album
 // each tour keeps its own plaques and first-clear gems
 const tourKeys = t => t === 'eu' ? ['clearsEU', 'mapPaidEU'] : ['clears', 'mapPaid'];
 // ===== Build 317: European Tour scenes (temporary art from the approved mockups). Two screens: scenery above, stations below.
@@ -3574,7 +3584,7 @@ const EU_SCENE = {
     <rect x="-390" width="1170" height="${R + 60}" fill="#DDD3C4"/>${stones}
     <rect x="-390" y="0" width="1170" height="26" fill="#ECE5D9"/><path d="M-390 26  H780" stroke="#B9AC98" stroke-width="3"/>
     ${[[8, 60], [100, 56], [234, 56], [322, 60]].map(([x, w]) => `<rect x="${x}" y="6" width="${w}" height="22" rx="4" fill="#E7E2D8" ${sw}/><rect x="${x + 3}" y="2" width="${w - 6}" height="14" rx="7" fill="#5FAE63" stroke="${N}" stroke-width="1.8"/><path d="M${x + 10} 7 q5 -3 10 0 M${x + w - 22} 7 q5 -3 10 0" stroke="#8FD08F" stroke-width="2" fill="none" stroke-linecap="round"/>`).join('')}
-    <rect x="167" y="26" width="56" height="${R - 120}" fill="#8E2F45" stroke="#1B1830" stroke-width="2.6"/><path d="M174 26 V${R - 94} M216 26 V${R - 94}" stroke="#E9C46A" stroke-width="2.4"/>
+    <rect x="167" y="26" width="56" height="${R + 80}" fill="#8E2F45" stroke="#1B1830" stroke-width="2.6"/><path d="M174 26 V${R + 106} M216 26 V${R + 106}" stroke="#E9C46A" stroke-width="2.4"/>
     ${bulbs(82, 66, 308, 66, 30)}
     ${lamp(82)}${lamp(308)}
     
@@ -3895,10 +3905,11 @@ const EU_SCENE = {
     <defs><linearGradient id="mSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0D1030"/><stop offset=".6" stop-color="#1D2258"/><stop offset="1" stop-color="#2E2E66"/></linearGradient></defs>
     <rect x="-390" width="1170" height="${H}" fill="url(#mSky)"/>
     ${[[20, 60], [90, 150], [150, 50], [230, 30], [330, 70], [300, 160], [40, 200], [180, 180], [370, 120]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i % 3 ? 1.5 : 2.3}" fill="#FFF6D6" opacity="${i % 2 ? .7 : 1}"/>`).join('')}
-    ${burst(110, 110, 34, '#FF6FAE', 0)}${burst(286, 90, 28, '#FFD93D', -1.1)}${burst(200, 190, 22, '#6CBCF8', -2.2)}
+    ${burst(110, 110, 34, '#FF6FAE', 0)}${burst(286, 90, 28, '#FFD93D', -1.1)}${burst(200, 190, 22, '#6CBCF8', -2.2)}${burst(40, 230, 26, '#B79CFF', -.6)}${burst(350, 210, 30, '#7FE08A', -1.7)}${burst(160, 60, 20, '#FFF6D6', -2.8)}
+    ${[[120, 0, '#9FD8FF'], [272, -2.6, '#FFE7A0'], [196, -1.3, '#FFB8E0']].map(([x, dl, c]) => `<g transform="translate(${x} ${H * .5})"><path class="msl" d="M-6 0 L-46 ${-H * .5} L46 ${-H * .5} L6 0Z" fill="${c}" opacity=".16" style="animation-delay:${dl}s"/></g>`).join('')}
     <path d="M-390 ${H * .44} Q20 ${H * .34} 110 ${H * .4} Q190 ${H * .33} 270 ${H * .38} Q350 ${H * .32} 470 ${H * .4} V${H * .56} H-80Z" fill="#232A5C"/>
     ${Array.from({ length: 40 }, (_, i) => { const x = -60 + (i * 53) % 520, y = H * .4 + ((i * 37) % 60); return `<rect x="${x}" y="${y}" width="3" height="3" fill="${i % 4 ? '#FFCF7A' : '#FFF6D6'}" opacity=".85"/>`; }).join('')}
-    <rect x="-390" y="${H * .53}" width="1170" height="${H * .05}" fill="#1A2350"/>${yacht(10, H * .55, .8)}${yacht(330, H * .555, .7)}${yacht(70, H * .565, .6)}
+    <rect x="-390" y="${H * .53}" width="1170" height="${H * .05}" fill="#1A2350"/><g class="myt">${yacht(10, H * .55, .8)}</g><g class="myt b">${yacht(330, H * .555, .7)}</g><g class="myt c">${yacht(70, H * .565, .6)}</g>
     <!-- the palace -->
     <rect x="70" y="${H * .52}" width="252" height="${hB - H * .52}" fill="#F3E6CC" ${sw}/>
     <rect x="62" y="${H * .52 - 12}" width="268" height="14" rx="2" fill="#F3E6CC" ${sw}/><path d="M62 ${H * .52 - 5} H330" stroke="${G}" stroke-width="3"/>
@@ -4319,7 +4330,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 332, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 333, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -6071,8 +6082,9 @@ function flightPlay(f, done) {
   if (flightOn) return; flightOn = true;
   const from = f.from === 'eu' ? 'eu' : 'usa', to = f.to === 'eu' ? 'eu' : 'usa';
   const P0 = [146, 636], P1 = [262, 236], d = `M${P0} C110 470 292 400 ${P1}`;   // starts low, climbs to the destination at the top
-  const el = document.createElement('div'); el.className = 'flight'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Flying to ' + TOUR_PLACE[to]);
-  el.innerHTML = `<div class="fl-stage"><div class="fl-b fl-from" style="left:${252 - 59}px;top:${636 - 59}px">${FLIGHT_ART[from]}</div>
+  const el = document.createElement('div'); el.className = 'flight ' + (to === 'eu' ? 'sky-day' : 'sky-eve'); el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Flying to ' + TOUR_PLACE[to]);
+  const flCloud = (x, y, s, o = 1) => `<svg class="fl-cl" style="left:${x}px;top:${y}px;opacity:${o}" width="${120 * s}" height="${56 * s}" viewBox="0 0 120 56" aria-hidden="true"><path d="M18 50 Q2 50 4 36 Q6 24 20 26 Q22 8 42 8 Q56 0 68 12 Q86 6 92 22 Q114 20 116 36 Q118 50 100 50Z" fill="#fff"/></svg>`;
+  el.innerHTML = `<div class="fl-stage"><div class="fl-clouds">${flCloud(10, 120, .9) + flCloud(250, 330, 1.1, .9) + flCloud(-30, 520, 1.2, .85) + flCloud(270, 690, .8) + flCloud(150, 800, .7, .8)}</div><div class="fl-b fl-from" style="left:${252 - 59}px;top:${636 - 59}px">${FLIGHT_ART[from]}</div>
     <div class="fl-b fl-to" style="left:${150 - 59}px;top:${236 - 59}px">${FLIGHT_ART[to]}</div>
     <svg class="fl-path" width="402" height="874" viewBox="0 0 402 874"><path d="${d}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="9 9" stroke-linecap="round"/><circle cx="${P0[0]}" cy="${P0[1]}" r="9" fill="#fff"/><circle cx="${P1[0]}" cy="${P1[1]}" r="9" fill="#fff"/></svg>
     <div class="fl-pl">${FLIGHT_ART.plane}</div></div>`;
@@ -6225,9 +6237,10 @@ const lbMult = L => LB_MULT.filter(([l]) => L >= l).pop()[1];
 // Build 235: label rewards modeled on Eatventure's club track (their 50 levels squeezed into our 30): box stacks that grow,
 // Label Boxes (the only Mythics) every 6 levels, Big Box stacks between them, and gems that climb the higher a label gets
 // Build 304: like Eatventure, a level that raises the label multiplier gives only that; Label Boxes climb 1-2-3-4-5; boosts come in bigger bundles
-const LB_TABLE = { 3: 150, 4: ['small', 12], 6: ['label', 1], 7: ['big', 4], 8: 400, 9: ['frenzy', 2],
-  11: ['big', 2], 12: ['label', 2], 13: ['skip', 3], 14: 800, 16: ['hype', 2], 17: ['big', 2], 18: ['label', 3], 19: ['frenzy', 3],
-  21: 1500, 22: ['skip', 5], 23: ['big', 3], 24: ['label', 4], 26: ['hype', 3], 27: 2500, 28: ['big', 3], 30: ['label', 5] };
+// Build 333: Big Boxes climb 3 → 5 → 7 → 10 → 12 → 15 across the season and Hype Hours are gone (boxes, gems and the multiplier are the draw)
+const LB_TABLE = { 3: 150, 4: ['small', 12], 6: ['label', 1], 7: ['big', 3], 8: 400, 9: ['frenzy', 2],
+  11: ['big', 5], 12: ['label', 2], 13: ['skip', 3], 14: 800, 16: ['big', 7], 17: ['small', 20], 18: ['label', 3], 19: ['frenzy', 3],
+  21: 1500, 22: ['skip', 5], 23: ['big', 10], 24: ['label', 4], 26: ['big', 12], 27: 2500, 28: ['big', 15], 30: ['label', 5] };
 const LB_BOOST = { skip: ['Time Skip', 'Time Skips'], frenzy: ['Fan Frenzy', 'Fan Frenzies'], hype: ['Hype Hour', 'Hype Hours'] };
 const LB_REWARD = L => { const v = LB_TABLE[L], step = LB_MULT.find(([x]) => x === L);
   if (step) return { k: 'mult', n: step[1], t: `x${step[1]} All Profit`, ic: 'mult:' + step[1] };
@@ -6459,7 +6472,7 @@ function lbMembers() {
       return tiles.length ? `<div class="lb-acts">${tiles.join('')}</div>` : ''; })()}
     <div class="lb-mlist">${ms.map((m, i) => { const me = lbIsMe(m), st = sent.includes(m.uid) ? 'sent' : left ? 'ready' : 'used';
       return `<div class="lb-m ${me ? 'me' : ''}" data-lbmember="${esc(m.uid)}" role="button" tabindex="0"><span class="lb-mr">${i + 1}</span>${rankEmblem(me ? S.albums || 0 : m.albums, me ? S.maxLoc : (m.loc != null ? m.loc : m.profile && m.profile.loc) || 0)}
-        <span class="rt"><b><span class="nm">${esc(lbNm(m))}</span><i class="ondot ${me || isOnline(m) ? 'on' : ''}"></i></b><span>${m.role === 'owner' ? '<em>Owner</em> · ' : ''}${me ? S.albums || 0 : m.albums} albums</span></span>
+        <span class="rt"><b><span class="nm">${esc(lbNm(m))}</span><i class="ondot ${me || isOnline(m) ? 'on' : ''}"></i></b><span>${m.role === 'owner' ? '<em>Owner</em> · ' : ''}${me ? S.albums || 0 : m.albums} albums${!me && lbSeen(m) ? ` · <span class="lb-ago ${isOnline(m) ? 'on' : ''}">${lbSeen(m)}</span>` : ''}</span></span>
         <span class="lb-mx">${fmtN(m.xp)} XP</span></div>`; }).join('')}
 </div>`;
 }
@@ -6632,11 +6645,12 @@ function lbOpen(tab) {
     if (!LB.busy && Date.now() - LB.at > (lbL() ? 15000 : 3000)) lbLoad().then(() => { lbFlush(); lbRefresh(); });
     let body;
     // full screen like the Shop: white top that never moves, purple panel below that scrolls on its own
-    const old = $('sheet').querySelector('.lb-pane'), keep = sheetKey === 'labels' && old && old.dataset.tab === (lbL() ? LB.tab : 'find') ? old.scrollTop : 0;
+    const old = $('sheet').querySelector('.lb-pane'), same = sheetKey === 'labels' && old && old.dataset.tab === (lbL() ? LB.tab : 'find'), keep = same ? old.scrollTop : 0,
+      atEnd = !same || old.scrollHeight - old.scrollTop - old.clientHeight < 60;   // Build 333: the chat opens on the newest message
     const plain = (title, inner, sub = '') => `<div class="lb-fix lb-fix-s"><div class="lb-ftitle"><b>${title}</b></div>${sub ? `<p class="lb-fsub">${sub}</p>` : ''}</div><div class="lb-pane" data-tab="find">${inner}</div>`;
     if (!LB.st) body = plain('Labels', LB.status === 'error' ? `<div class="welcome"><p>Couldn't reach Labels: ${esc(LB.err)}.</p></div><button class="cta" data-lbretry>Try again</button>` : '<p class="cnote">Loading your label…</p>');
     else body = lbL() ? `<div class="lb-fix">${lbHead()}${lbIconTabs()}</div><div class="lb-pane" data-tab="${LB.tab}">${LB.tab === 'feed' ? lbFeed() : LB.tab === 'charts' ? lbCharts() : lbMembers()}</div>${LB.tab === 'feed' ? qcBar() : ''}` + lbModal() : plain('Labels', lbDiscover(), 'Team up with up to 10 artists. Everything you do levels up your label, and every level pays every member.');
-    openSheet(body); const pn = $('sheet').querySelector('.lb-pane'); if (pn && keep) pn.scrollTop = keep; if (LB.tab === 'feed' && LB.chat.waitUntil > Date.now()) qcCooldown(); return;
+    openSheet(body); const pn = $('sheet').querySelector('.lb-pane'); if (pn && LB.tab === 'feed' && lbL() && atEnd) { pn.scrollTop = pn.scrollHeight; requestAnimationFrame(() => { pn.scrollTop = pn.scrollHeight; }); } else if (pn && keep) pn.scrollTop = keep; if (LB.tab === 'feed' && LB.chat.waitUntil > Date.now()) qcCooldown(); return;
   }
   if (tab === 'label-view') return lbPage();
   if (tab === 'label-create') {
@@ -8101,6 +8115,9 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) stopH
 setInterval(() => { if (sheetKey !== 'charts' || $('scrim').hidden) return;
   $('sheet').querySelectorAll('.ondot[data-seen]').forEach(d => d.classList.toggle('on', isOnline({ seen_at: d.dataset.seen }))); }, 15000);
 setInterval(() => { if (sheetKey === 'charts' && !$('scrim').hidden && !document.hidden && Charts.status !== 'loading') loadChart().then(() => { if (sheetKey === 'charts' && !$('scrim').hidden) openTab('charts'); }); }, ONLINE_EVERY);
+const lbSeen = r => { if (!r || !r.seen_at || Online.skew == null) return ''; if (isOnline(r)) return 'Online';   // Build 333: when each labelmate was last active
+  const m = Math.max(1, Math.round(((Date.now() + Online.skew) - Date.parse(r.seen_at)) / 60000));
+  return 'Active ' + (m < 60 ? m + 'm' : m < 1440 ? Math.round(m / 60) + 'h' : m < 20160 ? Math.round(m / 1440) + 'd' : Math.round(m / 10080) + 'w') + ' ago'; };
 const isOnline = r => !!(r && r.seen_at && Online.skew != null && (Date.now() + Online.skew) - Date.parse(r.seen_at) < ONLINE_WINDOW);
 const Charts = { period: 'week', syncError: '', tab: 'global', rows: [], rank: null, total: null, status: 'idle', lastSync: 0, busy: false };
 function cloud() {   // fills in missing fields on the same object so every caller shares one session
@@ -8703,7 +8720,6 @@ function openTab(tab) {
         <div><b>${p.items}</b><span>Items collected</span></div>
         <div class="wide best">${best ? `<span class="bi">${itemArt(best, 52)}</span>` : ''}<span class="bt"><b>${best ? esc(best.name) : 'None yet'}</b><span>Best item${best ? ` · <em style="color:${rarity(best)[1]}">${rarity(best)[0]}</em> · +${Math.round(best.bonus * 100)}% income` : ''}</span></span></div>` : ''}
       </div></div>
-      ${me ? '<button class="cta" data-tab-go="style">Change my look</button>' : ''}
       `);
   } else if (tab === 'inv') {
     const row = k => { const it = INV[k], q = invQty(k);
