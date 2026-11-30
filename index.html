@@ -4520,7 +4520,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 342, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 343, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -9357,8 +9357,8 @@ function openTab(tab) {
         <div class="row"><span class="rt"><b>Free gems</b><span>For trying the shop</span></span><button class="hire" data-test-gems>+1,000</button></div>
         <div class="row"><span class="rt"><b>Pacing check</b><span>Restart on Map 1 as if this many albums were dropped. Switches to 1x with Hype off so you can time a real run; your Vault and outfits stay${S.testRunAt ? ` · this run: ${Math.round(((S.stats.playSec || 0) - (S.testRunPlay || 0)) / 60)} min played` : ''}</span></span>
           <span class="tjump">${[8, 9, 10].map(n => `<button class="hire" data-test-albums="${n}">${n}</button>`).join('')}</span></div>
-        <div class="row"><span class="rt"><b>Unlock everything</b><span>Set albums dropped to see what unlocks (Pet 1 at 3, Pet 2 at 10). Restarts the run on Map 1 at your current speed${S.albums ? ` · now ${S.albums}` : ''}</span></span>
-          <span class="tjump">${[3, 10, 30, 100].map(n => `<button class="hire" data-test-unlock="${n}">${n}</button>`).join('')}</span></div>
+        <div class="row"><span class="rt"><b>Unlock everything</b><span>Set albums dropped to see what unlocks (Pet 1 at 1, Pet 2 at 20). Restarts the run on Map 1 at your current speed${S.albums ? ` · now ${S.albums}` : ''}</span></span>
+          <span class="tjump">${[1, 20, 30, 100].map(n => `<button class="hire" data-test-unlock="${n}">${n}</button>`).join('')}</span></div>
         ${PREVIEW_LOCK ? '' : '<button class="ghost" data-test-exit>Back to my real career</button>'}</div>` : ''}
       ${NATIVE ? '<div class="sec ctr"><button class="ghost" data-native-restore>Restore purchases</button></div>' : ''}
       <div class="sec ctr"><h3>Start over</h3>
@@ -11142,7 +11142,7 @@ const EV_ART2 = {
 };
 
 // ---------- Pets (Build 335, like Eatventure): eggs, Pet Food, two pet slots, merging and the Pet Box ----------
-// Any animal can come at any rarity. Pet 1 (album 3) adds the pet's income, same as a top of that rarity. Pet 2 (album 10) gives the
+// Any animal can come at any rarity. Pet 1 (album 1) adds the pet's income, same as a top of that rarity. Pet 2 (album 20) gives the
 // animal's perk instead, stronger with rarity. Eggs hatch a random animal of the egg's rarity for Pet Food. 5 eggs or 3 of the same pet
 // make one of the next rarity. Eggs and Pet Food come from the Pet Box and, now and then, from Style Boxes. All of it lives in S.pet.
 const PET_RAR = ['common', 'rare', 'epic', 'legendary', 'ultimate', 'mythic'];
@@ -11167,16 +11167,19 @@ const PET_SP = {
 // eggs to merge (like Eatventure): the egg you pick plus this many more of its rarity make one egg of the next rarity
 const EGG_NEED = { common: 5, rare: 5, epic: 9, legendary: 4 };
 const PET_IDS = Object.keys(PET_SP), petPool = r => PET_IDS.filter(sp => PET_SP[sp].home === r);
-const PET_AT = [3, 10], PET_MERGE = 3, PET_START_FOOD = 100;
+const PET_AT = [1, 20],   // Build 343: Pet 1 with your first album, Pet 2 as a long goal (like Eatventure's second slot)
+  PET_MERGE = 3, PET_START_FOOD = 100;
 const PETBOX_ODDS = [['common', 59.1], ['rare', 28], ['epic', 11], ['legendary', 1.4], ['ultimate', 0.5]], PETBOX_EGGS = 3, PETBOX_FOOD = 150;
 // extra rolls on Style Boxes (on top of the outfits): Small Boxes bring Pet Food (7-13) and now and then a Common or Rare egg; Big Boxes an Epic or Legendary egg
 const PET_BOXLOOT = { small: { eggs: [['common', 1], ['rare', 0.25]], food: [23.75, 6, 14] }, big: { eggs: [['epic', 2], ['legendary', 0.25]] } };
 function petS() { let p = S.pet; if (!p || typeof p !== 'object') p = S.pet = {};
   if (!p.eggs || typeof p.eggs !== 'object') p.eggs = {}; if (!p.have || typeof p.have !== 'object') p.have = {};
-  if (!Array.isArray(p.eq)) p.eq = [null, null]; if (!p.fed || typeof p.fed !== 'object') p.fed = {}; if (!(p.food >= 0)) p.food = 0; return p; }
+  if (!Array.isArray(p.eq)) p.eq = [null, null]; if (!p.fed || typeof p.fed !== 'object') p.fed = {}; if (!(p.food >= 0)) p.food = 0;
+  if (p.v == null) { p.v = 343; if (p.start && (S.albums || 0) >= 10) p.p2 = 1; }   // players who already had Pet 2 keep it
+  return p; }
 const petKey = (sp, r) => sp + ':' + r;
 const petParse = k => { const [sp, r] = String(k || '').split(':'); return PET_SP[sp] && PET_RAR.includes(r) ? { sp, r, k: sp + ':' + r } : null; };
-const petOpen = i => (S.albums || 0) >= PET_AT[i];
+const petOpen = i => (S.albums || 0) >= PET_AT[i] || (i === 1 && !!(S.pet && S.pet.p2));   // p2: had Pet 2 before it moved to album 20
 const petsOn = () => petOpen(0);
 const petEq = i => { const p = petS(), q = petParse(p.eq[i]); return petOpen(i) && q && (p.have[q.k] || 0) > 0 ? q : null; };
 // an egg can sit in a slot too (no bonus) and hatches straight into it
@@ -11424,7 +11427,7 @@ function petMergeGo() { const p = petS(), all = petItems(), t = all.find(x => x.
   track('pet/merge/' + (t.egg ? 'egg' : 'pet')); sfx('bling'); save(); applyLook(); render(); petMS = { t: null, picks: [] }; petMergeDraw(); }
 function petPane() {
   const p = petS();
-  if (!petsOn()) return `<div class="pet-lock">${PAW_IC(44)}<b>Pets unlock at album ${PET_AT[0]}</b><span>Hatch eggs with Pet Food. Your pets add income and give you handy perks.</span></div>`;
+  if (!petsOn()) return `<div class="pet-lock">${PAW_IC(44)}<b>Pets unlock when you drop your first album</b><span>Hatch eggs with Pet Food. Your pets add income and give you handy perks.</span></div>`;
   const pets = Object.keys(p.have).map(petParse).filter(q => q && p.have[q.k] > 0)
     .sort((a, b) => { const ea = [0, 1].findIndex(i => (petEq(i) || {}).k === a.k), eb = [0, 1].findIndex(i => (petEq(i) || {}).k === b.k);
       return ((ea < 0 ? 9 : ea) - (eb < 0 ? 9 : eb)) || PET_RAR.indexOf(b.r) - PET_RAR.indexOf(a.r) || a.sp.localeCompare(b.sp); });
@@ -11540,7 +11543,7 @@ function petBoxOpen(n) { const out = [];
   for (let b = 0; b < n; b++) { for (let i = 0; i < PETBOX_EGGS; i++) out.push(petEggRes(sboxRoll(PETBOX_ODDS), b)); out.push(petFoodRes(PETBOX_FOOD, b)); }
   return out; }
 function petBoxBuy(n) { const B = BOXES.pet, cost = n === 5 ? B.cost5 : B.cost;
-  if (!petsOn()) { sfx('denied'); return toast(`Pets unlock at album ${PET_AT[0]}`); }
+  if (!petsOn()) { sfx('denied'); return toast('Pets unlock when you drop your first album'); }
   if (S.gems < cost) { sfx('denied'); return toast('Not enough gems'); }
   sboxBusy = Date.now() + 700; bumpRev(); S.gems -= cost; sboxKind = 'pet'; track('petbox/buy' + n); petS().dot = 1;
   const res = petBoxOpen(n); save(); render(); sfx('bling'); if (n > 1) boxReceived(res, 'pet'); else boxReveal(res, 'pet', 'shop'); }
