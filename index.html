@@ -935,7 +935,7 @@ html body .sheet .lb-hype.sent, html body .lb-hype.sent:disabled { background: #
 @keyframes flIn { from { opacity: 0; } to { opacity: 1; } }
 .flight .fl-stage { position: absolute; left: 50%; top: 50%; width: 402px; height: 874px; transform-origin: 50% 50%; }
 .flight .fl-b { position: absolute; width: 118px; display: flex; flex-direction: column; align-items: center; gap: 8px; transform-origin: 59px 59px; }
-.flight .fl-b b { font: 800 24px var(--body); color: #fff; white-space: nowrap; }
+.flight .fl-b b { font: 400 20px var(--display); color: #2A2450; white-space: nowrap; text-shadow: 0 2px 0 rgba(255,255,255,.7); }
 .flight .fl-path { position: absolute; left: 0; top: 0; }
 .flight .fl-pl { position: absolute; left: 0; top: 0; width: 96px; height: 96px; margin: -48px 0 0 -48px; }
 /* the album panel takes the whole screen; the Welcome card after a flight floats in the middle */
@@ -2274,7 +2274,7 @@ html .sty-art { background: transparent !important; border-radius: 0; min-height
 html .sty-art > svg { width: 150px; height: auto; }
 html .sty-art::before { background: rgba(45,110,150,.35); box-shadow: none; }
 .sty-art .wbadge { top: -2px; left: 50%; transform: translateX(-50%); white-space: nowrap; }
-.sty-tabs { grid-template-columns: repeat(5, 1fr) !important; gap: 6px !important; margin: 10px -2px 0 !important; }
+.sty-tabs { grid-template-columns: repeat(6, 1fr) !important; gap: 6px !important; margin: 10px -2px 0 !important; }
 .sty-tabs .lb-ft { height: 46px; } .sty-tabs .lb-ft.on { height: 58px; }
 .sty-tabs .lb-ft svg { width: 26px; height: 26px; }
 .sty-pane { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; background: #3A336F; box-shadow: inset 0 10px 0 #241F45;
@@ -2738,6 +2738,129 @@ html .maya-note.v2 .m2card p { margin: 0; font: 700 14.5px/1.38 var(--body); col
 .evq-c .ck { position: absolute; inset: 0; border-radius: 12px; background: rgba(46,158,91,.16); display: grid; place-items: center; }
 .evq-c .cl { position: absolute; left: 3px; right: 3px; bottom: 3px; padding: 3px 0; border: 0; border-radius: 8px; background: #6CBCF8; box-shadow: 0 3px 0 #3E8FCB; color: #fff; font: 400 11px var(--display); z-index: 1; }
 .evq-all { border: 0; padding: 4px 10px; border-radius: 9px; background: #6CBCF8; box-shadow: 0 3px 0 #3E8FCB; color: #fff; font: 400 12px var(--display); }
+
+/* ---------- Pets (Build 335) ---------- */
+.sty-slot.pslot { position: relative; overflow: visible; color: #fff; }
+.sty-slot.pslot .pa { display: grid; place-items: center; width: 100%; height: 100%; overflow: hidden; border-radius: 10px; }
+.sty-slot.pslot.empty { color: rgba(255,255,255,.9); }
+.sty-slot.pslot.lk { background: rgba(20,18,42,.22); border: 2.5px dashed rgba(255,255,255,.6); box-shadow: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; }
+.sty-slot.pslot.lk small { font: 800 9px/1 var(--body); letter-spacing: .01em; }
+.psb { position: absolute; top: -7px; left: -7px; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; border: 2px solid #fff; box-sizing: border-box; z-index: 2; }
+.psb.inc { background: #3FA757; } .psb.pk { background: #3D7FD6; }
+.stage-pet { position: absolute; bottom: 4px; z-index: 3; pointer-events: none; }
+.stage-pet::before { content: ""; position: absolute; left: 50%; bottom: 0; width: 52px; height: 12px; margin-left: -26px; border-radius: 50%; background: rgba(45,110,150,.32); }   /* a platform like the artist's */
+.stage-pet svg { position: relative; display: block; margin-bottom: 3px; }
+.stage-pet.l { left: 3%; } .stage-pet.r { right: 3%; }
+.sty-tabs .lb-ft { position: relative; } .ptdot { position: absolute; top: 4px; right: 6px; width: 12px; height: 12px; border-radius: 50%; background: #F0524A; border: 2px solid #fff; }
+.sty-pane.petp { padding-bottom: 0; }
+.pet-top { display: flex; align-items: center; justify-content: space-between; margin: 2px 2px 10px; color: #fff; font: 400 16px var(--display); }
+.pfood-n { display: flex; align-items: center; gap: 4px; background: rgba(0,0,0,.22); border-radius: 999px; padding: 3px 12px 3px 6px; font: 400 15px var(--display); }
+img.pfood { display: block; object-fit: contain; } img.pfood.inl { display: inline-block; vertical-align: -3px; }
+.pcard .pcnt { position: absolute; top: 4px; right: 4px; z-index: 2; background: #fff; color: var(--deep); border: 2px solid var(--rc); font-size: 10px; font-weight: 800; border-radius: 999px; padding: 0 6px; }
+.pcard .eq.p1 { background: #3FA757; } .pcard .eq.p2 { background: #3D7FD6; }
+.pcard .nm em.perk { color: #2F6FC4; } .pcard .nm em.pfc { color: #B0742A; }
+.pcard .art { display: grid; place-items: center; }
+.pet-empty, .pet-lock { color: #E4DEFF; text-align: center; font: 600 14px var(--body); margin: 18px 12px; }
+.pet-lock { display: flex; flex-direction: column; align-items: center; gap: 8px; color: #fff; } .pet-lock b { font: 400 18px var(--display); } .pet-lock span { color: #D8D2F5; max-width: 260px; }
+.items:has(+ .bonusline + .pet-act), .petp .items { padding-bottom: 6px; }
+.pet-act { position: sticky; bottom: 0; z-index: 6; display: flex; gap: 10px; padding: 12px 0 calc(6px + env(safe-area-inset-bottom, 0px)); margin-top: 4px; background: linear-gradient(transparent, var(--panel, #3A336F) 26%); }
+.pet-act .pact { flex: 1; border: 0; border-radius: 14px; font: 400 17px var(--display); color: #fff; padding: 12px 0; line-height: 1.1; }
+.pet-act .pact.box { background: #5BC46A; box-shadow: 0 5px 0 #3C9A4A; } .pet-act .pact.merge { background: #4FA8F5; box-shadow: 0 5px 0 #2F7FC8; }
+.pet-act .pact small { display: block; font: 700 11px var(--body); opacity: .92; }
+.pet-act .pact:disabled { background: #8C86A6; box-shadow: 0 5px 0 #6B6590; }
+.pet-mc .lb-mc-h small { font: 800 15px var(--body); color: var(--rc); margin-top: 2px; }
+.pet-hero { display: grid; place-items: center; margin: 2px 0 4px; } .pet-hero.new { animation: popin .45s cubic-bezier(.2,1.4,.4,1); }
+.pet-txt { text-align: center; font: 600 14px var(--body); color: #5A5480; margin: 4px 0 10px; }
+.pet-have { text-align: center; font: 600 13px var(--body); color: #6B6590; margin: 8px 0 0; }
+.cta.pet-hatch { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; }
+.pslots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pslotb { border: 0; border-radius: 14px; padding: 10px 6px; color: #fff; display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 64px; }
+.pslotb b { font: 400 16px var(--display); } .pslotb small { font: 700 11px/1.2 var(--body); text-align: center; } .pslotb i { font: 700 10px var(--body); font-style: normal; opacity: .85; }
+.pslotb.inc { background: #3FA757; box-shadow: 0 4px 0 #2C7F40; } .pslotb.pk { background: #3D7FD6; box-shadow: 0 4px 0 #2A5FA8; }
+.pslotb.here { outline: 3px solid #FFD24D; outline-offset: 2px; } .pslotb.lk { background: #C9C5DA; box-shadow: 0 4px 0 #A9A4BF; }
+.pmrows { display: flex; flex-direction: column; gap: 10px; max-height: 52vh; overflow: auto; }
+.pmrow { display: flex; align-items: center; gap: 6px; background: #F4F2FA; border-radius: 14px; padding: 8px; }
+.pm-from, .pm-to { position: relative; display: grid; place-items: center; width: 46px; height: 52px; border-radius: 10px; border: 3px solid var(--rc); background: #fff; flex: none; }
+.pm-from i { position: absolute; bottom: -7px; right: -7px; background: var(--deep); color: #fff; font: 800 10px var(--body); font-style: normal; border-radius: 999px; padding: 1px 5px; }
+.pm-arr { font: 400 18px var(--display); color: #5A5480; } .pm-t { flex: 1; min-width: 0; display: flex; flex-direction: column; } .pm-t b { font: 800 13px var(--body); } .pm-t small { font: 600 11px var(--body); color: #6B6590; }
+.cta.pm-go { width: auto; padding: 9px 12px; font-size: 14px; margin: 0; flex: none; }
+.bx-card.pbx .bx-art { display: grid; place-items: center; }
+.sb-side.petside .evs-em { display: grid; place-items: center; }
+html .sty-stage { padding-bottom: 28px; } html .sty-inc, html .sty-shuf { bottom: 0; }
+html .pet-mc .pet-txt, html .pet-mc .pet-have { color: #4A4470; opacity: 1; }
+/* Build 335: the Pet Box opens on brown */
+.bxw { display: flex; flex-direction: column; align-items: center; gap: 6px; } .bxw .bx-card { width: 100%; animation: boup .32s cubic-bezier(.3,1.5,.5,1) backwards; }
+.bx-under { font: 400 22px var(--display); color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.2); }
+html .box-open.pet { background: #916A3F; } html .box-open.pet .bo-box::before { background: rgba(60,38,14,.3); }
+.bx-card.pbx .bx-art img.pfood { width: 72%; height: auto; }
+.card.gold.sboxcard.sb-pet { background: #D3B77C url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='%23E6D3A6' opacity='.7'%3E%3Cellipse cx='14' cy='18' rx='3' ry='3.8'/%3E%3Cellipse cx='26' cy='18' rx='3' ry='3.8'/%3E%3Cellipse cx='9' cy='26' rx='3' ry='3.8'/%3E%3Cellipse cx='31' cy='26' rx='3' ry='3.8'/%3E%3Cpath d='M20 24c-5 0-8 5-8 8 0 2 2 3 4 3 1.5 0 2.5-1 4-1s2.5 1 4 1c2 0 4-1 4-3 0-3-3-8-8-8z'/%3E%3C/g%3E%3Cg fill='%23E6D3A6' opacity='.7' transform='translate(32 32)'%3E%3Cellipse cx='14' cy='18' rx='3' ry='3.8'/%3E%3Cellipse cx='26' cy='18' rx='3' ry='3.8'/%3E%3Cellipse cx='9' cy='26' rx='3' ry='3.8'/%3E%3Cellipse cx='31' cy='26' rx='3' ry='3.8'/%3E%3Cpath d='M20 24c-5 0-8 5-8 8 0 2 2 3 4 3 1.5 0 2.5-1 4-1s2.5 1 4 1c2 0 4-1 4-3 0-3-3-8-8-8z'/%3E%3C/g%3E%3C/svg%3E"); }
+.card.gold.sboxcard.sb-pet::before { background: none; } .card.gold.sboxcard.sb-pet .bx-rays { display: none; }
+.card.gold.sboxcard.sb-pet .sb-name { background: #B39158; } .card.gold.sboxcard.sb-pet .sb-items { color: rgba(92,64,22,.8); }
+.card.gold.sboxcard.sb-pet .price { background: #AE8C55; box-shadow: inset 0 -4px 0 #8E6F3E; }
+.sboxcard .sb-timer { position: absolute; z-index: 3; left: 6px; bottom: 44px; padding: 2px 8px; border-radius: 8px; background: #E5554B; box-shadow: 0 2px 0 #B83D32; color: #fff; font: 400 12px var(--display); }
+.sb-gh { text-align: center; font: 800 14px var(--body); color: #8C86A6; margin: 14px 0 8px; }
+.sb-gh + .sb-odds { display: flex; justify-content: center; } .sb-gh + .sb-odds .sb-o { width: 92px; }
+.pet-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 12px; }
+.pl-c { display: flex; flex-direction: column; align-items: center; width: 72px; border: 3px solid var(--rc); border-radius: 12px; overflow: hidden; background: #fff; }
+.pl-c .pl-a { padding: 4px 0 0; } .pl-c b { width: 100%; background: var(--rc); color: #fff; font: 800 10px/1.8 var(--body); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .pl-c em { font: 800 11px var(--body); font-style: normal; color: #6B6590; padding: 2px 0 3px; }
+.pmgrid { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-height: 34vh; overflow: auto; padding: 4px 2px 8px; }
+.pmc { position: relative; width: 58px; height: 62px; border-radius: 12px; border: 3px solid var(--rc); background: #fff; display: grid; place-items: center; padding: 0; box-sizing: border-box; }
+.pmc i { position: absolute; bottom: -6px; right: -6px; background: var(--deep); color: #fff; font: 800 10px var(--body); font-style: normal; border-radius: 999px; padding: 1px 5px; }
+.pmc.empty { border: 3px dashed #CFCBE0; color: #CFCBE0; background: #F7F6FB; } .pmc:disabled { opacity: 1; }
+.pmgrid .pmc:disabled { opacity: .45; }
+.pm-top { display: flex; align-items: center; justify-content: space-around; gap: 10px; margin: 4px 0 6px; }
+.pm-up { display: flex; flex-direction: column; align-items: center; gap: 2px; } .pm-tri { font-size: 18px; line-height: 1; color: #14122A; }
+.pm-need { display: flex; flex-direction: column; align-items: center; gap: 8px; } .pm-need b { font: 800 14px var(--body); } .pm-slots { display: flex; gap: 8px; }
+.pm-btns { display: flex; gap: 10px; margin-top: 6px; } .pm-btns .ghost, .pm-btns .cta { flex: 1; margin: 0; }
+/* merge screen (like Eatventure): white panel with what you make, the grid of eggs and pets underneath, Merge at the bottom */
+.pmg { position: fixed; inset: 0; z-index: 98; display: flex; flex-direction: column; background: #3A336F; user-select: none; -webkit-user-select: none; }
+.pmg[hidden] { display: none; }
+.pmg-x { position: absolute; z-index: 2; top: calc(10px + env(safe-area-inset-top, 0px)); right: 12px; width: 44px; height: 44px; border: 0; border-radius: 12px; background: #EF5A4C; box-shadow: 0 4px 0 #B83D32; display: grid; place-items: center; }
+.pmg-top { display: flex; align-items: center; gap: 12px; background: #fff; padding: calc(30px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 18px max(20px, env(safe-area-inset-left, 0px)); border-bottom: 14px solid #DCDAE6; min-height: 240px; box-sizing: border-box; }
+.pmg-l { display: flex; flex-direction: column; align-items: center; gap: 4px; flex: none; }
+.pmg-tri { font-size: 22px; line-height: 1; color: #14122A; }
+.pmg-plus { font: 400 26px var(--display); color: #14122A; flex: none; align-self: flex-end; margin-bottom: 26px; }
+.pmg-r { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; align-self: flex-end; padding-bottom: 4px; }
+.pmg-r b { font: 800 16px var(--body); color: #14122A; } .pmg-r small { font: 600 12px/1.35 var(--body); color: #6B6590; }
+.pmg-slots { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.pmg-b { --rc: #D6D3E0; width: 64px; height: 64px; border-radius: 14px; border: 3.5px solid var(--rc); background: #fff; display: grid; place-items: center; box-sizing: border-box; overflow: hidden; }
+.pmg-b.sm { width: 44px; height: 44px; border-radius: 11px; border-width: 3px; }
+.pmg-b.empty { border-color: #D6D3E0; color: #D6D3E0; }
+.pmg-grid { flex: 1; min-height: 0; overflow: auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; align-content: start; grid-auto-rows: max-content; padding: 16px max(16px, env(safe-area-inset-right, 0px)) 16px max(16px, env(safe-area-inset-left, 0px)); }
+.pmg-c { position: relative; display: flex; min-height: max-content; flex-direction: column; padding: 0; background: #fff; border: 3px solid var(--rc); border-radius: 12px; overflow: hidden; }
+.pmg-c .pmg-a { display: grid; place-items: center; aspect-ratio: 1; padding-top: 6px; } .pmg-c b { background: var(--rc); color: #fff; font: 400 11px/1.9 var(--display); text-align: center; }
+.pmg-c.sel > .pmg-a, .pmg-c.sel > b { filter: brightness(.55) saturate(.6); }
+.pmg-c.off { opacity: .45; }
+.pmg-eq { position: absolute; top: 0; left: 0; right: 0; z-index: 1; background: var(--deep); color: #fff; font: 800 9px/1.6 var(--body); text-align: center; }
+.pmg-ck { position: absolute; right: 4px; bottom: 20px; width: 24px; height: 24px; border-radius: 50%; background: #3FA9F5; border: 2.5px solid #fff; display: grid; place-items: center; }
+.pmg-foot { display: flex; justify-content: center; padding: 10px 16px calc(16px + env(safe-area-inset-bottom, 0px)); }
+.pmg-go { width: min(240px, 70%); border: 0; border-radius: 14px; padding: 13px 0; font: 400 20px var(--display); color: #fff; background: #4FA8F5; box-shadow: 0 5px 0 #2F7FC8; }
+.pmg-go:disabled { background: #C9C5DA; box-shadow: 0 5px 0 #A9A4BF; }
+.artist .petl { position: absolute; bottom: -1px; width: 48px; pointer-events: none; z-index: 1; } .artist .petl svg { display: block; }
+.artist .petl.l { left: -26px; } .artist .petl.r { left: 46px; } .artist .bassl.out { left: 88px; }
+.psb b { font: 400 13px/1 var(--display); color: #fff; margin-top: 1px; }
+/* Eatventure-style box windows */
+html .shop-float > .shopflt.fk-sbox, html .shop-float > .shopflt.fk-sboxodds { padding: 0; width: min(100%, 340px); border-radius: 22px; overflow: hidden; background: #EFEEF3; }
+html .shop-float > .shopflt.fk-sbox > * + *, html .shop-float > .shopflt.fk-sboxodds > * + * { margin-top: 0; }
+.evh { position: relative; background: #fff; text-align: center; padding: 16px 64px 12px; }
+.evh h2 { margin: 0; font: 400 24px var(--display); color: #14122A; } .evh small { display: block; font: 800 15px var(--body); color: #8C86A6; margin-top: 2px; }
+.evx { position: absolute; right: 12px; top: 12px; width: 48px; height: 48px; border: 0; border-radius: 12px; background: #EF5A4C; box-shadow: 0 4px 0 #B83D32; display: grid; place-items: center; }
+.evbody { padding: 12px 14px 16px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.evlab { margin: 0; font: 800 15px var(--body); color: #A9A5B8; }
+.evgrid { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 16px; max-width: 300px; }
+.evc { width: 80px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.evc-card { width: 100%; background: #fff; border: 3px solid var(--rc); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-sizing: border-box; }
+.evc-art { position: relative; height: 64px; display: grid; place-items: center; } .evc-art svg, .evc-art img { max-height: 54px; width: auto; }
+.evc-art i { position: absolute; right: 4px; bottom: 2px; font: 800 11px var(--body); font-style: normal; color: #5A5480; }
+.evc-card b { background: var(--rc); color: #fff; text-align: center; font: 400 11px/1.8 var(--display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 2px; }
+.evc em { font: 400 19px var(--display); font-style: normal; color: #A9A5B8; }
+.evnote { margin: 0; font: 600 12.5px var(--body); color: #8C86A6; text-align: center; } .evnote b { color: #5A5480; }
+.evbox { position: relative; width: 100%; height: 150px; display: grid; place-items: center; }
+.evbox .bx-wrap { position: relative; display: grid; filter: drop-shadow(0 5px 6px rgba(0,0,0,.18)); }
+.evi { position: absolute; right: 18px; top: 8px; width: 30px; height: 30px; border-radius: 50%; border: 2.5px solid #14122A; background: transparent; font: 800 16px/1 var(--body); color: #14122A; }
+.evbody .sb-btns { width: 100%; }
+html .evbody .sb-btns .cta { flex-direction: column; gap: 2px; height: auto; min-height: 62px; padding: 6px 4px; font-size: 17px; line-height: 1.1; }
+html .evbody .sb-btns .gemprice { font-size: 18px; }
 </style>
 </head>
 <body>
@@ -4116,8 +4239,8 @@ const VAULT = [
   { id: 'tip', name: 'Tip Jar', icon: 'jar', costs: vcosts(0, 20), what: 'Chance a second bonus coin pops out with each one',
     fx: L => L ? 10 + 2 * L : 0, show: v => v + '%' },
   // Remote: 50 levels. Ours: Hype's income multiplier. Starts at Lv 0 (Hype x2.0); the player taps a free unlock for Lv 1 (x2.2); later levels keep their prices, +x0.2 a level
-  { id: 'remote', name: 'Remote', icon: 'remote', costs: vcosts(0, 50), what: 'Hype multiplies your income by more',
-    fx: L => 1 + 0.1 * L, show: v => 'x' + (Math.round(2 * v * 10) / 10) },   // shown as the full Hype boost (2x base x Remote)
+  { id: 'remote', name: 'Remote', icon: 'remote', costs: [0, 10, 20, 40, 60, 90, 140, 200, 270, 380, 500, 670, 860, 1100, 1400, 1750, 2100, 2550, 3100, 3700], what: 'Hype multiplies your income by more',   // Build 335: 20 levels (Hype x6), curve D
+    fx: L => 1 + 0.1 * Math.min(L, 20), show: v => 'x' + (Math.round(2 * v * 10) / 10) },   // shown as the full Hype boost (2x base x Remote)
   // Pickaxe: unlock 60, 14 levels, 10% +3% a level, 50% at Lv 14 (2,580 gems)
   { id: 'gem', name: 'Gem Finder', icon: 'pick', costs: vcosts(60, 14), what: 'Chance the Backer offers 6 gems instead of cash',
     fx: L => !L ? 0 : L >= 14 ? 50 : 10 + 3 * (L - 1), show: v => v + '%' },
@@ -4201,7 +4324,7 @@ function seedCash() { const L = vLv('seed'); if (!L) return; const st = LOC().st
 const CRATE_CD = 600, OFFLINE_BASE = 2 * 3600, OFFLINE_OWL = 8 * 3600;
 const OFFLINE_RATE = 0.5;
 // Night Owl was retired: longer offline time is the Vault's Night Shift
-const offlineCap = () => OFFLINE_BASE * vaultFx('night'), offlineRate = () => OFFLINE_RATE * vaultFx('ot');
+const offlineCap = () => OFFLINE_BASE * vaultFx('night') + petPerk('offline') * 3600, offlineRate = () => OFFLINE_RATE * vaultFx('ot');
 const capHrs = () => { const h = Math.round(offlineCap() / 360) / 10; return h + (h === 1 ? ' hour' : ' hours'); };   // crew earn at half speed while you're away; the ad doubles it back to full, so playing stays the best way to earn
 const AD_SECONDS = 5;
 const HYPE_LEN = [20, 24, 28, 32], HYPE_LEN_COST = [50, 120, 250];     // minutes per ad, gems for the next level
@@ -4250,6 +4373,7 @@ const ITEMS = (() => { const list = [
   { id: 'evnebula', rar: 'seasonal', slot: 'top', name: 'Nebula Jacket', gift: true, bonus: 0, perk: 'Event · Galaxy Mini Pass', look: { body: '#3A2E7A', trim: '#7FE3FF', style: 'jacket' } },
   { id: 'harvestbeanie', rar: 'seasonal', slot: 'hat', name: 'Harvest Beanie', gift: true, bonus: 0, perk: 'Seasonal · Thank-you gift', look: { color: '#D9772E', style: 'beanie' } },
   { id: 'founder', rar: 'founder', slot: 'top', name: 'Founder Tee', gift: true, bonus: 0, look: { style: 'tee', body: '#7C4FE0', trim: '#FFD93D', graphic: 'founder' } },
+  { id: 'trailblazer', rar: 'founder', slot: 'top', name: 'Trailblazer Jacket', gift: true, bonus: 0, look: { style: 'trailblazer', v: 1, thick: 3, body: '#1F5C55', sleeve: '#143E3A', trim: '#FFD24D', trail: '#FF8A5B' } },   // Build 334: founders only
   { id: 'foundingpin', rar: 'founder', slot: 'neck', name: 'Founding Tester Pin', gift: true, bonus: 0, perk: 'Thank-you · Alpha testers', look: { style: 'pin', color: '#FFD93D', pend: '#7C4FE0' } },
   { id: 'mixtape', rar: 'rare', slot: 'top', name: 'Mixtape Tee', album: 2, bonus: 0.04, look: { style: 'tee', body: '#F4F1EA', trim: '#C9C3DE', graphic: 'cassette' } },
   { id: 'latenight', rar: 'epic', slot: 'top', name: 'Late Night Hoodie', album: 4, bonus: 0.08, look: { style: 'hoodie', body: '#2A3570', trim: '#FFD93D', emblem: 'moon' } },
@@ -4330,7 +4454,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 333, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 335, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -5199,7 +5323,7 @@ const FAME_BONUS_MAX = 4;   // Build 311: Fame tops out at +4 All Profit (reache
 const fameBonusAt = a => Math.min(FAME_BONUS_MAX, FAME_POOL_W * (fameAt(a) - 1));   // e.g. 30 albums: +501% All Profit
 const fameBonus = () => fameBonusAt(S.albums || 0);
 function labelProfitX() { const x = S.lbx, d = new Date(), s = d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0'); return x && x.season === s && x.x > 1 ? x.x : 1; }   // Label All Profit (Labels)
-const allProfit = () => gearMult() + fameBonus();   // 1 + wardrobe + Fame bonus
+const allProfit = () => gearMult() + fameBonus() + petIncome();   // 1 + wardrobe + Fame bonus
 // Build 162 income protection (half rate): careers from before Option D keep at least the income they had (old Fame x outfits).
 // The gap is an Early tester bonus inside All Profit. Each album, half of Fame's gain is taken from the bonus and the other half
 // raises income, so income never goes backward and still grows. Outfits always add on top. Career only; events keep plain Fame.
@@ -5211,7 +5335,8 @@ const goalScaleBase = a => Math.round((2 - 0.64 * Math.pow(0.6, Math.max(0, a)))
 // (outfits, Vault, label, Hype and the Golden Mic still make you faster)
 let PRICE_FAME = 1;
 const PRICE_FAME_FROM = 10, PRICE_GEAR = 3;   // 3 = a typical wardrobe's share of All Profit, so Fame's gain is cancelled for an average outfit
-const goalScale = (a = S.albums || 0) => goalScaleBase(a) * (PRICE_FAME && a > PRICE_FAME_FROM ? (PRICE_GEAR + fameBonusAt(a)) / (PRICE_GEAR + fameBonusAt(PRICE_FAME_FROM)) : 1);
+const PRICE_RAMP = a => 1 + 0.8 * Math.min(1, Math.max(0, (a - 20) / 20));   // Build 335: x1.0 at album 20 up to x1.8 at album 40
+const goalScale = (a = S.albums || 0) => goalScaleBase(a) * PRICE_RAMP(a) * (PRICE_FAME && a > PRICE_FAME_FROM ? (PRICE_GEAR + fameBonusAt(a)) / (PRICE_GEAR + fameBonusAt(PRICE_FAME_FROM)) : 1);
 const goalOf = i => LOCATIONS[i].goal * goalScale() * (S && ev() === 'tour' ? 0.75 : 1);
 const nextExclusive = () => ITEMS.filter(i => i.album && i.album > (S.albums || 0)).sort((a, b) => a.album - b.album)[0];
 const pctTxt = x => Math.round(x * 100) + '%';
@@ -5769,7 +5894,7 @@ function piles() {   // this map's piles; drops piles from maps you've left
 }
 const coinValue = () => Math.max(20, Math.round(skipValue(BCOIN_SECS) * vaultFx('piggy')));
 function maybeCoin(st) {
-  if (Date.now() - bcoinAt < BCOIN_GAP || Math.random() > BCOIN_ODDS || !els[st.id]) return;
+  if (Date.now() - bcoinAt < BCOIN_GAP || Math.random() > BCOIN_ODDS * (1 + petPerk('coins')) || !els[st.id]) return;
   if (S.tut != null && S.tut < TUT.length) return;
   bcoinAt = Date.now();
   addCoin(st);
@@ -5920,7 +6045,7 @@ $('upBtn').addEventListener('contextmenu', e => e.preventDefault());
 $('hypeBtn').addEventListener('click', () => openTab('hype'));
 function addHype() {
   const now = Date.now(), base = Math.max(now, S.hypeUntil);
-  const add = Math.min(hypePerAd() * 1000 * (ev() === 'hype' ? 2 : 1), now + hypeCap() * 1000 - base);
+  const add = Math.min(hypePerAd() * 1000 * (ev() === 'hype' ? 2 : 1) * (1 + petPerk('hype')), now + hypeCap() * 1000 - base);
   if (add <= 0) { toast('Hype is maxed at ' + capText()); return; }
   S.hypeUntil = base + add; S.stats.hypes++; sfx('hype'); save(); render();
   toast('+' + Math.round(add / 60000) + ' min of Hype');
@@ -6072,10 +6197,11 @@ const FLIGHT_ART = (() => {
     <path d="M-3.6 -35 Q0 -39 3.6 -35 L3 -31 Q0 -33 -3 -31Z" fill="#4E6FA8"/>
     <path d="M0 30 V43" stroke="#9AA2B4" stroke-width="2.4" stroke-linecap="round"/></svg>`;
   // Build 330: Eli's final tour badges (gold medallion, star, ribbon); the tour name is printed on the ribbon in the game font
-  const badge = (k, label, size, y) => `<svg viewBox="0 0 120 120" width="118" height="118" style="overflow:visible"><image href="art/tour-${k}.webp" x="0" y="0" width="120" height="120"/><text x="60" y="${y}" text-anchor="middle" font-family="Bungee, 'Arial Black', sans-serif" font-size="${size}" fill="#fff" stroke="#14122A" stroke-width=".7" paint-order="stroke">${label}</text></svg>`;
-  return { usa: badge('usa', 'USA TOUR', 10.5, 103.5), eu: badge('eu', 'EUROPE TOUR', 8.6, 104), plane, old: { usa, eu } };
+  // Build 334: Eli's round city badges and his chubby plane (images); the tour name sits under each badge
+  const badge = k => `<svg viewBox="0 0 120 120" width="118" height="118" style="overflow:visible"><image href="art/tour-${k}.webp" x="0" y="0" width="120" height="120"/></svg>`;
+  return { usa: badge('usa'), eu: badge('eu'), plane: `<img src="art/plane.webp" width="96" height="96" alt="" draggable="false" style="display:block">`, oldPlane: plane, old: { usa, eu } };
 })();
-['usa', 'eu'].forEach(k => { const i = new Image(); i.src = `art/tour-${k}.webp`; });   // warm the cache so the flight never shows an empty badge
+['tour-usa', 'tour-eu', 'plane'].forEach(k => { const i = new Image(); i.src = `art/${k}.webp`; });   // warm the cache so the flight never shows an empty badge
 const TOUR_PLACE = { usa: 'USA', eu: 'Europe' };
 let flightOn = false;
 function flightPlay(f, done) {
@@ -6084,8 +6210,8 @@ function flightPlay(f, done) {
   const P0 = [146, 636], P1 = [262, 236], d = `M${P0} C110 470 292 400 ${P1}`;   // starts low, climbs to the destination at the top
   const el = document.createElement('div'); el.className = 'flight ' + (to === 'eu' ? 'sky-day' : 'sky-eve'); el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Flying to ' + TOUR_PLACE[to]);
   const flCloud = (x, y, s, o = 1) => `<svg class="fl-cl" style="left:${x}px;top:${y}px;opacity:${o}" width="${120 * s}" height="${56 * s}" viewBox="0 0 120 56" aria-hidden="true"><path d="M18 50 Q2 50 4 36 Q6 24 20 26 Q22 8 42 8 Q56 0 68 12 Q86 6 92 22 Q114 20 116 36 Q118 50 100 50Z" fill="#fff"/></svg>`;
-  el.innerHTML = `<div class="fl-stage"><div class="fl-clouds">${flCloud(10, 120, .9) + flCloud(250, 330, 1.1, .9) + flCloud(-30, 520, 1.2, .85) + flCloud(270, 690, .8) + flCloud(150, 800, .7, .8)}</div><div class="fl-b fl-from" style="left:${252 - 59}px;top:${636 - 59}px">${FLIGHT_ART[from]}</div>
-    <div class="fl-b fl-to" style="left:${150 - 59}px;top:${236 - 59}px">${FLIGHT_ART[to]}</div>
+  el.innerHTML = `<div class="fl-stage"><div class="fl-clouds">${flCloud(10, 120, .9) + flCloud(250, 330, 1.1, .9) + flCloud(-30, 520, 1.2, .85) + flCloud(270, 690, .8) + flCloud(150, 800, .7, .8)}</div><div class="fl-b fl-from" style="left:${252 - 59}px;top:${636 - 59}px">${FLIGHT_ART[from]}<b>${TOUR_PLACE[from]}</b></div>
+    <div class="fl-b fl-to" style="left:${150 - 59}px;top:${236 - 59}px">${FLIGHT_ART[to]}<b>${TOUR_PLACE[to]}</b></div>
     <svg class="fl-path" width="402" height="874" viewBox="0 0 402 874"><path d="${d}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="9 9" stroke-linecap="round"/><circle cx="${P0[0]}" cy="${P0[1]}" r="9" fill="#fff"/><circle cx="${P1[0]}" cy="${P1[1]}" r="9" fill="#fff"/></svg>
     <div class="fl-pl">${FLIGHT_ART.plane}</div></div>`;
   document.body.appendChild(el);
@@ -7321,6 +7447,16 @@ function topExtra(t, ln, sk, big) {
     <path d="M80 132 V156" stroke="${K}" stroke-opacity=".35" stroke-width="2"></path><polygon points="${starPts(96, 140, 6)}" fill="${t.star}" stroke="${K}" stroke-width="1.5" stroke-linejoin="round"></polygon>
     <path d="M58 151 Q80 156 102 151" fill="none" stroke="${t.trim}" stroke-width="3"></path>`;
   // Galaxy: starlight jacket, deep-space body, glowing zipper and a ringed planet patch
+  if (t.style === 'trailblazer') {   // Build 334: Trailblazer Jacket (founders): quilted teal, coral sash, gold zip and compass-star patch
+    const star = (x, y, r) => `<path d="M${x} ${y - r} L${x + r * .28} ${y - r * .28} L${x + r} ${y} L${x + r * .28} ${y + r * .28} L${x} ${y + r} L${x - r * .28} ${y + r * .28} L${x - r} ${y} L${x - r * .28} ${y - r * .28}Z" fill="${t.trim}" stroke="${K}" stroke-width="1.2" stroke-linejoin="round"></path>`;
+    const quilt = [114, 124, 134, 144].map(y => `<path d="M58 ${y} Q80 ${y + 3} 102 ${y}" fill="none" stroke="#000" stroke-opacity=".16" stroke-width="1.6"></path>`).join('');
+    const trail = t.v === 2 ? `<path d="M64 156 Q66 146 74 144 Q84 142 82 134 Q80 127 88 125" fill="none" stroke="${t.trim}" stroke-width="2" stroke-dasharray="3 3" stroke-linecap="round"></path><path d="M59 157 L66 149 L71 154 L77 146 L84 157Z" fill="${t.sleeve}" stroke="${t.trim}" stroke-width="1.4" stroke-linejoin="round"></path>` : '';
+    const sash = t.v === 1 ? `<path d="M60 150 L101 112" stroke="${t.trail}" stroke-width="5"></path><path d="M60 150 L101 112" stroke="${t.trim}" stroke-width="1.2" transform="translate(0 -3.4)"></path><path d="M60 150 L101 112" stroke="${t.trim}" stroke-width="1.2" transform="translate(0 3.4)"></path>` : '';
+    return `${inside(quilt + sash + trail + `<path d="M56 151 H104" stroke="${t.trail}" stroke-width="3"></path><path d="M56 155 H104" stroke="${t.trim}" stroke-width="2"></path>`)}
+      <path d="M62 101 Q80 112 98 101" fill="none" stroke="${t.sleeve}" stroke-width="7" stroke-linecap="round"></path><path d="M62 101 Q80 112 98 101" fill="none" stroke="${t.trim}" stroke-width="2" stroke-linecap="round" transform="translate(0 2.5)"></path>
+      <path d="M80 110 V156" stroke="${K}" stroke-width="3.4"></path><path d="M80 110 V156" stroke="${t.trim}" stroke-width="1.6" stroke-dasharray="2 1.6"></path><rect x="78" y="114" width="4" height="7" rx="1.5" fill="${t.trim}" stroke="${K}" stroke-width="1.1"></rect>
+      <g transform="translate(${t.v === 1 ? 69 : 93} ${t.v === 1 ? 124 : 122})"><circle r="9" fill="${t.sleeve}" stroke="${t.trim}" stroke-width="2.4"></circle>${star(0, 0, 6.6)}<circle r="1.6" fill="${t.trail}"></circle></g>`;
+  }
   if (t.style === 'starlight') return `${inside([[64, 118, 1.6], [94, 128, 1.3], [70, 146, 1.2], [97, 150, 1.6], [62, 134, 1.1], [90, 112, 1]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity=".9"></circle>`).join('') + `<path d="M58 140 l1.4 3.6 3.6 1.4 -3.6 1.4 -1.4 3.6 -1.4 -3.6 -3.6 -1.4 3.6 -1.4 z" fill="${t.glow}"></path>`)}
     <path d="M64 100 Q80 112 96 100" fill="none" stroke="${t.trim}" stroke-width="4" stroke-linecap="round"></path><path d="M80 108 V154" stroke="${t.trim}" stroke-width="3"></path><path d="M80 108 V154" stroke="#fff" stroke-width="1" opacity=".7"></path>
     <circle cx="68" cy="126" r="6" fill="${t.glow}" stroke="${K}" stroke-width="1.8"></circle><ellipse cx="68" cy="126.5" rx="10" ry="2.8" transform="rotate(-15 68 126.5)" fill="none" stroke="${t.trim}" stroke-width="2"></ellipse>
@@ -7796,7 +7932,7 @@ function backerTick(dt) {
   if (document.hidden || !S.onboarded || (S.tut != null && S.tut < TUT.length) || !$('scrim').hidden) return;
   backerAcc += dt * backerRate();
   if (backerAcc < backerNext) return;
-  backerAcc = 0; backerNext = Math.max(30 * backerRate(), (BACKER_MIN + Math.random() * (BACKER_MAX - BACKER_MIN)) / upgFx().fanFreq);   // boosts never bring him back in under 30 s
+  backerAcc = 0; backerNext = Math.max(30 * backerRate(), (BACKER_MIN + Math.random() * (BACKER_MAX - BACKER_MIN)) / upgFx().fanFreq / (1 + petPerk('backer')));   // boosts never bring him back in under 30 s
   spawnBacker();
 }
 function spawnBacker() {
@@ -8006,6 +8142,7 @@ function bpPeekHtml() { const p = bpPeek && itemById(bpPeek); if (!p) return '';
     <p class="bp-peek-st ${has ? 'got' : ''}">${has ? 'Owned' : wip ? 'Blueprint: build it first' : 'Missing'}</p></div></div>`; }
 function styleModalHtml() {
   if (!styleModal) return '';
+  if (styleModal.startsWith('pet')) return petModalHtml();
   const X = `<button class="lb-x" data-stymx aria-label="Close">${LB_X}</button>`;
   if (styleModal.startsWith('bp:')) { const it = itemById(styleModal.slice(3)); if (!it || !bpHas(it.id)) { styleModal = null; return ''; }
     const [rn, rc] = rarity(it), need = bpNeed(it), [nn, nc] = RARITY[need], parts = bpParts(it), rdy = bpReady(it);
@@ -8533,7 +8670,7 @@ document.addEventListener('click', async e => {
 });
 function openTab(tab) {
   if (tab === 'labels' && S.lbSeen !== dayKey()) { S.lbSeen = dayKey(); save(); }
-  const inShop = !$('scrim').hidden && ['shop', 'inv'].includes(sheetKey);
+  const inShop = !$('scrim').hidden && (['shop', 'inv'].includes(sheetKey) || (sheetKey === 'style' && (tab === 'sbox' || tab === 'sbox-odds')));
   if (inShop && SHOP_FLOAT(tab)) floatNext = true;              // open as a floating card over the Shop
   else if (floatOpen() && !SHOP_FLOAT(tab)) floatClose();      // going back (or anywhere else) closes the card; the Shop keeps its place
   if (tab === 'career' && isEv()) { tab = 'evhub'; evHubTab = 'rewards'; }
@@ -8958,12 +9095,13 @@ function openTab(tab) {
       <div class="banner hasi">Style Boxes<button class="ban-i" data-shopinfo="boxes" aria-label="About">i</button></div>
       ${(() => { const card = k => { const B = BOXES[k];
           return `<button class="card gold sboxcard sb-${k}" data-sbox-view="${k}" aria-label="${B.name}, ${B.rolls} outfits, ${B.cost} gems, see chances">
-          <span class="sb-name">${B.name.replace(' Style', '')}</span><span class="sb-items">${B.rolls} outfits <i class="sb-i" data-sbox-odds="${k}" role="button" aria-label="Chances">i</i></span>
+          <span class="sb-name">${B.name.replace(' Style', '')}</span><span class="sb-items">${B.rolls} ${B.unit || 'outfits'} <i class="sb-i" data-sbox-odds="${k}" role="button" aria-label="Chances">i</i></span>
           <span class="wall arrows"></span><span class="bx-rays"></span><span class="art glow"><span class="bx-wrap">${boxArt(k, 84)}${boxSparks(5, k.length + 3)}</span></span>
           <span class="price"><i class="g"></i>${B.cost}</span></button>`; };
         const live = boxBuyable('event');
         return `<div class="cards two sboxes">${card('small')}${card('big')}</div>
-        ${live ? `<div class="cards two sboxes">${card('event')}${(() => { const L = evLive(), D = EV_DEFS[boxTheme('event')] || {}, left = L ? Math.max(0, L.end - Date.now()) : 0, dd = Math.floor(left / 864e5), hh = Math.floor(left % 864e5 / 36e5), mm = Math.floor(left % 36e5 / 6e4);
+        ${petsOn() ? `<div class="cards two sboxes">${card('pet')}${live ? card('event').replace(/<\/button>\s*$/, `<span class="sb-timer">${petEvLeft()}</span></button>`) : ''}</div>` : ''}
+        ${live && !petsOn() ? `<div class="cards two sboxes">${card('event')}${(() => { const L = evLive(), D = EV_DEFS[boxTheme('event')] || {}, left = L ? Math.max(0, L.end - Date.now()) : 0, dd = Math.floor(left / 864e5), hh = Math.floor(left % 864e5 / 36e5), mm = Math.floor(left % 36e5 / 6e4);
           return `<div class="sb-side evside" style="--ec:${D.color};--ei:${D.ink}"><span class="evs-em">${evEmblem(boxTheme('event'), 46)}</span><b>${D.title || 'Event'}</b>
             <span class="evs-t">Ends in<em>${dd ? dd + 'd ' + hh + 'h' : hh + 'h ' + mm + 'm'}</em></span></div>`; })()}</div>` : ''}
         `; })()}
@@ -9041,7 +9179,8 @@ function openTab(tab) {
     const slotCard = sl => { const it = itemById(S.equip[sl]);
       return `<button class="slot ${it ? '' : 'empty'} ${styleSlot === sl ? 'on' : ''}" data-stab="${sl}" aria-label="${SLOTS.find(x => x[0] === sl)[1]}">${it ? itemArt(it, 50) : ic(slotIc[sl])}</button>`; };
     let grid;
-    if (styleSlot === 'colors') {
+    if (styleSlot === 'pets') { grid = petPane(); petS().dot = 0; }
+    else if (styleSlot === 'colors') {
       // Build 258: Hair, Face and Body in one vertical scroll; each picker row swipes sideways
       grid = `<div class="sec"><h3>Look</h3>${lookPick()}</div>
         <div class="sec"><h3>Hairstyle</h3>${hairPick()}</div>
@@ -9062,12 +9201,12 @@ function openTab(tab) {
     const oldPane = $('sheet').querySelector('.sty-pane'), keepY = sheetKey === 'style' && oldPane && oldPane.dataset.slot === styleSlot ? oldPane.scrollTop : 0;
     openSheet(`<div class="sty-top">
         <div class="sty-name"><span>${esc(S.name || 'New Artist')}</span><button class="sty-edit" data-rename aria-label="Rename your artist"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"></path></svg></button></div>
-        <div class="sty-stage"><div class="sty-col">${slotBox('top')}${slotBox('hat')}</div>
-          <div class="dresser sty-art"><span class="spot"></span>${dressSparks}${bigArtist()}</div>
-          <div class="sty-col">${slotBox('neck')}${slotBox('face')}</div><span class="sty-inc">+${g}% income</span><button class="sty-shuf" data-outfit-shuffle aria-label="Random outfit"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"></path><path d="M4 20 21 3"></path><path d="M21 16v5h-5"></path><path d="M15 15l6 6"></path><path d="M4 4l5 5"></path></svg>Shuffle outfit</button></div>
-        <div class="lb-ftabs sty-tabs">${['top', 'hat', 'neck', 'face', 'colors'].map(k => `<button class="lb-ft ${styleSlot === k ? 'on' : ''}" data-stab="${k}" aria-label="${k === 'colors' ? 'Colors' : SLOTS.find(x => x[0] === k)[1]}">${ic(slotIc[k], 26)}</button>`).join('')}</div></div>
-      <div class="sty-pane" data-slot="${styleSlot}">${grid}
-        <p class="bonusline"><small>Wardrobe bonus: your best item in each slot counts toward your income, so wear whatever you like.</small></p></div>${styleModalHtml()}`);
+        <div class="sty-stage"><div class="sty-col">${slotBox('top')}${slotBox('hat')}${petSlotBox(0)}</div>
+          <div class="dresser sty-art"><span class="spot"></span>${dressSparks}${bigArtist()}${petStage()}</div>
+          <div class="sty-col">${slotBox('neck')}${slotBox('face')}${petSlotBox(1)}</div><span class="sty-inc">+${g}% income</span><button class="sty-shuf" data-outfit-shuffle aria-label="Random outfit"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"></path><path d="M4 20 21 3"></path><path d="M21 16v5h-5"></path><path d="M15 15l6 6"></path><path d="M4 4l5 5"></path></svg>Shuffle outfit</button></div>
+        <div class="lb-ftabs sty-tabs">${['top', 'hat', 'neck', 'face', 'colors', 'pets'].map(k => `<button class="lb-ft ${styleSlot === k ? 'on' : ''}" data-stab="${k}" aria-label="${k === 'colors' ? 'Colors' : k === 'pets' ? 'Pets' : SLOTS.find(x => x[0] === k)[1]}">${k === 'pets' ? PAW_IC(26) + (petDot() && styleSlot !== 'pets' ? '<i class="ptdot"></i>' : '') : ic(slotIc[k], 26)}</button>`).join('')}</div></div>
+      <div class="sty-pane ${styleSlot === 'pets' ? 'petp' : ''}" data-slot="${styleSlot}">${grid}
+        <p class="bonusline" ${styleSlot === 'pets' ? 'hidden' : ''}><small>Wardrobe bonus: your best item in each slot counts toward your income, so wear whatever you like.</small></p></div>${styleModalHtml()}`);
     if (styleModal === 'rename') setTimeout(() => { const i = $('artistNameInput'); if (i) i.focus(); }, 50);
     { const pn = $('sheet').querySelector('.sty-pane'); if (pn && keepY) pn.scrollTop = keepY; }
   } else if (tab === 'rename-ok') {   // plain confirm for a paid name change: no art, it's not an achievement
@@ -9204,7 +9343,7 @@ function applyLook() {
   if (S.hs === 'short') S.hs = 'buzz';
   document.documentElement.style.setProperty('--skin', S.skin);
   document.documentElement.style.setProperty('--phones', S.phones === 'none' ? PHONES[0] : S.phones); document.documentElement.style.setProperty('--phtrim', phTrim(S.phones));
-  artist.innerHTML = smallArtist() + (dexBass() ? `<span class="bassl">${TORT(34, bassVar())}</span>` : '');   // Build 288: Bassline at your hip
+  artist.innerHTML = smallArtist() + petSide() + (dexBass() ? `<span class="bassl ${petEq(1) ? 'out' : ''}">${TORT(34, bassVar())}</span>` : '');   // Build 335: pets at your feet, Bassline steps aside for Pet 2   // Build 288: Bassline at your hip
   artist.classList.toggle('mythic', wearingMythic() && !wearingUlt()); artist.classList.toggle('ultimate', wearingUlt());
 }
 
@@ -9326,9 +9465,9 @@ function redeem(raw) {
     return; }
   if (kind === 'founder') {
     if (S.owned.founder) { toast('Founder already unlocked'); return; }
-    S.owned.founder = true; S.newItems = [...(S.newItems || []), 'founder']; save(); render(); sfx('bling'); track('code/founder'); syncChart(true);
+    S.owned.founder = true; S.owned.trailblazer = true; S.newItems = [...(S.newItems || []), 'founder', 'trailblazer']; save(); render(); sfx('bling'); track('code/founder'); syncChart(true);
     openSheet(`<div class="welcome"><h2>Founder unlocked</h2>
-      <p>You got the <b style="color:#FFD93D">Founder Tee</b>, a shirt only founding testers will ever have, plus a <b style="color:#FFD93D">★ Founding Tester</b> badge on your profile.</p>
+      <p>You got the <b style="color:#FFD93D">Founder Tee</b> and the <b style="color:#FFD93D">Trailblazer Jacket</b>, looks only founding testers will ever have, plus a <b style="color:#FFD93D">★ Founding Tester</b> badge on your profile.</p>
       <div class="dresser" style="width:100%">${bigArtist(Object.assign({}, S.equip, { top: 'founder' }))}</div></div>
       <button class="cta" data-equip="founder" data-then="close">Wear it</button><button class="ghost" data-close>Later</button>`);
   }
@@ -9370,7 +9509,7 @@ const boxCountTxt = (k, n) => n > 1 ? `${n} ${BOXES[k].name.replace(/ Style Box|
 const sboxPool = rar => ITEMS.filter(i => i.rar === rar && (rar === 'common' ? (i.id === 'basic' || i.cm) : (i.gems > 0 && !i.album && !i.gift)) && (rar !== 'ultimate' || i.ev === boxTheme('event')));
 const sboxRank = r => ['common', 'rare', 'epic', 'legendary', 'ultimate', 'mythic'].indexOf(r);
 // the odds a box really rolls with: a rarity with nothing in it yet (the new Event Ultimates) folds into the next one down, so the shown odds are always the true odds
-function boxOdds(k) { const out = [];
+function boxOdds(k) { if (k === 'pet') return BOXES.pet.odds; const out = [];
   for (const [r, p] of BOXES[k].odds) { if (sboxPool(r).length || !out.length) out.push([r, p]); else out[out.length - 1] = [out[out.length - 1][0], out[out.length - 1][1] + p]; }
   return out; }
 const boxPity = k => { const P = BOXES[k].pity; return P && sboxPool(P.rar).length ? P : null; };
@@ -9427,7 +9566,7 @@ async function sboxOpenSrv(kind, n, src) {
       st.opened[kind] = (st.opened[kind] || 0) + (x.k === 0 ? 1 : 0); out.push({ it, rar: x.rar, dup: x.dup, tk: x.tk, box: b0 + x.box, pity: x.pity, bp }); });
     left -= c; b0 += c;
   }
-  return out;
+  return out.concat(petBoxLoot(kind, b0));
 }
 // Build 286: turn a blueprint into the real item
 let bpBusy = false;
@@ -9451,7 +9590,7 @@ function sboxOpen(kind, n) {
       if (dup) st.tokens += tk; else { if (bp) S.bp = Object.assign({}, S.bp, { [it.id]: true }); else S.owned[it.id] = true; S.newItems = [...(S.newItems || []), it.id]; }
       out.push({ it, rar, dup, tk, box: b, pity: r.forced === k, bp }); });
   }
-  return out;
+  return out.concat(petBoxLoot(kind, n));
 }
 let sboxKind = 'big', sboxLast = [];
 // box art (Build 233): files in art/boxes. closed = white-outlined (shop, stack, popups), open and glow = the reveal screen.
@@ -9468,7 +9607,7 @@ const boxSparks = (n, seed = 1, cls = '') => Array.from({ length: Math.min(n, SP
   return `<i class="spk bspk ${cls}" style="left:${14 + a * .66}%;top:${18 + b * .58}%;animation-delay:-${((i * .63 + seed * .37) % 2.4).toFixed(2)}s;--k:${(.55 + (i % 3) * .25).toFixed(2)}"></i>`; }).join('');
 const boxArt = (k, sz, state = 'closed') => `<img class="boxart" src="art/boxes/${boxTheme(k)}-${state}.webp" width="${sz}" height="${sz}" alt="" draggable="false">`;
 const sboxOdds = k => `<div class="sb-odds" style="--n:${boxOdds(k).length}">${boxOdds(k).map(([r, p]) => { const [rn, rc] = RARITY[r];
-  return `<div class="sb-o" style="--rc:${rc}"><span class="sb-q">?</span><b>${rn}</b><em>${p}%</em></div>`; }).join('')}</div>`;
+  return `<div class="sb-o" style="--rc:${rc}"><span class="sb-q">${k === 'pet' ? petEgg(r, 30) : '?'}</span><b>${rn}</b><em>${p}%</em></div>`; }).join('')}</div>`;
 const sboxPityRow = (label, left, total, rc) => `<div class="sb-pity"><span class="rt"><b>${label}</b><span>guaranteed within <b>${left}</b> box${left === 1 ? '' : 'es'}</span></span>
   <span class="sb-pbar"><i style="width:${Math.round((total - left) / total * 100)}%;background:${rc}"></i></span></div>`;
 const pityLeft = k => boxPity(k) ? boxPity(k).n - (sboxState().pity[k] || 0) : 0;
@@ -9479,31 +9618,18 @@ function sboxBtns(k) {
     <button class="cta gemcta" data-sbox-open="${k}:5" ${S.gems < B.cost5 ? 'disabled' : ''}>Open 5 <span class="gemprice">${GEM_MINI}${B.cost5}</span></button></div>`;
 }
 // Build 246 (like Eatventure): the box window is just the box and its buttons; the chances sit behind the "i"
-function sboxSheet() {
-  const k = sboxKind, B = BOXES[k], noUlt = k === 'event' && !sboxPool('ultimate').length;
-  return `<div class="sheet-head"><h2>${B.name.replace(' Style', '')}</h2>${closeBtn()}</div>
-    <div class="sbp"><span class="sbp-n">${B.rolls} outfits</span>
-      <span class="sbp-art"><span class="bx-rays"></span><span class="sbp-sun"></span><span class="bx-wrap">${boxArt(k, 102)}${boxSparks(5, k.length + 7)}</span><button class="sbp-i" data-sbox-odds="${k}" aria-label="Chances">i</button></span>
-      ${sboxBtns(k)}
-      ${k === 'event' && !boxBuyable(k) ? `<p class="cnote sb-closed">On sale Thursday with the ${EV_DEFS[boxTheme('event')] ? EV_DEFS[boxTheme('event')].name : ''} Event</p>` : noUlt ? '<p class="cnote sb-closed">Brand-new Ultimates are on the way.</p>' : ''}</div>`;
-}
+function sboxSheet() { return evBoxSheet(); }
 let sboxOddsFrom = null;   // 'sbox' when the odds came from the box window (Back returns there); otherwise X only
-function sboxOddsSheet() {
-  const k = sboxKind, B = BOXES[k], st = sboxState(), P = boxPity(k);
-  return `<div class="sheet-head"><h2>Chances</h2>${sboxOddsFrom === 'sbox' ? headBtns(`data-sbox-view="${k}"`) : closeBtn()}</div>
-    <div class="sbo-top"><span class="sbo-art">${boxArt(k, 54)}</span><span class="rt"><b>${B.name.replace(' Style', '')}</b><span>${B.rolls} outfits per box</span></span></div>
-    ${sboxOdds(k)}
-    ${P ? `<div class="sec"><h3>Bad-luck protection</h3>${sboxPityRow(RARITY[P.rar][0], pityLeft(k), P.n, RARITY[P.rar][1])}</div>` : ''}
-    <p class="cnote">Duplicates become Style Tokens · <b>${st.tokens}</b></p>`;
-}
+function sboxOddsSheet() { return evOddsSheet(); }
 let sboxBusy = 0;
 document.addEventListener('click', e => {
   const od = e.target.closest('[data-sbox-odds]'); if (od) { e.stopPropagation(); sfx('tap'); boxPopClose(); sboxKind = od.dataset.sboxOdds;
-    sboxOddsFrom = floatKey === 'sbox' || (sheetKey === 'sbox' && !floatKey) ? 'sbox' : null; if (!['shop', 'inv', 'sbox'].includes(sheetKey)) sheetKey = null; return openTab('sbox-odds'); }
-  const v = e.target.closest('[data-sbox-view]'); if (v) { sfx('tap'); boxPopClose(); if (v.dataset.sboxView) sboxKind = v.dataset.sboxView; if (!['shop', 'inv'].includes(sheetKey)) sheetKey = null; return openTab('sbox'); }
+    sboxOddsFrom = floatKey === 'sbox' || (sheetKey === 'sbox' && !floatKey) ? 'sbox' : null; if (!['shop', 'inv', 'sbox', 'style'].includes(sheetKey)) sheetKey = null; return openTab('sbox-odds'); }
+  const v = e.target.closest('[data-sbox-view]'); if (v) { sfx('tap'); boxPopClose(); if (v.dataset.sboxView) sboxKind = v.dataset.sboxView; if (!['shop', 'inv', 'style'].includes(sheetKey)) sheetKey = null; return openTab('sbox'); }
   const o = e.target.closest('[data-sbox-open]'); if (!o || o.disabled || Date.now() < sboxBusy) return;
   const [k, how] = o.dataset.sboxOpen.split(':'), B = BOXES[k]; if (!B) return;
   const n = how === '5' ? 5 : 1, cost = n === 5 ? B.cost5 : B.cost;
+  if (k === 'pet') return petBoxBuy(n);
   if (!boxBuyable(k)) { sfx('denied'); return toast('Event Boxes are sold only while an event is live'); }
   if (S.gems < cost) { sfx('denied'); return toast('Not enough gems'); }
   sboxBusy = Date.now() + 700; bumpRev(); S.gems -= cost; sboxKind = k; track('sbox/' + k + '/buy' + n);
@@ -9526,7 +9652,7 @@ function boxStackUpd() {
   b.innerHTML = `<span class="bs-art">${boxArt(k, 44)}${boxSparks(2, 5, 'sm')}</span><span class="bs-n">${n}</span>`;
   b.setAttribute('aria-label', `${n} Style Box${n === 1 ? '' : 'es'} to open`);
 }
-const boxCardHtml = (x, big) => { const [rn, rc] = RARITY[x.rar];
+const boxCardHtml = (x, big) => { if (x.pet) return petBoxCard(x, big); const [rn, rc] = RARITY[x.rar];
   return `<div class="bx-card ${big ? 'big' : ''} ${x.bp ? 'bpc' : ''}" style="--rc:${rc}">${x.dup ? `<span class="bx-c">+${x.tk}</span>` : '<span class="bx-c new">New</span>'}
     <span class="bx-art">${itemArt(x.it, big ? 92 : 50)}</span><span class="bx-band">${rn}</span>${big ? `<b class="bx-name">${x.it.name}</b>` : ''}</div>`; };
 const boxSorted = res => [...res].sort((a, b) => sboxRank(b.rar) - sboxRank(a.rar));
@@ -9567,7 +9693,7 @@ function boxOpenDraw() {
   const { res, kind, i, src } = BOXO, n = res.length, done = i >= n, left = Math.max(0, n - Math.max(0, i + 1));
   const B = BOXES[kind];
   let mid = '';
-  if (i >= 0 && !done) mid = `<div class="bo-one" key="${i}">${boxCardHtml(res[i], true)}<p class="bo-name">${res[i].it.name}</p><p class="bo-res">${res[i].dup ? `Duplicate · +${res[i].tk} Style Token${res[i].tk === 1 ? '' : 's'}` : res[i].bp ? `New ${RARITY[res[i].rar][0]}! Collect all ${bpProg(res[i].it)[1]} ${RARITY[bpNeed(res[i].it)][0]} ${BP_SLOT[res[i].it.slot]} to build it` : 'New outfit!'}${res[i].pity ? ' · guaranteed' : ''}</p></div>`;
+  if (i >= 0 && !done) mid = `<div class="bo-one" key="${i}">${boxCardHtml(res[i], true)}<p class="bo-name">${res[i].it.name}</p><p class="bo-res">${res[i].pet ? petResLine(res[i]) : res[i].dup ? `Duplicate · +${res[i].tk} Style Token${res[i].tk === 1 ? '' : 's'}` : res[i].bp ? `New ${RARITY[res[i].rar][0]}! Collect all ${bpProg(res[i].it)[1]} ${RARITY[bpNeed(res[i].it)][0]} ${BP_SLOT[res[i].it.slot]} to build it` : 'New outfit!'}${res[i].pity ? ' · guaranteed' : ''}</p></div>`;
   if (done) mid = `<div class="bo-all c${Math.min(n, 3)}">${res.map(x => boxCardHtml(x)).join('')}</div>${tokenLine(res) ? `<p class="bo-tk">${tokenLine(res)}</p>` : ''}`;
   const more = done ? (src === 'shop' ? (boxBuyable(kind) ? `<button class="cta gemcta bo-more" data-sbox-open="${kind}:1" ${S.gems < B.cost ? 'disabled' : ''}>Open 1 more <span class="gemprice">${GEM_MINI}${B.cost}</span></button>` : '')
     : boxOwned(kind) ? `<button class="cta bo-more" data-boxopen="${kind}:1">Open next <small>${boxOwned(kind)} left</small></button>` : '') : '';
@@ -9636,7 +9762,7 @@ function tick(t) {
   });
   fanTick(dt); backerTick(dt); ratTick(dt);
   acc += realDt; saveAcc += realDt; S.stats.playSec += dt;
-  if (acc > 0.1) { render(); acc = 0; }
+  if (acc > 0.1) { petCheck(); render(); acc = 0; }
   if (saveAcc > 5) { save(); saveAcc = 0; }
   chartAcc += realDt; if (chartAcc > 180) { chartAcc = 0; syncChart(); }
   requestAnimationFrame(tick);
@@ -10727,8 +10853,7 @@ const TORT = (w = 100, v) => { const k = 'tb' + (TORT_N++), P = BASS_V[v] || BAS
   <circle cx="50" cy="40" r="25" fill="${P.hd}"/><g clip-path="url(#${k}h)"><ellipse cx="50" cy="60" rx="25" ry="10" fill="${P.sk2}"/></g><circle cx="50" cy="40" r="25" fill="none" stroke="#14122A" stroke-width="4"/>
   <ellipse cx="41" cy="41" rx="4.6" ry="5.6" fill="#14122A"/><ellipse cx="59" cy="41" rx="4.6" ry="5.6" fill="#14122A"/><circle cx="42.6" cy="39" r="1.7" fill="#fff"/><circle cx="60.6" cy="39" r="1.7" fill="#fff"/>
   <ellipse cx="35" cy="50" rx="4.2" ry="2.6" fill="#FF9FB0" opacity=".85"/><ellipse cx="65" cy="50" rx="4.2" ry="2.6" fill="#FF9FB0" opacity=".85"/><path d="M45 51q5 4 10 0" stroke="#14122A" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-  <path d="M23.5 36C23.5 6 76.5 6 76.5 36" fill="none" stroke="#14122A" stroke-width="7.5" stroke-linecap="round"/><path d="M23.5 36C23.5 6 76.5 6 76.5 36" fill="none" stroke="${P.ph}" stroke-width="3" stroke-linecap="round"/>
-  <rect x="17" y="30" width="12" height="18" rx="5.5" fill="${P.ph}" stroke="#14122A" stroke-width="3"/><rect x="71" y="30" width="12" height="18" rx="5.5" fill="${P.ph}" stroke="#14122A" stroke-width="3"/></svg>`; };
+  </svg>`; };
 const DEX_TITLE = 'Dex’s Protégé';
 const myTitleTag = () => dexDone() ? `<span class="ttl dxttl">${DEX_TITLE}</span>` : titleTag(S.albums, S.maxLoc);
 
@@ -10942,11 +11067,395 @@ const EV_ART2 = {
   hype: `<svg width="72" height="72" viewBox="0 0 64 64" aria-hidden="true">${EV_BURST('#FFD9C6')}<path d="M36 6 L15 36 H29 L25 58 L49 25 H35 L39 6 Z" fill="#FF9F43" stroke="${EVK}" stroke-width="3" stroke-linejoin="round"></path><path d="M35 11 L21 32" stroke="#FFD08A" stroke-width="2.6" stroke-linecap="round"></path>${evStarP(51, 13, 4, '#FFD93D')}${evStarP(13, 50, 3.4, '#FFD93D')}</svg>`,
 };
 
+// ---------- Pets (Build 335, like Eatventure): eggs, Pet Food, two pet slots, merging and the Pet Box ----------
+// Any animal can come at any rarity. Pet 1 (album 3) adds the pet's income, same as a top of that rarity. Pet 2 (album 10) gives the
+// animal's perk instead, stronger with rarity. Eggs hatch a random animal of the egg's rarity for Pet Food. 5 eggs or 3 of the same pet
+// make one of the next rarity. Eggs and Pet Food come from the Pet Box and, now and then, from Style Boxes. All of it lives in S.pet.
+const PET_RAR = ['common', 'rare', 'epic', 'legendary', 'ultimate', 'mythic'];
+const PET_PCT = { common: 0.03, rare: 0.09, epic: 0.27, legendary: 0.81, ultimate: 2.43, mythic: 3.65 };
+const PET_HATCH = { common: 100, rare: 300, epic: 900, legendary: 2700, ultimate: 8100, mythic: 24300 };   // Eatventure's Feed to hatch
+const pcx = x => Math.round(x * 100) + '%';
+// each animal hatches from one rarity's eggs (like Eatventure); merging 3 pets of a rarity lifts the one you pick to the next rarity
+const PET_PERKS = {
+  backer: { fx: [0.1, 0.15, 0.2, 0.3, 0.4, 0.5], txt: x => `+${pcx(x)} Backer visits` },
+  offline: { fx: [0.5, 1, 1.5, 2, 3, 4], txt: x => `+${x}h offline time` },
+  hype: { fx: [0.05, 0.1, 0.15, 0.2, 0.25, 0.3], txt: x => `+${pcx(x)} Hype per ad` },
+  coins: { fx: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6], txt: x => `+${pcx(x)} bonus coins` },
+  food: { fx: [0.05, 0.1, 0.15, 0.2, 0.25, 0.3], txt: x => `+${pcx(x)} Pet Food` },
+};
+const PET_SP = {
+  chick: { name: 'Chick', home: 'common', perk: 'backer' },
+  cat: { name: 'Cat', home: 'rare', perk: 'food' }, hedgehog: { name: 'Hedgehog', home: 'rare', perk: 'offline' },
+  axolotl: { name: 'Axolotl', home: 'epic', perk: 'hype' }, frog: { name: 'Frog', home: 'epic', perk: 'coins' },
+  koala: { name: 'Koala', home: 'legendary', perk: 'offline' }, penguin: { name: 'Penguin', home: 'legendary', perk: 'food' },
+  unicorn: { name: 'Unicorn', home: 'ultimate', perk: 'backer' }, owl: { name: 'Owl', home: 'ultimate', perk: 'hype' },
+};
+// eggs to merge (like Eatventure): the egg you pick plus this many more of its rarity make one egg of the next rarity
+const EGG_NEED = { common: 5, rare: 5, epic: 9, legendary: 4 };
+const PET_IDS = Object.keys(PET_SP), petPool = r => PET_IDS.filter(sp => PET_SP[sp].home === r);
+const PET_AT = [3, 10], PET_MERGE = 3, PET_START_FOOD = 100;
+const PETBOX_ODDS = [['common', 59.1], ['rare', 28], ['epic', 11], ['legendary', 1.4], ['ultimate', 0.5]], PETBOX_EGGS = 3, PETBOX_FOOD = 150;
+// extra rolls on Style Boxes (on top of the outfits): Small Boxes bring Pet Food (7-13) and now and then a Common or Rare egg; Big Boxes an Epic or Legendary egg
+const PET_BOXLOOT = { small: { eggs: [['common', 1], ['rare', 0.25]], food: [23.75, 6, 14] }, big: { eggs: [['epic', 2], ['legendary', 0.25]] } };
+function petS() { let p = S.pet; if (!p || typeof p !== 'object') p = S.pet = {};
+  if (!p.eggs || typeof p.eggs !== 'object') p.eggs = {}; if (!p.have || typeof p.have !== 'object') p.have = {};
+  if (!Array.isArray(p.eq)) p.eq = [null, null]; if (!(p.food >= 0)) p.food = 0; return p; }
+const petKey = (sp, r) => sp + ':' + r;
+const petParse = k => { const [sp, r] = String(k || '').split(':'); return PET_SP[sp] && PET_RAR.includes(r) ? { sp, r, k: sp + ':' + r } : null; };
+const petOpen = i => (S.albums || 0) >= PET_AT[i];
+const petsOn = () => petOpen(0);
+const petEq = i => { const p = petS(), q = petParse(p.eq[i]); return petOpen(i) && q && (p.have[q.k] || 0) > 0 ? q : null; };
+const petIncome = () => { const q = S && S.pet && petEq(0); return q ? PET_PCT[q.r] : 0; };
+const petPerk = t => { const q = S && S.pet && petEq(1); return q && PET_SP[q.sp].perk === t ? PET_PERKS[t].fx[PET_RAR.indexOf(q.r)] : 0; };
+const petName = q => `${RARITY[q.r][0]} ${PET_SP[q.sp].name}`;
+const petPerkTxt = q => { const P = PET_PERKS[PET_SP[q.sp].perk]; return P.txt(P.fx[PET_RAR.indexOf(q.r)]); };
+function petFoodAdd(n) { const p = petS(), g = Math.round(n * (1 + petPerk('food'))); p.food += g; return g; }
+// first time Pets open: one Common egg and enough Pet Food to hatch it
+function petCheck() { if (!S || !S.onboarded || !petsOn()) return; const p = petS(); if (p.start) return;
+  p.start = 1; p.eggs.common = (p.eggs.common || 0) + 1; p.food += PET_START_FOOD; p.dot = 1; save();
+  toast('Pets unlocked! Your first egg is waiting in Style'); }
+const petDot = () => { if (!S || !S.pet || !petsOn()) return false; const p = petS();
+  return !!p.dot || PET_RAR.some(r => (p.eggs[r] || 0) > 0 && p.food >= PET_HATCH[r]) || petMerges().length > 0; };
+
+// ---------- art: bold outlines like Bassline, no headphones ----------
+const PO = '#14122A';
+const pEyes = (y, dx, r) => `<ellipse cx="${50 - dx}" cy="${y}" rx="${r}" ry="${r * 1.2}" fill="${PO}"/><ellipse cx="${50 + dx}" cy="${y}" rx="${r}" ry="${r * 1.2}" fill="${PO}"/><circle cx="${51.6 - dx}" cy="${y - 2}" r="1.7" fill="#fff"/><circle cx="${51.6 + dx}" cy="${y - 2}" r="1.7" fill="#fff"/>`;
+const pBlush = (y, dx) => `<ellipse cx="${50 - dx}" cy="${y}" rx="4.4" ry="2.6" fill="#FF8FA8" opacity=".85"/><ellipse cx="${50 + dx}" cy="${y}" rx="4.4" ry="2.6" fill="#FF8FA8" opacity=".85"/>`;
+const pWrap = (w, body) => `<svg width="${w}" height="${Math.round(w * 1.2)}" viewBox="0 0 100 120" aria-hidden="true"><ellipse cx="50" cy="115" rx="28" ry="4.5" fill="rgba(0,0,0,.18)"/>${body}</svg>`;
+const PET_ART = {
+  bluebird: w => pWrap(w, `<path d="M46 44 C40 30 46 22 52 24 C50 30 52 36 56 42 C58 32 66 28 70 32 C64 34 62 40 60 46 Z" fill="#5C8EF0" stroke="${PO}" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M16 74 q-10 14 6 24 q8-12-6-24z" fill="#5C8EF0" stroke="${PO}" stroke-width="3.5" stroke-linejoin="round"/><path d="M84 74 q10 14-6 24 q-8-12 6-24z" fill="#5C8EF0" stroke="${PO}" stroke-width="3.5" stroke-linejoin="round"/>
+    <ellipse cx="50" cy="74" rx="34" ry="34" fill="#7FB2FF" stroke="${PO}" stroke-width="4"/><ellipse cx="50" cy="87" rx="21" ry="18" fill="#EAF3FF"/>
+    ${pEyes(64, 12, 4.4)}${pBlush(73, 21)}<path d="M43 72 L57 72 L50 81 Z" fill="#FFB43D" stroke="${PO}" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M42 107v6M48 107v6M52 107v6M58 107v6" stroke="#FFB43D" stroke-width="4" stroke-linecap="round"/>`),
+  hedgehog: w => pWrap(w, `<g transform="translate(6 14) scale(.88)"><path d="M12 62 L4 48 L18 46 L12 30 L28 34 L28 16 L42 26 L50 10 L58 26 L72 16 L72 34 L88 30 L82 46 L96 48 L88 62 L94 76 L80 80 L80 98 L20 98 L20 80 L6 76 Z" fill="#7A5236" stroke="${PO}" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="50" cy="90" rx="26" ry="22" fill="#9A6B45" stroke="${PO}" stroke-width="4"/><ellipse cx="50" cy="95" rx="16" ry="14" fill="#F6DDB8"/>
+    <ellipse cx="36" cy="111" rx="8" ry="5" fill="#E8C49A" stroke="${PO}" stroke-width="3"/><ellipse cx="64" cy="111" rx="8" ry="5" fill="#E8C49A" stroke="${PO}" stroke-width="3"/>
+    <ellipse cx="50" cy="56" rx="24" ry="22" fill="#F6DDB8" stroke="${PO}" stroke-width="4"/>${pEyes(53, 9, 4.2)}${pBlush(62, 15)}
+    <ellipse cx="50" cy="63" rx="4.2" ry="3.2" fill="${PO}"/><path d="M45 68q5 3.5 10 0" stroke="${PO}" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>`),
+  axolotl: w => pWrap(w, `<ellipse cx="50" cy="90" rx="25" ry="21" fill="#FF9EC7" stroke="${PO}" stroke-width="4"/><ellipse cx="50" cy="94" rx="14" ry="12" fill="#FFD3E6"/>
+    <path d="M72 96q20 2 22-14" stroke="${PO}" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M72 96q20 2 22-14" stroke="#FF9EC7" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <ellipse cx="37" cy="111" rx="7.5" ry="4.8" fill="#FF9EC7" stroke="${PO}" stroke-width="3"/><ellipse cx="63" cy="111" rx="7.5" ry="4.8" fill="#FF9EC7" stroke="${PO}" stroke-width="3"/>
+    <g stroke="${PO}" stroke-width="3" fill="#F06AAE"><ellipse cx="17" cy="34" rx="9" ry="5" transform="rotate(-35 17 34)"/><ellipse cx="13" cy="47" rx="9" ry="5"/><ellipse cx="17" cy="60" rx="9" ry="5" transform="rotate(35 17 60)"/>
+      <ellipse cx="83" cy="34" rx="9" ry="5" transform="rotate(35 83 34)"/><ellipse cx="87" cy="47" rx="9" ry="5"/><ellipse cx="83" cy="60" rx="9" ry="5" transform="rotate(-35 83 60)"/></g>
+    <ellipse cx="50" cy="48" rx="28" ry="23" fill="#FFB0D2" stroke="${PO}" stroke-width="4"/>${pEyes(48, 15, 4.2)}${pBlush(57, 22)}
+    <path d="M40 58q10 8 20 0" stroke="${PO}" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <ellipse cx="29" cy="88" rx="6" ry="5.5" fill="#FF9EC7" stroke="${PO}" stroke-width="3"/><ellipse cx="71" cy="88" rx="6" ry="5.5" fill="#FF9EC7" stroke="${PO}" stroke-width="3"/>`),
+  fox: w => pWrap(w, `<path d="M70 100q30 0 24-34q-2 18-22 22" fill="#F28C38" stroke="${PO}" stroke-width="4" stroke-linejoin="round"/><path d="M90 74q3-6 4-8q2 12-6 20q2-6 2-12z" fill="#FFF6EA"/>
+    <ellipse cx="50" cy="90" rx="24" ry="21" fill="#F28C38" stroke="${PO}" stroke-width="4"/><ellipse cx="50" cy="94" rx="13" ry="14" fill="#FFF6EA"/>
+    <ellipse cx="37" cy="111" rx="7.5" ry="4.8" fill="#3A2A2A" stroke="${PO}" stroke-width="3"/><ellipse cx="63" cy="111" rx="7.5" ry="4.8" fill="#3A2A2A" stroke="${PO}" stroke-width="3"/>
+    <path d="M24 40 L22 8 L44 26 Z" fill="#F28C38" stroke="${PO}" stroke-width="4" stroke-linejoin="round"/><path d="M27 30 L26 15 L37 25 Z" fill="#FFE2C6"/>
+    <path d="M76 40 L78 8 L56 26 Z" fill="#F28C38" stroke="${PO}" stroke-width="4" stroke-linejoin="round"/><path d="M73 30 L74 15 L63 25 Z" fill="#FFE2C6"/>
+    <path d="M20 46 Q20 22 50 22 Q80 22 80 46 Q80 66 50 74 Q20 66 20 46 Z" fill="#F7983F" stroke="${PO}" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M28 54 Q40 52 50 74 Q60 52 72 54 Q66 68 50 74 Q34 68 28 54 Z" fill="#FFF6EA"/>${pEyes(47, 12, 4.4)}${pBlush(56, 21)}
+    <ellipse cx="50" cy="60" rx="4.4" ry="3.2" fill="${PO}"/><path d="M45 65q5 3.5 10 0" stroke="${PO}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`),
+  cat: w => pWrap(w, `<path d="M70 102q26 2 22-24q-1-8-8-6q4 16-14 20" fill="#B7A8D8" stroke="${PO}" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="50" cy="90" rx="24" ry="21" fill="#B7A8D8" stroke="${PO}" stroke-width="4"/><ellipse cx="50" cy="94" rx="13" ry="13" fill="#F4F0FF"/>
+    <ellipse cx="37" cy="111" rx="7.5" ry="4.8" fill="#F4F0FF" stroke="${PO}" stroke-width="3"/><ellipse cx="63" cy="111" rx="7.5" ry="4.8" fill="#F4F0FF" stroke="${PO}" stroke-width="3"/>
+    <path d="M22 44 L24 14 L44 30 Z" fill="#B7A8D8" stroke="${PO}" stroke-width="4" stroke-linejoin="round"/><path d="M27 33 L28 21 L37 29 Z" fill="#FFB3C8"/>
+    <path d="M78 44 L76 14 L56 30 Z" fill="#B7A8D8" stroke="${PO}" stroke-width="4" stroke-linejoin="round"/><path d="M73 33 L72 21 L63 29 Z" fill="#FFB3C8"/>
+    <ellipse cx="50" cy="50" rx="30" ry="25" fill="#C4B6E4" stroke="${PO}" stroke-width="4"/><path d="M44 27 l2 8 M50 26 v9 M56 27 l-2 8" stroke="#8F80B8" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="50" cy="60" rx="12" ry="8" fill="#F4F0FF"/>${pEyes(48, 12, 4.4)}${pBlush(57, 20)}
+    <path d="M47 56h6l-3 3z" fill="#FF7E9A" stroke="${PO}" stroke-width="1.8" stroke-linejoin="round"/><path d="M44 61q3 3 6 0q3 3 6 0" stroke="${PO}" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <path d="M18 52h12M18 58l12-2M82 52H70M82 58l-12-2" stroke="${PO}" stroke-width="1.8" stroke-linecap="round"/>`),
+};
+// Build 335: the rest of the roster (1 Common, 2 Rare, 3 Epic, 3 Legendary, 3 Ultimate)
+Object.assign(PET_ART, {
+  chick: w => pWrap(w, `<path d="M38 30 q-2-10 6-12 q-1 6 4 9 q2-9 10-7 q-6 3-5 10z" fill="#FFD84D" stroke="${PO}" stroke-width="3" stroke-linejoin="round"/>
+    <ellipse cx="50" cy="66" rx="31" ry="34" fill="#FFE15C" stroke="${PO}" stroke-width="4"/>
+    <path d="M22 70 q-8 8 0 16 q6-6 6-12z M78 70 q8 8 0 16 q-6-6-6-12z" fill="#FFCF3A" stroke="${PO}" stroke-width="3" stroke-linejoin="round"/>
+    ${pEyes(60, 11, 4.4)}${pBlush(70, 19)}<path d="M44 68 L56 68 L50 76 Z" fill="#FF9A3C" stroke="${PO}" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M18 86 L26 80 L32 88 L40 80 L46 88 L54 80 L60 88 L68 80 L74 88 L82 80 L84 92 Q82 112 50 112 Q18 112 16 92 Z" fill="#FFFFFF" stroke="${PO}" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M30 98 q4 6 10 4" stroke="#D9D4C8" stroke-width="3" fill="none" stroke-linecap="round"/>`),
+  frog: w => pWrap(w, `<ellipse cx="50" cy="90" rx="30" ry="21" fill="#62C35A" stroke="${PO}" stroke-width="4"/><ellipse cx="50" cy="95" rx="18" ry="13" fill="#D8F2B5"/>
+    <ellipse cx="28" cy="110" rx="11" ry="5" fill="#4FAE48" stroke="${PO}" stroke-width="3"/><ellipse cx="72" cy="110" rx="11" ry="5" fill="#4FAE48" stroke="${PO}" stroke-width="3"/>
+    <ellipse cx="50" cy="58" rx="36" ry="24" fill="#6ED066" stroke="${PO}" stroke-width="4"/>
+    <circle cx="31" cy="38" r="13" fill="#6ED066" stroke="${PO}" stroke-width="4"/><circle cx="69" cy="38" r="13" fill="#6ED066" stroke="${PO}" stroke-width="4"/>
+    <circle cx="31" cy="38" r="8" fill="#fff"/><circle cx="69" cy="38" r="8" fill="#fff"/><circle cx="32" cy="39" r="4.8" fill="${PO}"/><circle cx="70" cy="39" r="4.8" fill="${PO}"/><circle cx="33.6" cy="37" r="1.6" fill="#fff"/><circle cx="71.6" cy="37" r="1.6" fill="#fff"/>
+    ${pBlush(64, 24)}<path d="M34 64 q16 12 32 0" stroke="${PO}" stroke-width="3" fill="none" stroke-linecap="round"/>`),
+  koala: w => pWrap(w, `<ellipse cx="50" cy="90" rx="25" ry="21" fill="#9AA3B2" stroke="${PO}" stroke-width="4"/><ellipse cx="50" cy="94" rx="14" ry="13" fill="#E4E7EE"/>
+    <ellipse cx="37" cy="111" rx="7.5" ry="4.8" fill="#8A93A2" stroke="${PO}" stroke-width="3"/><ellipse cx="63" cy="111" rx="7.5" ry="4.8" fill="#8A93A2" stroke="${PO}" stroke-width="3"/>
+    <circle cx="20" cy="36" r="15" fill="#A9B2C0" stroke="${PO}" stroke-width="4"/><circle cx="20" cy="37" r="8" fill="#F1E6EA"/>
+    <circle cx="80" cy="36" r="15" fill="#A9B2C0" stroke="${PO}" stroke-width="4"/><circle cx="80" cy="37" r="8" fill="#F1E6EA"/>
+    <ellipse cx="50" cy="50" rx="29" ry="25" fill="#B3BCC9" stroke="${PO}" stroke-width="4"/>
+    ${pEyes(46, 13, 4)}${pBlush(57, 21)}<ellipse cx="50" cy="55" rx="7.5" ry="9" fill="#3A3550" stroke="${PO}" stroke-width="2.5"/><ellipse cx="48" cy="51" rx="2.2" ry="2.6" fill="#fff" opacity=".6"/>`),
+  penguin: w => pWrap(w, `<path d="M20 72 q-10 12 -4 24 q8-4 10-16z M80 72 q10 12 4 24 q-8-4 -10-16z" fill="#2E3446" stroke="${PO}" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M50 18 C76 18 84 50 84 76 C84 102 70 110 50 110 C30 110 16 102 16 76 C16 50 24 18 50 18 Z" fill="#3A4157" stroke="${PO}" stroke-width="4"/>
+    <path d="M50 40 C68 40 72 60 72 80 C72 98 62 104 50 104 C38 104 28 98 28 80 C28 60 32 40 50 40 Z" fill="#FFFFFF"/>
+    <path d="M30 46 C34 34 66 34 70 46 C64 42 56 48 50 48 C44 48 36 42 30 46 Z" fill="#3A4157"/>
+    ${pEyes(54, 10, 4.2)}${pBlush(63, 17)}<path d="M44 62 L56 62 L50 70 Z" fill="#FF9F2E" stroke="${PO}" stroke-width="3" stroke-linejoin="round"/>
+    <ellipse cx="38" cy="111" rx="9" ry="4.6" fill="#FF9F2E" stroke="${PO}" stroke-width="3"/><ellipse cx="62" cy="111" rx="9" ry="4.6" fill="#FF9F2E" stroke="${PO}" stroke-width="3"/>`),
+  dragon: w => pWrap(w, `<path d="M70 98 q22 4 24-12 q-2-6-6-4 q0 8-16 8" fill="#5FD0A6" stroke="${PO}" stroke-width="4" stroke-linejoin="round"/><path d="M90 80 l6-6 l1 9z" fill="#A27BF0" stroke="${PO}" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M24 72 L4 58 L10 76 L2 82 L22 86 Z M76 72 L96 58 L90 76 L98 82 L78 86 Z" fill="#A27BF0" stroke="${PO}" stroke-width="3.5" stroke-linejoin="round"/>
+    <ellipse cx="50" cy="90" rx="25" ry="21" fill="#5FD0A6" stroke="${PO}" stroke-width="4"/><path d="M40 80 h20 M38 88 h24 M40 96 h20" stroke="#F6E7A8" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="37" cy="111" rx="7.5" ry="4.8" fill="#4BB890" stroke="${PO}" stroke-width="3"/><ellipse cx="63" cy="111" rx="7.5" ry="4.8" fill="#4BB890" stroke="${PO}" stroke-width="3"/>
+    <path d="M32 30 L26 10 L42 24 Z M68 30 L74 10 L58 24 Z" fill="#FFF2C4" stroke="${PO}" stroke-width="3.5" stroke-linejoin="round"/>
+    <ellipse cx="50" cy="48" rx="29" ry="24" fill="#6EDDB3" stroke="${PO}" stroke-width="4"/>
+    ${pEyes(46, 12, 4.6)}${pBlush(56, 20)}<circle cx="45" cy="57" r="1.6" fill="${PO}"/><circle cx="55" cy="57" r="1.6" fill="${PO}"/><path d="M44 63 q6 5 12 0" stroke="${PO}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`),
+  unicorn: w => pWrap(w, `<path d="M72 96 q18 2 20-14 q-6 4-10 2 q4 6-10 8" fill="#FF9ACB" stroke="${PO}" stroke-width="3.5" stroke-linejoin="round"/>
+    <ellipse cx="50" cy="90" rx="25" ry="21" fill="#FFFFFF" stroke="${PO}" stroke-width="4"/>
+    <rect x="31" y="100" width="11" height="12" rx="4" fill="#FFFFFF" stroke="${PO}" stroke-width="3"/><rect x="58" y="100" width="11" height="12" rx="4" fill="#FFFFFF" stroke="${PO}" stroke-width="3"/>
+    <path d="M31 109h11M58 109h11" stroke="#C9B3FA" stroke-width="3"/>
+    <path d="M30 26 L24 12 L38 22 Z M70 26 L76 12 L62 22 Z" fill="#FFFFFF" stroke="${PO}" stroke-width="3.5" stroke-linejoin="round"/>
+    <ellipse cx="50" cy="50" rx="27" ry="25" fill="#FFFFFF" stroke="${PO}" stroke-width="4"/>
+    <path d="M24 46 C18 30 30 18 46 22 C38 28 34 36 34 46 Z" fill="#FF9ACB" stroke="${PO}" stroke-width="3" stroke-linejoin="round"/><path d="M30 44 C28 34 34 28 42 26" stroke="#9FD8FF" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M44 25 L50 3 L56 25 Z" fill="#FFD24D" stroke="${PO}" stroke-width="3.2" stroke-linejoin="round"/><path d="M47 17 l6-2 M46 21 l8-2" stroke="#D99A1A" stroke-width="2"/>
+    ${pEyes(50, 11, 4.2)}${pBlush(60, 19)}<ellipse cx="50" cy="64" rx="12" ry="7" fill="#FFE3EF"/><circle cx="46" cy="64" r="1.6" fill="${PO}"/><circle cx="54" cy="64" r="1.6" fill="${PO}"/>`),
+  owl: w => pWrap(w, `<path d="M50 20 C78 20 86 50 86 76 C86 102 70 112 50 112 C30 112 14 102 14 76 C14 50 22 20 50 20 Z" fill="#A9754B" stroke="${PO}" stroke-width="4"/>
+    <path d="M22 30 L18 12 L36 24 Z M78 30 L82 12 L64 24 Z" fill="#A9754B" stroke="${PO}" stroke-width="3.5" stroke-linejoin="round"/>
+    <ellipse cx="50" cy="86" rx="20" ry="20" fill="#F1D9B5"/><path d="M42 80 q4 4 8 0 q4 4 8 0 M40 90 q5 4 10 0 q5 4 10 0" stroke="#C99F70" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M14 70 q-4 18 10 28 q4-16 0-28z M86 70 q4 18 -10 28 q-4-16 0-28z" fill="#8E5F3A" stroke="${PO}" stroke-width="3.5" stroke-linejoin="round"/>
+    <circle cx="35" cy="48" r="13" fill="#FFF4DE" stroke="${PO}" stroke-width="3.5"/><circle cx="65" cy="48" r="13" fill="#FFF4DE" stroke="${PO}" stroke-width="3.5"/>
+    <circle cx="36" cy="49" r="6" fill="${PO}"/><circle cx="66" cy="49" r="6" fill="${PO}"/><circle cx="38" cy="47" r="2" fill="#fff"/><circle cx="68" cy="47" r="2" fill="#fff"/>
+    <path d="M45 58 L55 58 L50 67 Z" fill="#FFB43D" stroke="${PO}" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M40 110 v4 M46 110 v4 M54 110 v4 M60 110 v4" stroke="#FFB43D" stroke-width="4" stroke-linecap="round"/>`),
+});
+// Build 335 art polish: cleaner Axolotl gills, Unicorn horn/ears/tail, Hedgehog spikes, Owl tufts, Koala nose
+const gill = (px, py, a, side) => `<ellipse cx="${px + side * 9}" cy="${py}" rx="9.5" ry="3.8" transform="rotate(${a} ${px} ${py})" fill="#F27BB6" stroke="${PO}" stroke-width="2.8"/>`;
+Object.assign(PET_ART, {
+  axolotl: w => pWrap(w, `<ellipse cx="50" cy="90" rx="25" ry="21" fill="#FF9EC7" stroke="${PO}" stroke-width="4"/><ellipse cx="50" cy="94" rx="14" ry="12" fill="#FFD3E6"/>
+    <path d="M72 96q20 2 22-14" stroke="${PO}" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M72 96q20 2 22-14" stroke="#FF9EC7" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <ellipse cx="37" cy="111" rx="7.5" ry="4.8" fill="#FF9EC7" stroke="${PO}" stroke-width="3"/><ellipse cx="63" cy="111" rx="7.5" ry="4.8" fill="#FF9EC7" stroke="${PO}" stroke-width="3"/>
+    ${gill(25, 38, 215, 1)}${gill(23, 48, 180, 1)}${gill(25, 58, 145, 1)}${gill(75, 38, -35, 1)}${gill(77, 48, 0, 1)}${gill(75, 58, 35, 1)}
+    <ellipse cx="50" cy="48" rx="28" ry="23" fill="#FFB0D2" stroke="${PO}" stroke-width="4"/>${pEyes(48, 13, 4.2)}${pBlush(57, 20)}
+    <path d="M42 58q8 6 16 0" stroke="${PO}" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <ellipse cx="29" cy="88" rx="6" ry="5.5" fill="#FF9EC7" stroke="${PO}" stroke-width="3"/><ellipse cx="71" cy="88" rx="6" ry="5.5" fill="#FF9EC7" stroke="${PO}" stroke-width="3"/>`),
+  unicorn: w => pWrap(w, `<path d="M71 86 C80 78 94 80 94 92 C94 102 86 108 80 112 C82 104 80 98 72 96 Z" fill="#FF9ACB" stroke="${PO}" stroke-width="3.4" stroke-linejoin="round"/>
+    <path d="M78 87 C86 86 90 92 88 100" stroke="#9FD8FF" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+    <ellipse cx="50" cy="90" rx="25" ry="21" fill="#FFFFFF" stroke="${PO}" stroke-width="4"/>
+    <rect x="32" y="101" width="11" height="11" rx="4" fill="#FFFFFF" stroke="${PO}" stroke-width="3"/><rect x="57" y="101" width="11" height="11" rx="4" fill="#FFFFFF" stroke="${PO}" stroke-width="3"/>
+    <path d="M33.5 108.5h8M58.5 108.5h8" stroke="#C9B3FA" stroke-width="3" stroke-linecap="round"/>
+    <path d="M27 34 C24 24 26 16 30 13 C35 18 38 24 38 30 Z M73 34 C76 24 74 16 70 13 C65 18 62 24 62 30 Z" fill="#FFFFFF" stroke="${PO}" stroke-width="3.4" stroke-linejoin="round"/>
+    <path d="M29.5 29 C28 23 29 19 30.5 17 C33 20 34.5 24 34.5 28 Z M70.5 29 C72 23 71 19 69.5 17 C67 20 65.5 24 65.5 28 Z" fill="#FFC2DC"/>
+    <ellipse cx="50" cy="50" rx="27" ry="25" fill="#FFFFFF" stroke="${PO}" stroke-width="4"/>
+    <path d="M25 50 C20 36 30 24 44 26 C38 30 35 36 35 44 C31 44 28 46 25 50 Z" fill="#FF9ACB" stroke="${PO}" stroke-width="3" stroke-linejoin="round"/><path d="M29 44 C29 36 34 31 40 29" stroke="#9FD8FF" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+    <path d="M42.5 28 Q50 31.5 57.5 28 L51.2 6 Q50 3.5 48.8 6 Z" fill="#FFD24D" stroke="${PO}" stroke-width="3" stroke-linejoin="round"/><path d="M44.5 22 Q50 23 55.5 20 M46.6 15 Q50 15.6 53.6 13.6" stroke="#E0A426" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    ${pEyes(50, 11, 4.2)}${pBlush(60, 19)}<ellipse cx="50" cy="64" rx="12" ry="7" fill="#FFE3EF"/><circle cx="46" cy="64" r="1.6" fill="${PO}"/><circle cx="54" cy="64" r="1.6" fill="${PO}"/>`),
+  hedgehog: w => pWrap(w, `<g transform="translate(6 14) scale(.88)"><path d="M16 74 L6 66 L16 58 L6 46 L20 42 L14 28 L30 30 L30 14 L44 24 L50 8 L56 24 L70 14 L70 30 L86 28 L80 42 L94 46 L84 58 L94 66 L84 74 Z" fill="#7A5236" stroke="${PO}" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="50" cy="90" rx="27" ry="22" fill="#9A6B45" stroke="${PO}" stroke-width="4"/><ellipse cx="50" cy="95" rx="16" ry="14" fill="#F6DDB8"/>
+    <ellipse cx="36" cy="111" rx="8" ry="5" fill="#E8C49A" stroke="${PO}" stroke-width="3"/><ellipse cx="64" cy="111" rx="8" ry="5" fill="#E8C49A" stroke="${PO}" stroke-width="3"/>
+    <ellipse cx="50" cy="56" rx="24" ry="22" fill="#F6DDB8" stroke="${PO}" stroke-width="4"/>${pEyes(53, 9, 4.2)}${pBlush(62, 15)}
+    <ellipse cx="50" cy="63" rx="4.2" ry="3.2" fill="${PO}"/><path d="M45 68q5 3.5 10 0" stroke="${PO}" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>`),
+});
+// owl: ear tufts sit on the head instead of floating; koala: nose a touch smaller
+{ const o = PET_ART.owl; PET_ART.owl = w => o(w).replace('M22 30 L18 12 L36 24 Z M78 30 L82 12 L64 24 Z', 'M24 32 L20 13 L38 25 Z M76 32 L80 13 L62 25 Z'); }
+{ const k = PET_ART.koala; PET_ART.koala = w => k(w).replace('<ellipse cx="50" cy="55" rx="7.5" ry="9"', '<ellipse cx="50" cy="55" rx="6.8" ry="8.2"'); }
+// every pet drawn to the same height (feet on the same line), so they line up in cards, slots and beside the artist
+const PET_FIT = {"chick": [1.0, 112], "cat": [0.923, 115.8], "hedgehog": [0.988, 116.1], "axolotl": [0.989, 115.8], "frog": [1.044, 115], "koala": [0.992, 115.8], "penguin": [0.963, 115.6], "unicorn": [0.877, 112], "owl": [0.931, 114]};
+const petArt = (sp, w) => { const f = PET_FIT[sp], svg = (PET_ART[sp] || PET_ART.chick)(w); if (!f) return svg; const i = svg.indexOf('/>', svg.indexOf('<ellipse cx="50" cy="115"')) + 2;
+  return svg.slice(0, i) + `<g transform="translate(50 115) scale(${f[0]}) translate(-50 ${-f[1]})">` + svg.slice(i).replace(/<\/svg>$/, '</g></svg>'); };
+// eggs wear their rarity's card color: spots in the color, shell a light tint of it
+// eggs are their rarity's color all over, with darker patches (like Eatventure's eggs)
+const EGG_TINT = { common: ['#E4E1DA', '#B3AEA3'], rare: ['#A8DC8E', '#5E9F45'], epic: ['#BFA6F7', '#7A4DDB'], legendary: ['#F4CB45', '#C98F14'], ultimate: ['#E2645C', '#A3302A'], mythic: ['#9FB9FA', '#5677DB'] };
+const petEgg = (r, w) => { const [b, s] = EGG_TINT[r] || EGG_TINT.common; return `<svg width="${w}" height="${Math.round(w * 1.2)}" viewBox="0 0 100 120" aria-hidden="true"><ellipse cx="50" cy="115" rx="28" ry="4.5" fill="rgba(0,0,0,.18)"/>
+  <path d="M50 22 C76 22 90 56 90 78 C90 100 72 112 50 112 C28 112 10 100 10 78 C10 56 24 22 50 22 Z" fill="${b}"/>
+  <path d="M66 28 C82 42 90 62 90 78 C90 100 72 112 50 112 C40 112 32 110 26 106 C60 106 80 84 66 28 Z" fill="rgba(0,0,0,.1)"/>
+  <g fill="${s}"><rect x="27" y="48" width="12" height="15" rx="2.5" transform="rotate(-14 33 55)"/><rect x="57" y="36" width="9" height="11" rx="2" transform="rotate(10 61 41)"/><rect x="64" y="66" width="12" height="15" rx="2.5" transform="rotate(12 70 73)"/><rect x="24" y="84" width="10" height="11" rx="2" transform="rotate(-8 29 89)"/><rect x="47" y="96" width="12" height="9" rx="2"/></g>
+  <path d="M50 22 C76 22 90 56 90 78 C90 100 72 112 50 112 C28 112 10 100 10 78 C10 56 24 22 50 22 Z" fill="none" stroke="${PO}" stroke-width="4"/>
+  <path d="M28 46 q4-10 12-14" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".6"/></svg>`; };
+const petFoodImg = (w, cls = '') => `<img class="pfood ${cls}" src="art/petfood.webp" width="${w}" height="${w}" alt="" draggable="false">`;
+const PAW_IC = (sz = 26) => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="6" cy="10" rx="2.2" ry="2.8"/><ellipse cx="18" cy="10" rx="2.2" ry="2.8"/><ellipse cx="9.5" cy="5.5" rx="2.2" ry="2.8"/><ellipse cx="14.5" cy="5.5" rx="2.2" ry="2.8"/><path d="M12 11c-3.3 0-6 3.6-6 6.2 0 1.8 1.5 2.6 3 2.6 1.2 0 1.9-.6 3-.6s1.8.6 3 .6c1.5 0 3-.8 3-2.6C18 14.6 15.3 11 12 11z"/></svg>`;
+const PSB_INC = '<b aria-hidden="true">$</b>';
+const PSB_PK = '<svg width="11" height="12" viewBox="0 0 22 24" aria-hidden="true"><path d="M13.5 1 3 13.5h6.6L8 23l11-13h-6.8z" fill="#fff" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg>';
+
+// ---------- the two slots on the Style stage, and the pets standing beside the artist ----------
+function petSlotBox(i) {
+  if (!petOpen(i)) return `<button class="sty-slot pslot lk" data-stab="pets" aria-label="Pet ${i + 1}, unlocks at album ${PET_AT[i]}"><span class="psb ${i ? 'pk' : 'inc'}">${i ? PSB_PK : PSB_INC}</span>${LOCK_S}<small>Album ${PET_AT[i]}</small></button>`;
+  const q = petEq(i);
+  return `<button class="sty-slot pslot ${q ? '' : 'empty'} ${styleSlot === 'pets' ? 'on' : ''}" data-stab="pets" style="--rc:${q ? RARITY[q.r][1] : 'transparent'}" aria-label="Pet ${i + 1}${q ? ': ' + petName(q) : ', empty'}"><span class="psb ${i ? 'pk' : 'inc'}">${i ? PSB_PK : PSB_INC}</span>${q ? `<span class="pa">${petArt(q.sp, 40)}</span>` : PAW_IC(24)}</button>`;
+}
+const petSide = () => [0, 1].map(i => { const q = petEq(i); return q ? `<span class="petl ${i ? 'r' : 'l'}">${petArt(q.sp, 48)}</span>` : ''; }).join('');   // the normal game screen: pets at your feet
+const petStage = () => [0, 1].map(i => { const q = petEq(i); return q ? `<span class="stage-pet ${i ? 'r' : 'l'}">${petArt(q.sp, 72)}</span>` : ''; }).join('');
+
+// ---------- the Pets tab: eggs and pets in one grid, Pet Box and Merge underneath ----------
+function petCard(q, n) {
+  const [rn, rc] = RARITY[q.r], slot = [0, 1].find(i => { const e = petEq(i); return e && e.k === q.k; });
+  const tier = ['epic', 'legendary'].includes(q.r) ? q.r : ['ultimate', 'mythic'].includes(q.r) ? 'ultimate' : '';
+  return `<button class="item own pcard ${tier}" data-pet="${q.k}" style="--rc:${rc}" aria-label="${petName(q)}${n > 1 ? ', ' + n + ' of them' : ''}${slot != null ? ', in Pet ' + (slot + 1) : ''}">
+    ${slot != null ? `<span class="eq ${slot ? 'p2' : 'p1'}">Pet ${slot + 1}</span>` : ''}${n > 1 ? `<span class="pcnt">×${n}</span>` : ''}
+    <span class="art glow">${petArt(q.sp, 64)}</span><span class="nm">${PET_SP[q.sp].name} <em>+${Math.round(PET_PCT[q.r] * 100)}%</em><em class="perk">${petPerkTxt(q)}</em></span>
+    <span class="bar" style="background:${rc}">${rn}</span></button>`;
+}
+function eggCard(r, n) {
+  const [rn, rc] = RARITY[r], ok = petS().food >= PET_HATCH[r];
+  return `<button class="item own pcard egg" data-egg="${r}" style="--rc:${rc}" aria-label="${rn} egg${n > 1 ? ', ' + n + ' of them' : ''}">
+    ${n > 1 ? `<span class="pcnt">×${n}</span>` : ''}
+    <span class="art glow">${petEgg(r, 58)}</span><span class="nm">${rn} Egg<em class="perk pfc">${petFoodImg(13, 'inl')} ${PET_HATCH[r].toLocaleString('en-US')} to hatch</em></span>
+    <span class="bar" style="background:${rc}">${rn}</span></button>`;
+}
+let petMS = { t: null, picks: [] };   // the merge screen: the item you're upgrading (t) and the ones you're using (picks)
+const petEqN = k => [0, 1].filter(i => { const e = petEq(i); return e && e.k === k; }).length;
+const petOfRar = r => Object.keys(petS().have).map(petParse).filter(q => q && q.r === r && petS().have[q.k] > 0);
+function petMerges() { const p = petS(), out = [];
+  Object.keys(EGG_NEED).forEach((r, i) => { if ((p.eggs[r] || 0) >= EGG_NEED[r] + 1) out.push({ egg: r }); });
+  PET_RAR.slice(0, 5).forEach(r => { const qs = petOfRar(r), tot = qs.reduce((a, q) => a + p.have[q.k], 0), free = qs.reduce((a, q) => a + p.have[q.k] - petEqN(q.k), 0);
+    if (tot >= PET_MERGE && free >= PET_MERGE - 1) out.push({ rar: r }); });
+  return out; }
+// every egg and pet as its own card; pets in a slot can be upgraded but never used up
+function petItems() { const p = petS(), out = [];
+  Object.keys(p.have).map(petParse).filter(q => q && p.have[q.k] > 0).sort((a, b) => PET_RAR.indexOf(b.r) - PET_RAR.indexOf(a.r) || a.sp.localeCompare(b.sp))
+    .forEach(q => { const e = petEqN(q.k); for (let i = 0; i < p.have[q.k]; i++) out.push({ id: 'p|' + q.k + '|' + i, pet: q, r: q.r, eq: i < e }); });
+  PET_RAR.slice().reverse().forEach(r => { for (let i = 0; i < (p.eggs[r] || 0); i++) out.push({ id: 'e|' + r + '|' + i, egg: true, r }); });
+  return out; }
+const pmFind = id => petItems().find(x => x.id === id);
+const pmCanTop = x => x.egg ? EGG_NEED[x.r] != null : x.r !== 'mythic';
+const pmNeed = x => x.egg ? EGG_NEED[x.r] : PET_MERGE - 1;
+const pmFits = (t, x) => x.id !== t.id && !!x.egg === !!t.egg && x.r === t.r && !x.eq;
+function pmCard(x, cls = '', attrs = '') { const [rn, rc] = RARITY[x.r];
+  return `<button class="pmg-c ${cls}" style="--rc:${rc}" ${attrs} aria-label="${x.egg ? rn + ' egg' : petName(x.pet)}">${x.eq ? '<span class="pmg-eq">Equipped</span>' : ''}<span class="pmg-a">${x.egg ? petEgg(x.r, 46) : petArt(x.pet.sp, 50)}</span><b>${rn}</b>${cls.includes('sel') ? '<i class="pmg-ck"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></i>' : ''}</button>`; }
+const pmBox = (x, sm) => { if (!x) return `<span class="pmg-b ${sm ? 'sm' : ''} empty">${PAW_IC(sm ? 26 : 30)}</span>`; const rc = RARITY[x.r][1];
+  return `<span class="pmg-b ${sm ? 'sm' : ''}" style="--rc:${rc}">${x.egg ? petEgg(x.r, sm ? 30 : 40) : petArt(x.pet.sp, sm ? 34 : 44)}</span>`; };
+function petMergeDraw() {
+  const el = $('petMerge'); if (!el) return; const all = petItems(), t = petMS.t && all.find(x => x.id === petMS.t);
+  if (petMS.t && !t) petMS = { t: null, picks: [] };
+  petMS.picks = petMS.picks.filter(id => t && all.some(x => x.id === id && pmFits(t, x)));
+  let top;
+  if (!t) top = `<div class="pmg-l">${pmBox(null)}<span class="pmg-tri">▲</span>${pmBox(null)}</div><span class="pmg-plus">+</span><div class="pmg-r"><b>Pick an egg or a pet to merge</b><small>Eggs merge into the next rarity of egg. Pets merge into the next rarity of the same pet.</small></div>`;
+  else { const n = pmNeed(t), nx = PET_RAR[PET_RAR.indexOf(t.r) + 1], up = t.egg ? { egg: true, r: nx } : { pet: petParse(petKey(t.pet.sp, nx)), r: nx };
+    const slots = Array.from({ length: n }, (_, i) => pmBox(petMS.picks[i] && all.find(x => x.id === petMS.picks[i]), true)).join('');
+    top = `<div class="pmg-l">${pmBox(up)}<span class="pmg-tri">▲</span>${pmBox(t)}</div><span class="pmg-plus">+</span>
+      <div class="pmg-r"><b>Need ${n} ${RARITY[t.r][0]} ${t.egg ? 'egg' : 'pet'}${n === 1 ? '' : 's'}</b><div class="pmg-slots">${slots}</div></div>`; }
+  const shown = t ? all.filter(x => x.id === t.id || pmFits(t, x)) : all;
+  const grid = shown.map(x => { const sel = t && (x.id === t.id || petMS.picks.includes(x.id)), off = !t && !pmCanTop(x);
+    return pmCard(x, (sel ? 'sel' : '') + (off ? ' off' : ''), off ? 'disabled' : `data-pmg="${x.id}"`); }).join('');
+  const ready = t && petMS.picks.length === pmNeed(t);
+  el.innerHTML = `<button class="pmg-x" data-pmgx aria-label="Close">${XSVG}</button><div class="pmg-top">${top}</div>
+    <div class="pmg-grid">${grid || '<p class="pet-empty">Nothing to merge yet.</p>'}</div>
+    <div class="pmg-foot"><button class="pmg-go" data-pmggo ${ready ? '' : 'disabled'}>Merge</button></div>`;
+}
+function petMergeOpen() { let el = $('petMerge'); if (!el) { el = document.createElement('div'); el.id = 'petMerge'; el.className = 'pmg'; document.body.appendChild(el); }
+  petMS = { t: null, picks: [] }; el.hidden = false; petMergeDraw(); }
+function petMergeClose() { const el = $('petMerge'); if (el) { el.hidden = true; el.innerHTML = ''; } styleModal = null; openTab('style'); }
+function petMergeTap(id) { const all = petItems(), x = all.find(y => y.id === id); if (!x) return;
+  if (!petMS.t) { if (pmCanTop(x)) petMS = { t: id, picks: [] }; }
+  else if (id === petMS.t) petMS = { t: null, picks: [] };
+  else if (petMS.picks.includes(id)) petMS.picks = petMS.picks.filter(y => y !== id);
+  else { const t = all.find(y => y.id === petMS.t); if (t && pmFits(t, x) && petMS.picks.length < pmNeed(t)) petMS.picks.push(id); }
+  sfx('tap'); petMergeDraw(); }
+function petMergeGo() { const p = petS(), all = petItems(), t = all.find(x => x.id === petMS.t); if (!t || petMS.picks.length !== pmNeed(t)) return;
+  const nx = PET_RAR[PET_RAR.indexOf(t.r) + 1];
+  if (t.egg) { p.eggs[t.r] -= pmNeed(t) + 1; p.eggs[nx] = (p.eggs[nx] || 0) + 1; toast(`New ${RARITY[nx][0]} Egg!`); }
+  else { const slot = [0, 1].find(i => { const e = petEq(i); return e && e.k === t.pet.k; }), k2 = petKey(t.pet.sp, nx);
+    p.have[t.pet.k]--; p.have[k2] = (p.have[k2] || 0) + 1; petMS.picks.forEach(id => { const k = id.split('|')[1]; p.have[k]--; });
+    if (t.eq && slot != null) p.eq[slot] = k2;   // the pet you had on stays on, one rarity up
+    Object.keys(p.have).forEach(k => { if (!(p.have[k] > 0)) delete p.have[k]; }); p.eq = p.eq.map(k => k && p.have[k] > 0 ? k : null);
+    toast(`New ${petName(petParse(k2))}!`); }
+  track('pet/merge/' + (t.egg ? 'egg' : 'pet')); sfx('bling'); save(); applyLook(); render(); petMS = { t: null, picks: [] }; petMergeDraw(); }
+function petPane() {
+  const p = petS();
+  if (!petsOn()) return `<div class="pet-lock">${PAW_IC(44)}<b>Pets unlock at album ${PET_AT[0]}</b><span>Hatch eggs with Pet Food. Your pets add income and give you handy perks.</span></div>`;
+  const pets = Object.keys(p.have).map(petParse).filter(q => q && p.have[q.k] > 0)
+    .sort((a, b) => { const ea = [0, 1].findIndex(i => (petEq(i) || {}).k === a.k), eb = [0, 1].findIndex(i => (petEq(i) || {}).k === b.k);
+      return ((ea < 0 ? 9 : ea) - (eb < 0 ? 9 : eb)) || PET_RAR.indexOf(b.r) - PET_RAR.indexOf(a.r) || a.sp.localeCompare(b.sp); });
+  const eggs = PET_RAR.slice().reverse().filter(r => (p.eggs[r] || 0) > 0);
+  const cards = pets.map(q => petCard(q, p.have[q.k])).join('') + eggs.map(r => eggCard(r, p.eggs[r])).join('');
+  const m = petMerges().length;
+  return `<div class="pet-top"><span>Pets &amp; Eggs</span><span class="pfood-n">${petFoodImg(24)}<b>${fmtN(p.food)}</b></span></div>
+    ${cards ? `<div class="items">${cards}</div>` : '<p class="pet-empty">No pets or eggs yet. Pet Boxes always have 3 eggs, and Style Boxes sometimes have one.</p>'}
+    <p class="bonusline"><small>Pet 1 adds its income. Pet 2 gives its perk. Tap a pet to choose its slot, or an egg to hatch it.</small></p>
+    <div class="pet-act"><button class="pact box" data-sbox-view="pet">Pet Box</button><button class="pact merge" data-petmerge>Merge Pets${m ? `<small>${m} ready</small>` : ''}</button></div>`;
+}
+
+// ---------- pet windows (inside the Style screen) ----------
+function petModalHtml() {
+  const p = petS(), X = `<button class="lb-x" data-stymx aria-label="Close">${LB_X}</button>`, [kind, arg] = styleModal.split('|');
+  const wrap = (rc, title, sub, body) => `<div class="lb-modal" data-stymodalbg><div class="lb-mc bp-mc pet-mc" role="dialog" aria-label="${title}" style="--rc:${rc}"><div class="lb-mc-h"><b>${title}</b>${sub ? `<small>${sub}</small>` : ''}${X}</div>${body}</div></div>`;
+  if (kind === 'petegg') { const r = arg, n = p.eggs[r] || 0; if (!n) { styleModal = null; return ''; } const [rn, rc] = RARITY[r], c = PET_HATCH[r], ok = p.food >= c;
+    return wrap(rc, 'Egg', rn, `<div class="pet-hero">${petEgg(r, 110)}</div><p class="pet-txt">Hatches one random <b style="color:${rc}">${rn}</b> pet:</p><div class="pet-list">${petPool(r).map(sp => `<span class="pl-c" style="--rc:${rc}"><span class="pl-a">${petArt(sp, 40)}</span><b>${PET_SP[sp].name}</b><em>${Math.round(100 / petPool(r).length)}%</em></span>`).join('')}</div>
+      <button class="cta pet-hatch" data-pethatch="${r}" ${ok ? '' : 'disabled'}>Hatch ${petFoodImg(24, 'inl')} ${c.toLocaleString('en-US')}</button>
+      <p class="pet-have">You have ${petFoodImg(16, 'inl')} <b>${fmtN(p.food)}</b> Pet Food${ok ? '' : ` · need ${fmtN(c - p.food)} more`}</p>`); }
+  if (kind === 'pet' || kind === 'petnew') { const q = petParse(arg); if (!q || !(p.have[q.k] > 0)) { styleModal = null; return ''; } const [rn, rc] = RARITY[q.r];
+    const btn = i => { const e = petEq(i), here = e && e.k === q.k;
+      if (!petOpen(i)) return `<button class="pslotb lk" disabled><b>Pet ${i + 1}</b><small>${LOCK_S} Album ${PET_AT[i]}</small></button>`;
+      return `<button class="pslotb ${i ? 'pk' : 'inc'} ${here ? 'here' : ''}" data-petequip="${i}|${q.k}"><b>${here ? 'In Pet ' + (i + 1) : 'Pet ' + (i + 1)}</b><small>${i ? petPerkTxt(q) : `+${Math.round(PET_PCT[q.r] * 100)}% income`}</small>${here ? '<i>Tap to take off</i>' : ''}</button>`; };
+    return wrap(rc, kind === 'petnew' ? 'You hatched a pet!' : PET_SP[q.sp].name, rn + (kind === 'petnew' ? ' ' + PET_SP[q.sp].name : '') + (p.have[q.k] > 1 ? ` · ×${p.have[q.k]}` : ''),
+      `<div class="pet-hero ${kind === 'petnew' ? 'new' : ''}">${petArt(q.sp, 104)}</div><p class="pet-txt">Choose a slot:</p><div class="pslots">${btn(0)}${btn(1)}</div>`); }
+  styleModal = null; return '';
+}
+function petHatch(r) { const p = petS(), c = PET_HATCH[r]; if (!(p.eggs[r] > 0) || p.food < c) { sfx('denied'); return; }
+  p.food -= c; p.eggs[r]--; const pool = petPool(r).length ? petPool(r) : PET_IDS, sp = pool[Math.floor(Math.random() * pool.length)], k = petKey(sp, r); p.have[k] = (p.have[k] || 0) + 1;
+  [0, 1].forEach(i => { if (petOpen(i) && !petEq(i) && !p.eq.includes(k)) p.eq[i] = k; });   // an empty open slot takes the new pet
+  applyLook(); track('pet/hatch/' + r); sfx(PET_RAR.indexOf(r) >= 3 ? 'bling' : 'claim'); save(); render(); styleModal = 'petnew|' + k; openTab('style'); }
+function petEquip(i, k) { const p = petS(), q = petParse(k); if (!q || !petOpen(i) || !(p.have[k] > 0)) return;
+  if (p.eq[i] === k) p.eq[i] = null;
+  else { const o = 1 - i; if (p.eq[o] === k && (p.have[k] || 0) < 2) p.eq[o] = p.eq[i] && p.eq[i] !== k ? p.eq[i] : null; p.eq[i] = k; }
+  sfx('tap'); save(); applyLook(); render(); styleModal = null; openTab('style'); }
+document.addEventListener('click', e => {
+  const t = e.target;
+  const pc = t.closest('[data-pet]'); if (pc) { sfx('tap'); petS().dot = 0; styleModal = 'pet|' + pc.dataset.pet; return openTab('style'); }
+  const eg = t.closest('[data-egg]'); if (eg) { sfx('tap'); petS().dot = 0; styleModal = 'petegg|' + eg.dataset.egg; return openTab('style'); }
+  const h = t.closest('[data-pethatch]'); if (h && !h.disabled) return petHatch(h.dataset.pethatch);
+  const q = t.closest('[data-petequip]'); if (q) { const [i, k] = q.dataset.petequip.split('|'); return petEquip(+i, k); }
+  if (t.closest('[data-petmerge]')) { sfx('tap'); return petMergeOpen(); }
+  const mg = t.closest('[data-pmg]'); if (mg) return petMergeTap(mg.dataset.pmg);
+  if (t.closest('[data-pmgx]')) { sfx('tap'); return petMergeClose(); }
+  if (t.closest('[data-pmggo]') && !t.closest('[data-pmggo]').disabled) return petMergeGo();
+  const md = t.closest('[data-petmergedo]'); if (md) return petMergeDo(md.dataset.petmergedo);
+});
+
+// ---------- Pet Box (shop) and pet extras in Style Boxes; both use the box reveal ----------
+const petEggRes = (r, b) => { const p = petS(); p.eggs[r] = (p.eggs[r] || 0) + 1; return { pet: 'egg', rar: r, it: { name: RARITY[r][0] + ' Egg' }, dup: false, tk: 0, box: b }; };
+const petFoodRes = (n, b) => ({ pet: 'food', n: petFoodAdd(n), rar: 'common', it: { name: 'Pet Food' }, dup: false, tk: 0, box: b });
+function petBoxLoot(kind, nb) { const L = PET_BOXLOOT[kind]; if (!L || !S || !petsOn() || !(nb > 0)) return [];
+  const out = [], rolls = BOXES[kind].rolls;
+  for (let b = 0; b < nb; b++) for (let i = 0; i < rolls; i++) { let r = Math.random() * 100, hit = null;
+    for (const [rar, pr] of L.eggs) { if ((r -= pr) < 0) { hit = rar; break; } }
+    if (hit) out.push(petEggRes(hit, b)); else if (L.food && r - L.food[0] < 0) out.push(petFoodRes(L.food[1] + Math.floor(Math.random() * (L.food[2] - L.food[1] + 1)), b)); }
+  if (out.length) save(); return out; }
+function petBoxOpen(n) { const out = [];
+  for (let b = 0; b < n; b++) { for (let i = 0; i < PETBOX_EGGS; i++) out.push(petEggRes(sboxRoll(PETBOX_ODDS), b)); out.push(petFoodRes(PETBOX_FOOD, b)); }
+  return out; }
+function petBoxBuy(n) { const B = BOXES.pet, cost = n === 5 ? B.cost5 : B.cost;
+  if (!petsOn()) { sfx('denied'); return toast(`Pets unlock at album ${PET_AT[0]}`); }
+  if (S.gems < cost) { sfx('denied'); return toast('Not enough gems'); }
+  sboxBusy = Date.now() + 700; bumpRev(); S.gems -= cost; sboxKind = 'pet'; track('petbox/buy' + n); petS().dot = 1;
+  const res = petBoxOpen(n); save(); render(); sfx('bling'); if (n > 1) boxReceived(res, 'pet'); else boxReveal(res, 'pet', 'shop'); }
+const petBoxCard = (x, big) => { const [rn, rc] = x.pet === 'food' ? ['Pet Food', '#CBCBCB'] : RARITY[x.rar];
+  const c = `<div class="bx-card pbx ${big ? 'big' : ''}" style="--rc:${rc}"><span class="bx-art">${x.pet === 'food' ? petFoodImg(big ? 96 : 60) : petEgg(x.rar, big ? 84 : 52)}</span><span class="bx-band">${rn}</span>${big ? `<b class="bx-name">${x.it.name}</b>` : ''}</div>`;
+  return x.pet === 'food' && !big ? `<div class="bxw">${c}<b class="bx-under">×${fmtN(x.n)}</b></div>` : c; };
+const petEvLeft = () => { const L = evLive(), left = L ? Math.max(0, L.end - Date.now()) : 0, dd = Math.floor(left / 864e5), hh = Math.floor(left % 864e5 / 36e5), mm = Math.floor(left % 36e5 / 6e4);
+  return dd ? dd + 'd ' + hh + 'h' : hh + 'h ' + mm + 'm'; };
+const petGuar = () => `<p class="sb-gh">Guaranteed per box:</p><div class="sb-odds" style="--n:1"><div class="sb-o" style="--rc:#CBCBCB"><span class="sb-q">${petFoodImg(34)}</span><b>Pet Food</b><em>×${PETBOX_FOOD}</em></div></div>`;
+const petResLine = x => x.pet === 'food' ? `+${fmtN(x.n)} Pet Food · you have ${fmtN(petS().food)}` : 'Hatch it in Style › Pets';
+BOXES.pet = { name: 'Pet Box', cost: 500, cost5: 2400, rolls: PETBOX_EGGS, unit: 'eggs', pity: null, odds: PETBOX_ODDS, top: 'Common to Ultimate eggs', earn: 'The shop' };
+
+// the chances window for Small and Big Boxes also lists their pet items (Eatventure shows them the same way)
+const petOddsRow = k => { const L = PET_BOXLOOT[k]; if (!L) return '';
+  const cells = L.eggs.map(([r, p]) => [RARITY[r][1], petEgg(r, 30), RARITY[r][0] + ' Egg', p]).concat(L.food ? [['#CBCBCB', petFoodImg(28), `Pet Food ×${L.food[1]}-${L.food[2]}`, L.food[0]]] : []);
+  return `<p class="sb-gh">Pet items, per item:</p><div class="sb-odds" style="--n:${cells.length}">${cells.map(([c, art, n, p]) => `<div class="sb-o" style="--rc:${c}"><span class="sb-q">${art}</span><b>${n}</b><em>${p}%</em></div>`).join('')}</div>`; };
+
+// ---------- box windows like Eatventure's (Build 335): floating card, centered title with "N Items", grey body ----------
+const EVQ = c => `<svg width="34" height="40" viewBox="0 0 34 40" aria-hidden="true"><text x="17" y="33" text-anchor="middle" font-family="Bungee, Outfit, sans-serif" font-size="36" fill="${c}">?</text></svg>`;
+const evX = () => `<button class="evx" data-close aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M4 3h5.2L20 21h-5.2zM14.8 3H20L9.2 21H4z"/></svg></button>`;
+const evHead = (k) => { const B = BOXES[k]; return `<div class="evh"><h2>${B.name.replace(' Style', '')}</h2><small>${B.rolls} Items</small>${evX()}</div>`; };
+const evCell = (rc, art, name, p, tag) => `<div class="evc"><div class="evc-card" style="--rc:${rc}"><span class="evc-art">${art}${tag ? `<i>${tag}</i>` : ''}</span><b>${name}</b></div>${p != null ? `<em>${p}%</em>` : ''}</div>`;
+function evCells(k) {
+  if (k === 'pet') return BOXES.pet.odds.map(([r, p]) => evCell(RARITY[r][1], petEgg(r, 46), RARITY[r][0], p)).join('');
+  let out = boxOdds(k).map(([r, p]) => evCell(RARITY[r][1], EVQ(RARITY[r][1]), RARITY[r][0], p)).join('');
+  const L = PET_BOXLOOT[k];
+  if (L && petsOn()) out += L.eggs.map(([r, p]) => evCell(RARITY[r][1], petEgg(r, 46), RARITY[r][0], p)).join('') + (L.food ? evCell('#CBCBCB', petFoodImg(46), 'Pet Food', L.food[0], `x${L.food[1]}-${L.food[2]}`) : '');
+  return out;
+}
+function evOddsSheet() {
+  const k = sboxKind, P = boxPity(k), st = sboxState();
+  return `${evHead(k)}<div class="evbody"><p class="evlab">Chances per item:</p><div class="evgrid">${evCells(k)}</div>
+    ${k === 'pet' ? `<p class="evlab">Guaranteed per box:</p><div class="evgrid">${evCell('#CBCBCB', petFoodImg(46), 'Pet Food', null, 'x' + PETBOX_FOOD)}</div>` : ''}
+    ${P ? `<p class="evnote">${RARITY[P.rar][0]} guaranteed within <b>${pityLeft(k)}</b> box${pityLeft(k) === 1 ? '' : 'es'}</p>` : ''}
+    ${k !== 'pet' ? `<p class="evnote">Duplicates become Style Tokens · <b>${st.tokens}</b></p>` : ''}</div>`;
+}
+function evBoxSheet() {
+  const k = sboxKind, noUlt = k === 'event' && !sboxPool('ultimate').length;
+  return `${evHead(k)}<div class="evbody"><div class="evbox"><span class="bx-wrap">${boxArt(k, 112)}${boxSparks(3, k.length + 7)}</span><button class="evi" data-sbox-odds="${k}" aria-label="Chances">i</button></div>
+    ${sboxBtns(k)}
+    ${k === 'event' && !boxBuyable(k) ? `<p class="evnote">On sale Thursday with the ${EV_DEFS[boxTheme('event')] ? EV_DEFS[boxTheme('event')].name : ''} Event</p>` : noUlt ? '<p class="evnote">Brand-new Ultimates are on the way.</p>' : ''}</div>`;
+}
+
 function start(data) {
   setTimeout(onAudioState, 0);   // a tap on the loading screen may already have woken the audio: start the music as soon as the game is up
   syncShine(document);
   S = (data && data.state) ? Object.assign(fresh(), { econV: 1, upgV: 1, mgV: null, hypeV: null, vaultV: null, resetV: null }, data.state) : (load() || fresh());
   if (S.resetV == null && !TEST) alphaReset();   // Build 163: one-time alpha reset, before any other migration
+  if (S.owned && S.owned.founder && !S.owned.trailblazer) { S.owned.trailblazer = true; S.newItems = [...(S.newItems || []), 'trailblazer']; }   // Build 334: every founder gets the Trailblazer Jacket
   S.tour = S.tour === 'eu' ? 'eu' : 'usa'; delete S.flight; if (!Array.isArray(S.clearsEU)) S.clearsEU = []; if (S.mapPaidEU == null) S.mapPaidEU = 0; setTour();   // Build 317: saves from before the European Tour stay on the USA Tour
   if (!LOCATIONS[S.loc]) S.loc = 0;
   // long events: run every migration on the career's own fields, then step back onto the event map if it is still running
