@@ -2088,7 +2088,7 @@ html .shopb { bottom: -19px; width: 47px; height: 36px; }   /* still a tab on th
 .side-l, .side-r { top: 33px; }
 .side { gap: 12px; }
 .side .sbtn { width: 50px; height: 56px; padding-bottom: 13px; }
-.side .sbtn svg { width: 23px; height: 23px; }
+.side .sbtn svg { width: 23px; height: 23px; } html .side .sbtn.lk .lb-lock svg { width: 10px !important; height: 10px !important; } .side-r .sbtn.lk .lb-lock { top: -6px; bottom: auto; left: -6px; }
 .cash-num, .gem-num { font-size: 21px; }   /* Eatventure-size numbers: they fill more of the bar */
 .gem-pill .hud-ic img { width: 37px; height: 30px; }   /* the gem stands a little above and below the bar, like Eatventure's */
 #settings svg { width: 25px; height: 25px; stroke-width: 2.4; }   /* bolder gear */
@@ -2919,6 +2919,14 @@ html .evbody .sb-btns .gemprice { font-size: 18px; }
 @keyframes phxtap { 0%, 100% { opacity: .35; } 50% { opacity: .9; } }
 @media (prefers-reduced-motion: reduce) { .phx-egg, .phx-glow, .phx-rays, .phx-tap { animation: none; } }
 .item.pcard .art { height: 112px; box-sizing: border-box; }   /* Build 340: art and rarity only, same size as outfit cards */
+
+#sheet .card.gold.sboxcard.sb-pet { --edge: #6E5229; }   /* Build 342: brown bottom edge, not the blue of the outfit boxes */
+/* Build 342: eggs and Pet Food fit the same square art box as outfits, so result cards line up */
+.bx-card.pbx .bx-art { position: relative; aspect-ratio: 1; min-height: 82px; }   /* same box as an outfit card's art: square, at least 64px art + padding */
+.bx-card.big.pbx .bx-art { min-height: 130px; }
+.bx-card.pbx .bx-art > svg, .bx-card.pbx .bx-art > img.pfood { position: absolute; top: 14px; bottom: 4px; left: 2px; right: 2px; width: calc(100% - 4px); height: calc(100% - 18px); max-width: none; object-fit: contain; }
+.bx-card.big.pbx .bx-art > svg, .bx-card.big.pbx .bx-art > img.pfood { top: 20px; bottom: 6px; left: 10px; right: 10px; width: calc(100% - 20px); height: calc(100% - 26px); }
+.bx-card.pbx .bx-band { white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -4512,7 +4520,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 341, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 342, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -9746,8 +9754,8 @@ function boxPopClose() {
 function boxReceived(res, kind) {
   $('boxPop').innerHTML = `<div class="bp-card recv" role="dialog" aria-label="Received items">
     <div class="bp-head"><span></span><h3>Received Items</h3><button class="bp-x" data-boxpop-back aria-label="Close">${XSVG}</button></div>
-    <div class="bp-grid">${boxSorted(res).map(x => boxCardHtml(x)).join('')}</div>
-    <p class="bp-foot">${tokenLine(res, true) || `${res.length} outfit${res.length === 1 ? '' : 's'}`}</p></div>`;
+    <div class="bp-grid">${petResGrid(boxSorted(res)).map(x => boxCardHtml(x)).join('')}</div>
+    <p class="bp-foot">${tokenLine(res, true) || (res.some(x => x.pet) ? `${res.filter(x => x.pet !== 'food').length} egg${res.filter(x => x.pet !== 'food').length === 1 ? '' : 's'}${res.some(x => x.pet === 'food') ? ` + ${fmtN(res.reduce((a, x) => a + (x.pet === 'food' ? x.n : 0), 0))} Pet Food` : ''}${res.some(x => !x.pet) ? ` + ${res.filter(x => !x.pet).length} outfits` : ''}` : `${res.length} outfit${res.length === 1 ? '' : 's'}`)}</p></div>`;
   $('boxPop').hidden = false;
   // Build 265: show about 3 rows, with a peek of the next so it's clear the list scrolls
   const g = $('boxPop').querySelector('.bp-grid'), c = g && g.querySelector('.bx-card');
@@ -9760,7 +9768,7 @@ function boxOpenDraw() {
   const B = BOXES[kind];
   let mid = '';
   if (i >= 0 && !done) mid = `<div class="bo-one" key="${i}">${boxCardHtml(res[i], true)}<p class="bo-name">${res[i].it.name}</p><p class="bo-res">${res[i].pet ? petResLine(res[i]) : res[i].dup ? `Duplicate · +${res[i].tk} Style Token${res[i].tk === 1 ? '' : 's'}` : res[i].bp ? `New ${RARITY[res[i].rar][0]}! Collect all ${bpProg(res[i].it)[1]} ${RARITY[bpNeed(res[i].it)][0]} ${BP_SLOT[res[i].it.slot]} to build it` : 'New outfit!'}${res[i].pity ? ' · guaranteed' : ''}</p></div>`;
-  if (done) mid = `<div class="bo-all c${Math.min(n, 3)}">${res.map(x => boxCardHtml(x)).join('')}</div>${tokenLine(res) ? `<p class="bo-tk">${tokenLine(res)}</p>` : ''}`;
+  if (done) mid = `<div class="bo-all c${Math.min(petResGrid(res).length, 3)}">${petResGrid(res).map(x => boxCardHtml(x)).join('')}</div>${tokenLine(res) ? `<p class="bo-tk">${tokenLine(res)}</p>` : ''}`;
   const more = done ? (src === 'shop' ? (boxBuyable(kind) ? `<button class="cta gemcta bo-more" data-sbox-open="${kind}:1" ${S.gems < B.cost ? 'disabled' : ''}>Open 1 more <span class="gemprice">${GEM_MINI}${B.cost}</span></button>` : '')
     : boxOwned(kind) ? `<button class="cta bo-more" data-boxopen="${kind}:1">Open next <small>${boxOwned(kind)} left</small></button>` : '') : '';
   $('boxOpen').className = 'box-open ' + kind + (i >= 0 ? ' opened' : '') + (done ? ' done' : '');
@@ -11536,9 +11544,12 @@ function petBoxBuy(n) { const B = BOXES.pet, cost = n === 5 ? B.cost5 : B.cost;
   if (S.gems < cost) { sfx('denied'); return toast('Not enough gems'); }
   sboxBusy = Date.now() + 700; bumpRev(); S.gems -= cost; sboxKind = 'pet'; track('petbox/buy' + n); petS().dot = 1;
   const res = petBoxOpen(n); save(); render(); sfx('bling'); if (n > 1) boxReceived(res, 'pet'); else boxReveal(res, 'pet', 'shop'); }
-const petBoxCard = (x, big) => { const [rn, rc] = x.pet === 'food' ? ['Pet Food', '#CBCBCB'] : RARITY[x.rar];
+// Pet Food from several boxes shows as one card at the end, its total in the band
+const petResGrid = res => { const f = res.filter(x => x.pet === 'food'); if (!f.length) return res;
+  return res.filter(x => x.pet !== 'food').concat(Object.assign({}, f[0], { n: f.reduce((a, x) => a + (x.n || 0), 0) })); };
+const petBoxCard = (x, big) => { const [rn, rc] = x.pet === 'food' ? [big ? 'Pet Food' : '×' + fmtN(x.n), '#CBCBCB'] : RARITY[x.rar];
   const c = `<div class="bx-card pbx ${big ? 'big' : ''}" style="--rc:${rc}"><span class="bx-art">${x.pet === 'food' ? petFoodImg(big ? 96 : 60) : petEgg(x.rar, big ? 84 : 52)}</span><span class="bx-band">${rn}</span>${big ? `<b class="bx-name">${x.it.name}</b>` : ''}</div>`;
-  return x.pet === 'food' && !big ? `<div class="bxw">${c}<b class="bx-under">×${fmtN(x.n)}</b></div>` : c; };
+  return c; };
 const petEvLeft = () => { const L = evLive(), left = L ? Math.max(0, L.end - Date.now()) : 0, dd = Math.floor(left / 864e5), hh = Math.floor(left % 864e5 / 36e5), mm = Math.floor(left % 36e5 / 6e4);
   return dd ? dd + 'd ' + hh + 'h' : hh + 'h ' + mm + 'm'; };
 const petGuar = () => `<p class="sb-gh">Guaranteed per box:</p><div class="sb-odds" style="--n:1"><div class="sb-o" style="--rc:#CBCBCB"><span class="sb-q">${petFoodImg(34)}</span><b>Pet Food</b><em>×${PETBOX_FOOD}</em></div></div>`;
