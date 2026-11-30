@@ -2790,6 +2790,7 @@ html .sty-stage { padding-bottom: 28px; } html .sty-inc, html .sty-shuf { bottom
 html .pet-mc .pet-txt, html .pet-mc .pet-have { color: #4A4470; opacity: 1; }
 /* Build 335: the Pet Box opens on brown */
 .bxw { display: flex; flex-direction: column; align-items: center; gap: 6px; } .bxw .bx-card { width: 100%; animation: boup .32s cubic-bezier(.3,1.5,.5,1) backwards; }
+.bo-all { align-items: start; }
 .bx-under { font: 400 22px var(--display); color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.2); }
 html .box-open.pet { background: #916A3F; } html .box-open.pet .bo-box::before { background: rgba(60,38,14,.3); }
 .bx-card.pbx .bx-art img.pfood { width: 72%; height: auto; }
@@ -4454,7 +4455,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 335, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 336, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -8091,7 +8092,7 @@ const RARITY = { vip: ['VIP', '#549688'], seasonal: ['Seasonal', '#B5562F'], fou
 const topTier = it => it && (it.rar === 'ultimate' || it.rar === 'mythic');
 // Build 286: Ultimates and Mythics from boxes arrive as blueprints (no boost, can't be worn). Build an Ultimate once you own all 3 box Legendaries of its slot;
 // build a Mythic once you've built all 3 Ultimates of its slot. The server checks the same thing (sbox_build).
-const SBOX_V = 286;
+const SBOX_V = 336;   // Build 336: the server rolls pet items (eggs, Pet Food) in place of some outfits
 const bpHas = id => !!(S.bp && S.bp[id]) && !S.owned[id];
 const bpNeed = it => it.rar === 'mythic' ? 'ultimate' : 'legendary';
 const bpParts = it => ITEMS.filter(i => i.slot === it.slot && i.rar === bpNeed(it) && i.gems > 0 && !i.album && !i.gift);
@@ -9493,9 +9494,9 @@ const slotLabel = sl => ({ top: 'top', hat: 'hat', neck: 'necklace', face: 'glas
 // sold in the shop only while a long event is live, and free on the event track. Earned boxes wait in S.sbox.inv until opened.
 const BOXES = {
   small: { name: 'Small Style Box', cost: 40, cost5: 190, rolls: 2, pity: null, art: ['#3D8BFF', '#8FC1FF', '#FFFFFF'],
-    odds: [['common', 80], ['rare', 16], ['epic', 4]], top: 'Common to Epic outfits', earn: '2 free with every map move and every album' },
+    odds: [['common', 60], ['rare', 12], ['epic', 3]], top: 'Common to Epic outfits', earn: '2 free with every map move and every album' },
   big: { name: 'Big Style Box', cost: 200, cost5: 950, rolls: 6, pity: { rar: 'legendary', n: 15 }, art: ['#7C5CFF', '#B18CFF', '#FFD93D'],
-    odds: [['common', 50], ['rare', 30], ['epic', 15], ['legendary', 5]], top: 'Common to Legendary outfits', earn: 'Free every third album' },
+    odds: [['common', 47.75], ['rare', 30], ['epic', 15], ['legendary', 5]], top: 'Common to Legendary outfits', earn: 'Free every third album' },
   event: { name: 'Event Box', cost: 250, cost5: 1200, rolls: 6, pity: { rar: 'ultimate', n: 40 }, art: ['#D4231F', '#FF7A6B', '#FFD93D'],
     odds: [['common', 48], ['rare', 30], ['epic', 15], ['legendary', 5], ['ultimate', 2]], top: 'The only box with Ultimates', earn: 'The event Finale, or the shop while an event is live' },
   // Build 235: Label Boxes come only from Label Rewards and are the only box with Mythics. Never sold.
@@ -9523,7 +9524,7 @@ function boxGive(k, n = 1, src = 'play') { const st = sboxState(); st.inv[k] = (
   // not synced yet: the first sync carries this box with the rest of your saved boxes; otherwise tell the server about the new box
   if (SRV_BOX && src !== 'label') (st.synced ? sboxGrantSrv(k, n, src) : sboxSyncing ? sboxSyncing.then(() => st.synced ? sboxGrantSrv(k, n, src) : sboxQueue(k, n, src)) : sboxSync().then(() => { if (!st.synced) sboxQueue(k, n, src); })); if (k === 'event') { const L = evLive(); st.evId = (L && L.id) || (S.ev && S.ev.id) || st.evId; } bumpRev(); }
 const boxBuyable = k => !BOXES[k].noShop && (k !== 'event' || !!(evLive() && evUnlocked()));
-function sboxRoll(odds, rng = Math.random) { let r = rng() * 100; for (const [k, p] of odds) { if ((r -= p) < 0) return k; } return odds[0][0]; }
+function sboxRoll(odds, rng = Math.random) { let r = rng() * odds.reduce((a, o) => a + o[1], 0); for (const [k, p] of odds) { if ((r -= p) < 0) return k; } return odds[0][0]; }
 // pure: rolls one box from its pity count and returns the rarities plus the new count (used by the game and by the odds test)
 function sboxRollBox(kind, p, rng = Math.random) {
   const B = BOXES[kind], odds = boxOdds(kind), P = boxPity(kind), rars = Array.from({ length: B.rolls }, () => sboxRoll(odds, rng));
@@ -9561,12 +9562,14 @@ async function sboxOpenSrv(kind, n, src) {
     const r = await lbCall('sbox_open', { kind, n: c, src, ev: st.evId || null, v: SBOX_V });
     if (!r.ok) { if (!out.length) { sfx('denied'); toast(lbNet(r) ? BOX_OFFLINE : lbErr(r)); return null; } break; }
     const d = r.data; st.tokens = d.tokens; if (d.inv) st.inv = Object.assign({ small: 0, big: 0, event: 0, label: 0 }, d.inv); if (d.pity) st.pity = Object.assign(st.pity || {}, d.pity);
-    d.items.forEach(x => { const it = itemById(x.id), bp = !!x.bp && !S.owned[it.id];
+    d.items.forEach(x => { if (x.pet) { out.push(x.pet === 'egg' ? petEggRes(x.rar, b0 + x.box) : petFoodRes(x.n || 0, b0 + x.box)); st.opened[kind] = (st.opened[kind] || 0) + (x.k === 0 ? 1 : 0); return; }
+      const it = itemById(x.id), bp = !!x.bp && !S.owned[it.id];
       if (!x.dup && !S.owned[it.id] && !(S.bp || {})[it.id]) { if (bp) S.bp = Object.assign({}, S.bp, { [it.id]: true }); else S.owned[it.id] = true; S.newItems = [...(S.newItems || []), it.id]; }
       st.opened[kind] = (st.opened[kind] || 0) + (x.k === 0 ? 1 : 0); out.push({ it, rar: x.rar, dup: x.dup, tk: x.tk, box: b0 + x.box, pity: x.pity, bp }); });
     left -= c; b0 += c;
   }
-  return out.concat(petBoxLoot(kind, b0));
+  if (out.some(x => x.pet)) save();
+  return out;
 }
 // Build 286: turn a blueprint into the real item
 let bpBusy = false;
@@ -9585,12 +9588,13 @@ function sboxOpen(kind, n) {
   const st = sboxState(), out = [];
   for (let b = 0; b < n; b++) {
     const r = sboxRollBox(kind, st.pity[kind] || 0); if (boxPity(kind)) st.pity[kind] = r.p; st.opened[kind] = (st.opened[kind] || 0) + 1;
-    r.rars.forEach((rar, k) => { const pool = sboxPool(rar), it = pool[Math.floor(Math.random() * pool.length)];
+    r.rars.forEach((rar, k) => { const pi = petRollItem(kind); if (pi) { out.push(pi === 'food' ? petFoodRes(6 + Math.floor(Math.random() * 9), b) : petEggRes(pi, b)); return; }
+      const pool = sboxPool(rar), it = pool[Math.floor(Math.random() * pool.length)];
       const dup = !!S.owned[it.id] || !!(S.bp || {})[it.id], tk = dup ? SBOX_TOKENS[rar] : 0, bp = !dup && topTier(it);
       if (dup) st.tokens += tk; else { if (bp) S.bp = Object.assign({}, S.bp, { [it.id]: true }); else S.owned[it.id] = true; S.newItems = [...(S.newItems || []), it.id]; }
       out.push({ it, rar, dup, tk, box: b, pity: r.forced === k, bp }); });
   }
-  return out.concat(petBoxLoot(kind, n));
+  return out;
 }
 let sboxKind = 'big', sboxLast = [];
 // box art (Build 233): files in art/boxes. closed = white-outlined (shop, stack, popups), open and glow = the reveal screen.
@@ -11396,6 +11400,8 @@ document.addEventListener('click', e => {
 // ---------- Pet Box (shop) and pet extras in Style Boxes; both use the box reveal ----------
 const petEggRes = (r, b) => { const p = petS(); p.eggs[r] = (p.eggs[r] || 0) + 1; return { pet: 'egg', rar: r, it: { name: RARITY[r][0] + ' Egg' }, dup: false, tk: 0, box: b }; };
 const petFoodRes = (n, b) => ({ pet: 'food', n: petFoodAdd(n), rar: 'common', it: { name: 'Pet Food' }, dup: false, tk: 0, box: b });
+function petRollItem(kind) { const L = PET_BOXLOOT[kind]; if (!L) return null; let r = Math.random() * 100;
+  for (const [rar, p] of L.eggs) { if ((r -= p) < 0) return rar; } return L.food && r - L.food[0] < 0 ? 'food' : null; }
 function petBoxLoot(kind, nb) { const L = PET_BOXLOOT[kind]; if (!L || !S || !petsOn() || !(nb > 0)) return [];
   const out = [], rolls = BOXES[kind].rolls;
   for (let b = 0; b < nb; b++) for (let i = 0; i < rolls; i++) { let r = Math.random() * 100, hit = null;
@@ -11433,7 +11439,7 @@ function evCells(k) {
   if (k === 'pet') return BOXES.pet.odds.map(([r, p]) => evCell(RARITY[r][1], petEgg(r, 46), RARITY[r][0], p)).join('');
   let out = boxOdds(k).map(([r, p]) => evCell(RARITY[r][1], EVQ(RARITY[r][1]), RARITY[r][0], p)).join('');
   const L = PET_BOXLOOT[k];
-  if (L && petsOn()) out += L.eggs.map(([r, p]) => evCell(RARITY[r][1], petEgg(r, 46), RARITY[r][0], p)).join('') + (L.food ? evCell('#CBCBCB', petFoodImg(46), 'Pet Food', L.food[0], `x${L.food[1]}-${L.food[2]}`) : '');
+  if (L) out += L.eggs.map(([r, p]) => evCell(RARITY[r][1], petEgg(r, 46), RARITY[r][0], p)).join('') + (L.food ? evCell('#CBCBCB', petFoodImg(46), 'Pet Food', L.food[0], `x${L.food[1]}-${L.food[2]}`) : '');
   return out;
 }
 function evOddsSheet() {
