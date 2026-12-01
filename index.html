@@ -1366,7 +1366,7 @@ html body .sheet .lb-hype.sent, html body .lb-hype.sent:disabled { background: #
 .splash-art.v2 img { inset: 0; width: 100%; height: 100%; margin: 0; object-fit: contain; }
 /* lilac to blue loading bar, rounded at the moving end, on a light blue track */
 .splash .splash-bar { background: #A9DCF8; }
-.splash .splash-bar i { right: auto; width: calc(var(--p, 0) * 100%); transform: none; border-radius: 999px; transition: width .3s ease-out; background: linear-gradient(90deg, #DCC0FC 0%, #B48CF5 35%, #8F7DF2 65%, #3F8DF3 100%); }
+.splash .splash-bar i { right: auto; width: calc(var(--p, 0) * 100%); transform: none; border-radius: 999px; transition: none; background: linear-gradient(90deg, #DCC0FC 0%, #B48CF5 35%, #8F7DF2 65%, #3F8DF3 100%); }
 .splash .splash-bar i::after { background: rgba(255,255,255,.35); }
 .splash-art img { position: absolute; left: 0; top: 0; display: block; width: 119.98%; max-width: none; height: auto; margin: -4.696% 0 0 -19.787%; }   /* v3 art: its visible artwork lands exactly where the approved logo sat */
 .splash-dots { position: absolute; inset: 0; opacity: .16; -webkit-mask: radial-gradient(ellipse 62% 44% at 50% 42%, transparent 35%, #000 100%); mask: radial-gradient(ellipse 62% 44% at 50% 42%, transparent 35%, #000 100%); background-image: radial-gradient(#fff 0 9px, transparent 10px), radial-gradient(#fff 0 5px, transparent 6px); background-size: 120px 120px, 70px 70px; background-position: 10px 20px, 50px 80px; }
@@ -2990,8 +2990,14 @@ html .evbody .sb-btns .gemprice { font-size: 18px; }
   (() => { const sp = document.getElementById('splash'), bar = sp.querySelector('.splash-bar i'), shown = performance.now(); let p = 0, done = false;
     // a cold launch keeps the splash up for about 2 s from when it appeared (longer only if start-up needs it); the bar stays real and
     // may sit full for a moment. The page doesn't reload when coming back from the background, so this never replays then.
-    window.splashProgress = v => { if (done) return; p = Math.max(p, v); bar.style.setProperty('--p', p.toFixed(3));
-      if (p >= 1) { done = true; setTimeout(() => { sp.classList.add('done'); dispatchEvent(new Event('splashdone')); setTimeout(() => sp.remove(), 450); }, Math.max(300, 2000 - (performance.now() - shown))); /* removed once it fades, so nothing blue is left at the top */ } };
+    // what the bar shows = the real progress, but never ahead of a smooth ~3.5 s fill (eased), so the screen gets its moment
+    const FILL = 3500, ease = t => 1 - Math.pow(1 - t, 2.2);
+    const tick = () => { if (done) return; const shownP = Math.min(p, ease(Math.min(1, (performance.now() - shown) / FILL)));
+      bar.style.setProperty('--p', shownP.toFixed(3));
+      if (shownP >= 1) { done = true; setTimeout(() => { sp.classList.add('done'); dispatchEvent(new Event('splashdone')); setTimeout(() => sp.remove(), 450); }, 350); return; }   /* removed once it fades */
+      requestAnimationFrame(tick); };
+    window.splashProgress = v => { if (done) return; p = Math.max(p, v); };
+    requestAnimationFrame(tick);
     splashProgress(.15);
     setTimeout(() => splashProgress(1), 9000);   // safety net: never keep the game behind the splash if something hangs
   })();
@@ -4567,7 +4573,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 351, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 352, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
