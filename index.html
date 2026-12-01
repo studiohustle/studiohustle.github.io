@@ -2941,7 +2941,7 @@ html .evbody .sb-btns .gemprice { font-size: 18px; }
 .bx-card.big .pchip.on-card { top: 5px; font-size: 12px; padding: 2px 7px 2px 2px; } .bx-card.big .pchip.on-card svg { width: 15px; height: 18px; }
 .toast.withchip { display: flex; align-items: center; justify-content: center; gap: 6px; }
 .awaychip { display: flex; justify-content: center; margin: 2px 0 10px; }
-.pfetch { position: fixed; z-index: 50; pointer-events: none; transform-origin: 50% 100%; display: flex; justify-content: center; }
+.pfetch { position: absolute; z-index: 8; pointer-events: none; transform-origin: 50% 100%; display: flex; justify-content: center; }
 /* the Unicorn-boosted Backer: rainbow light, rainbow ring, and a "+50%" tag that sits still with his coin bubble */
 .backer.uni::after { background: linear-gradient(to top, rgba(255,150,210,.6) 0%, rgba(185,160,255,.45) 40%, rgba(130,215,255,.28) 72%, rgba(130,215,255,0) 100%); box-shadow: 0 0 20px rgba(200,160,255,.45);
   animation: bkbeam 1.8s ease-in-out infinite alternate, unishift 6s linear infinite; }
@@ -4549,7 +4549,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 348, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 349, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -11331,7 +11331,7 @@ Object.assign(PET_ART, {
     <circle cx="35" cy="48" r="13" fill="#FFF4DE" stroke="${PO}" stroke-width="3.5"/><circle cx="65" cy="48" r="13" fill="#FFF4DE" stroke="${PO}" stroke-width="3.5"/>
     <circle cx="36" cy="49" r="6" fill="${PO}"/><circle cx="66" cy="49" r="6" fill="${PO}"/><circle cx="38" cy="47" r="2" fill="#fff"/><circle cx="68" cy="47" r="2" fill="#fff"/>
     <path d="M45 58 L55 58 L50 67 Z" fill="#FFB43D" stroke="${PO}" stroke-width="3" stroke-linejoin="round"/>
-    <path d="M40 110 v4 M46 110 v4 M54 110 v4 M60 110 v4" stroke="#FFB43D" stroke-width="4" stroke-linecap="round"/>`),
+    <ellipse cx="37" cy="111" rx="8" ry="4.8" fill="#FFB43D" stroke="${PO}" stroke-width="3"/><ellipse cx="63" cy="111" rx="8" ry="4.8" fill="#FFB43D" stroke="${PO}" stroke-width="3"/>`),
 });
 // Build 335 art polish: cleaner Axolotl gills, Unicorn horn/ears/tail, Hedgehog spikes, Owl tufts, Koala nose
 const gill = (px, py, a, side) => `<ellipse cx="${px + side * 9}" cy="${py}" rx="9.5" ry="3.8" transform="rotate(${a} ${px} ${py})" fill="#F27BB6" stroke="${PO}" stroke-width="2.8"/>`;
@@ -11363,8 +11363,9 @@ Object.assign(PET_ART, {
 // owl: ear tufts sit on the head instead of floating; koala: nose a touch smaller
 { const o = PET_ART.owl; PET_ART.owl = w => o(w).replace('M22 30 L18 12 L36 24 Z M78 30 L82 12 L64 24 Z', 'M24 32 L20 13 L38 25 Z M76 32 L80 13 L62 25 Z'); }
 { const k = PET_ART.koala; PET_ART.koala = w => k(w).replace('<ellipse cx="50" cy="55" rx="7.5" ry="9"', '<ellipse cx="50" cy="55" rx="6.8" ry="8.2"'); }
-// every pet drawn to the same height (feet on the same line), so they line up in cards, slots and beside the artist
-const PET_FIT = {"chick": [1.0, 112], "cat": [0.923, 115.8], "hedgehog": [0.988, 116.1], "axolotl": [0.989, 115.8], "frog": [1.044, 115], "koala": [0.992, 115.8], "penguin": [0.963, 115.6], "unicorn": [0.877, 112], "owl": [0.931, 114]};
+// every pet drawn to the same body height (feet on the same line), so they line up in cards, slots and beside the artist.
+// Build 349: extensions (the Hedgehog's spikes, the Unicorn's horn) don't count toward that height, so they may stand a little taller
+const PET_FIT = {"chick": [1.0, 112], "cat": [0.923, 115.8], "hedgehog": [1.123, 116.1], "axolotl": [0.989, 115.8], "frog": [1.044, 115], "koala": [0.992, 115.8], "penguin": [0.963, 115.6], "unicorn": [0.94, 112], "owl": [0.931, 116.5]};
 const petArt = (sp, w) => { const f = PET_FIT[sp], svg = (PET_ART[sp] || PET_ART.chick)(w); if (!f) return svg; const i = svg.indexOf('/>', svg.indexOf('<ellipse cx="50" cy="115"')) + 2;
   return svg.slice(0, i) + `<g transform="translate(50 115) scale(${f[0]}) translate(-50 ${-f[1]})">` + svg.slice(i).replace(/<\/svg>$/, '</g></svg>'); };
 // eggs wear their rarity's card color: spots in the color, shell a light tint of it
@@ -11423,7 +11424,7 @@ function petItems() { const p = petS(), out = [];
   PET_RAR.slice().reverse().forEach(r => { for (let i = 0; i < (p.eggs[r] || 0); i++) out.push({ id: 'e|' + r + '|' + i, egg: true, r }); });
   return out; }
 const pmFind = id => petItems().find(x => x.id === id);
-const pmCanTop = x => x.egg ? EGG_NEED[x.r] != null : x.r !== 'mythic';
+const pmCanTop = x => x.egg ? EGG_NEED[x.r] != null : !['ultimate', 'mythic'].includes(x.r);   // Build 349: pets top out at Ultimate (no Mythic pets)
 const pmNeed = x => x.egg ? EGG_NEED[x.r] : PET_MERGE - 1;
 const pmFits = (t, x) => x.id !== t.id && !!x.egg === !!t.egg && x.r === t.r && !x.eq;
 function pmCard(x, cls = '', attrs = '') { const [rn, rc] = RARITY[x.r];
@@ -11435,7 +11436,7 @@ function petMergeDraw() {
   if (petMS.t && !t) petMS = { t: null, picks: [] };
   petMS.picks = petMS.picks.filter(id => t && all.some(x => x.id === id && pmFits(t, x)));
   let top;
-  if (!t) top = `<div class="pmg-l">${pmBox(null)}<span class="pmg-tri">▲</span>${pmBox(null)}</div><span class="pmg-plus">+</span><div class="pmg-r"><b>Pick an egg or a pet to merge</b><small>Eggs merge into the next rarity of egg. Pets merge into the next rarity of the same pet.</small></div>`;
+  if (!t) top = `<div class="pmg-l">${pmBox(null)}<span class="pmg-tri">▲</span>${pmBox(null)}</div><span class="pmg-plus">+</span><div class="pmg-r"><b>Pick an egg or a pet to merge</b><small>Eggs merge into the next rarity of egg. Pets merge into the next rarity of the same pet, up to Ultimate.</small></div>`;
   else { const n = pmNeed(t), nx = PET_RAR[PET_RAR.indexOf(t.r) + 1], up = t.egg ? { egg: true, r: nx } : { pet: petParse(petKey(t.pet.sp, nx)), r: nx };
     const slots = Array.from({ length: n }, (_, i) => pmBox(petMS.picks[i] && all.find(x => x.id === petMS.picks[i]), true)).join('');
     top = `<div class="pmg-l">${pmBox(up)}<span class="pmg-tri">▲</span>${pmBox(t)}</div><span class="pmg-plus">+</span>
@@ -11645,9 +11646,11 @@ function petFetch(pile) { return new Promise(done => {
   const a = pet.getBoundingClientRect(), c = pile.getBoundingClientRect();
   if (!a.width || !c.width) { grab(); return done(); }
   const w0 = pet.offsetWidth, h0 = pet.offsetHeight, sc = a.width / w0;   // same on-screen size as the pet (pets are drawn at 88% on the play screen)
+  // drawn inside the room (Build 349), so menus, sheets and the side buttons always cover it
+  const host = stage.parentElement || document.body, hr = host.getBoundingClientRect();
   const fly = document.createElement('div'); fly.className = 'pfetch'; fly.innerHTML = pet.innerHTML;
-  Object.assign(fly.style, { left: (a.left + (a.width - w0) / 2) + 'px', top: (a.bottom - h0) + 'px', width: w0 + 'px', height: h0 + 'px' });
-  document.body.appendChild(fly); pet.style.visibility = 'hidden';
+  Object.assign(fly.style, { left: (a.left - hr.left + (a.width - w0) / 2) + 'px', top: (a.bottom - hr.top - h0) + 'px', width: w0 + 'px', height: h0 + 'px' });
+  host.appendChild(fly); pet.style.visibility = 'hidden';
   const dx = (c.left + c.width / 2) - (a.left + a.width / 2), dy = (c.top + c.height * .2) - a.bottom, face = dx < 0 ? -1 : 1;
   const T = Math.min(1100, 380 + Math.hypot(dx, dy) * 2.2);
   const path = (fx, fy, tx, ty, f) => { const hops = Math.max(3, Math.round(Math.hypot(tx - fx, ty - fy) / 45)), k = [];
