@@ -2659,6 +2659,18 @@ html .lb-mc.lb-don .lb-don-note { margin: 20px 0 0; text-align: center; font: 60
 .lb-chip.lb-mc2 { width: 96px; height: 44px; box-sizing: border-box; flex: none; }
 .lb-rr-i { display: grid; place-items: center; flex: none; width: 22px; height: 22px; border-radius: 50%; color: #14122A; padding: 0; margin-right: 4px; }
 .lb-rl .pbn { display: none; }
+.chprz { margin: 2px 0 10px; padding: 10px 10px; border-radius: 16px; background: #fff; box-shadow: 0 2px 0 #D6D1E4; cursor: pointer; }
+.chprz-h { display: flex; align-items: baseline; gap: 8px; margin: 0 2px 8px; } .chprz-h b { font: 400 16px var(--display); color: #14122A; } .chprz-h span { flex: 1; font: 800 12px var(--body); color: var(--muted); } .chprz-h .lb-i { align-self: center; }
+.chprz-t { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding-top: 4px; }
+.chprz-t .t { position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 2px; border-radius: 12px; background: #F1EFF8; min-width: 0; }
+.chprz-t .t.m1 { background: #FFF3CC; } .chprz-t .t.m2 { background: #EEF0F5; } .chprz-t .t.m3 { background: #FBE6D8; }
+.chprz-t .t.me { box-shadow: inset 0 0 0 2px #14122A; } .chprz-t .you { position: absolute; top: -9px; left: 50%; transform: translateX(-50%); padding: 1px 7px; border-radius: 999px; background: #14122A; color: #fff; font: 800 10px/1.5 var(--body); font-style: normal; text-transform: uppercase; letter-spacing: .04em; }
+.chprz-t .t em { font: 400 13px var(--display); font-style: normal; color: #14122A; }
+.chprz-t .its { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.chg, .chb { display: inline-flex; align-items: center; gap: 2px; font: 800 12.5px var(--body); color: #14122A; white-space: nowrap; } .chb i { font-style: normal; }
+.chb svg, .chb img { width: 20px; height: 20px; } .chb > * { flex: none; }
+.chprz-me { margin-top: 8px; text-align: center; font: 700 13px var(--body); color: var(--muted); } .chprz-me b { font-weight: 900; color: #14122A; }
+.cnote.chwk { display: flex; align-items: center; justify-content: center; gap: 4px; } .cnote.chwk .lb-i { margin-left: 2px; }
 .lb-pet { display: inline-grid; place-items: center; flex: none; } .lb-pet svg { width: 100%; height: 100%; transform: scale(1.3); }
 .dxgoal .dxegg { flex: none; display: grid; place-items: center; } .dxgoal small { display: block; font-weight: 600; opacity: .75; }
 /* Legendary difficulty button */
@@ -4593,7 +4605,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 357, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 358, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -6529,6 +6541,25 @@ const LB_WEEK_RW = [[1, 1, [['box:label:1', 1, 'label', 1], ['gems', 150]]], [2,
   [4, 10, [['box:small:3', 3, 'small', 3], ['gems', 50]]], [11, 20, [['box:small:2', 2, 'small', 2], ['gems', 25]]]];
 const LB_WEEK_MIN = 1000;
 const lbWeekRw = place => (LB_WEEK_RW.find(([a, b]) => place >= a && place <= b) || [])[2] || null;
+const CH_RW = [[1, 1, [['box:big:3', 3], ['gems', 1000]]], [2, 2, [['box:big:2', 2], ['gems', 600]]], [3, 3, [['box:big:1', 1], ['gems', 400]]], [4, 10, [['gems', 150]]]], CH_MIN = 5;
+const chRwModal = () => `<div class="lb-modal chrw" data-chrwx><div class="lb-mc lb-wrw" role="dialog" aria-label="Weekly prizes"><div class="lb-mc-h"><b>Weekly Prizes</b><button class="lb-x" data-chrwx aria-label="Close">${LB_X}</button></div>
+  <div class="lb-wrw-list">${CH_RW.map(([a, b, rw]) => `<div class="lb-wrw-row ${a <= 3 ? 'top m' + a : ''}"><span class="pl">${a === b ? lbPlace(a) : `${a}–${b}`}</span>
+    <span class="its">${rw.map(([ic, n]) => `<span class="it">${lbRewardIc(ic.replace(/:\d+$/, ':1'), 28)}<b>${ic === 'gems' ? fmtN(n) : 'x' + n}</b></span>`).join('')}</span></div>`).join('')}</div>
+  <p class="lb-wrw-note">Global chart, this week. Drop at least ${CH_MIN} albums to qualify. Prizes arrive when the new week starts.</p></div></div>`;
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-chrw]')) { sfx('tap'); document.querySelectorAll('.chrw').forEach(x => x.remove()); document.body.insertAdjacentHTML('beforeend', chRwModal()); return; }
+  const x = e.target.closest('[data-chrwx]'); if (x && (x.classList.contains('lb-x') || e.target === x)) { sfx('tap'); document.querySelectorAll('.chrw').forEach(m => m.remove()); } });
+const chPrize = pl => (CH_RW.find(([a, b]) => pl >= a && pl <= b) || [])[2] || null;
+const chGem = n => `<span class="chg"><img src="art/gem.webp" width="17" height="14" alt="">${fmtN(n)}</span>`;
+const chBox = n => `<span class="chb">${boxArt('big', 20)}<i>x${n}</i></span>`;
+const chItems = rw => rw.map(([ic, n]) => ic === 'gems' ? chGem(n) : chBox(n)).join('');
+const chRowTag = (pl, ok) => { const rw = chPrize(pl); return rw ? `<span class="cprz ${ok ? '' : 'off'}" title="${ok ? 'Prize if the week ended now' : CH_MIN + ' albums to qualify'}">${chItems(rw)}</span>` : ''; };
+function chPrizeStrip(mine) {
+  const glob = Charts.tab === 'global', rk = glob ? Charts.rank : null, need = Math.max(0, CH_MIN - (mine || 0)), win = !need && rk && rk <= 10;
+  const me = need ? `<b>${need}</b> more album${need > 1 ? 's' : ''} to qualify` : !glob ? 'Prizes go by the Global chart' : win ? '' : 'Reach the <b>top 10</b> to win';
+  return `<div class="chprz" data-chrw role="button" tabindex="0" aria-label="Weekly prizes"><div class="chprz-h"><b>Weekly Prizes</b><span>Top 10 on Global</span><i class="lb-i sm"><span>i</span></i></div>
+    <div class="chprz-t">${CH_RW.map(([a, b, rw]) => `<span class="t ${a <= 3 ? 'm' + a : ''} ${win && rk >= a && rk <= b ? 'me' : ''}">${win && rk >= a && rk <= b ? '<i class="you">You</i>' : ''}<em>${a === b ? lbPlace(a) : `${a}–${b}`}</em><span class="its">${chItems(rw)}</span></span>`).join('')}</div>
+    ${me ? `<div class="chprz-me">${me}</div>` : ''}</div>`; }
 const lbPlace = n => n + (n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2 && n !== 12 ? 'nd' : n % 10 === 3 && n !== 13 ? 'rd' : 'th');
 // one pop-up for weekly prizes and last season's leftover level rewards: items = [[icon, count], ...]
 function lbRwPop(title, items, note, badge) {
@@ -6556,7 +6587,7 @@ function lbSeasonPop(sz) {   // sz: { name: 'November', levels: [4, 5] }: reward
 const LB_RWQ = []; let lbRwBusy = 0;
 async function lbRewardsCheck() {
   if (!S.onboarded || lbRwBusy) return; lbRwBusy = 1;
-  try { const r = await lbCall('lb_rewards', { gifts: true, sprint: true }); /* older builds never ask for gifts, so they can't confirm one they can't show */ if (!r.ok || !r.data) return; const list = r.data.rewards || []; if (!list.length) return;
+  try { const r = await lbCall('lb_rewards', { gifts: true, sprint: true, charts: true }); /* older builds never ask for gifts, so they can't confirm one they can't show */ if (!r.ok || !r.data) return; const list = r.data.rewards || []; if (!list.length) return;
     list.forEach(x => { const d = x.data || {};
       if (x.kind === 'week') { if (!(S.lbWkPaid || {})[x.ref]) { S.lbWkPaid = Object.assign({}, S.lbWkPaid, { [x.ref]: 1 }); S.gems += d.gems || 0; if (!SRV_BOX) boxGive(d.box, d.n, 'label'); }
         LB_RWQ.push(() => lbRwPop(`${lbPlace(d.place)} place!`, [['box:' + d.box + ':' + d.n, d.n], ['gems', d.gems]], `<b>${esc(d.name)}</b> · ${lbXpShort(d.xp)} XP last week`,
@@ -6568,6 +6599,10 @@ async function lbRewardsCheck() {
       if (x.kind === 'sprint') {   // Build 283: Studio Sprint prize (gems paid here, once per race)
         if (!(S.sprintPaid || {})[x.ref]) { S.sprintPaid = Object.assign({}, S.sprintPaid, { [x.ref]: 1 }); S.gems += d.gems || 0; }
         LB_RWQ.push(() => lbRwPop(`${lbPlace(d.place)} place!`, [['gems', d.gems]], `Studio Sprint · ${(d.stars || 0).toLocaleString('en-US')} stars`, `<div class="lbrw-badge">${sprintEmblem(54)}</div>`)); }
+      if (x.kind === 'chart') {   // Build 358: weekly Charts prize (gems paid here, Big Boxes already added on the server)
+        if (!(S.chartPaid || {})[x.ref]) { S.chartPaid = Object.assign({}, S.chartPaid, { [x.ref]: 1 }); S.gems += d.gems || 0; if (!SRV_BOX && d.n) boxGive('big', d.n, 'label'); }
+        LB_RWQ.push(() => lbRwPop(`${lbPlace(d.place)} place!`, [...(d.n ? [['box:big:1', d.n]] : []), ['gems', d.gems]], `The Charts · ${d.albums} albums last week`,
+          `<div class="lbrw-badge">${rankEmblem(S.albums, S.maxLoc)}${d.place <= 3 ? `<span class="lbrw-medal m${d.place}">${d.place}</span>` : ''}</div>`)); }
       if (x.kind === 'season') { const lv = d.levels || []; lv.forEach(l => lbPay(x.ref, l));
         const mo = new Date(x.ref + '-15T12:00:00Z').toLocaleString('en-US', { month: 'long', timeZone: 'UTC' }); LB_RWQ.push(() => lbSeasonPop({ name: mo, levels: lv })); } });
     if (SRV_BOX && r.data.inv && sboxState().synced) sboxState().inv = Object.assign({ small: 0, big: 0, event: 0, label: 0 }, r.data.inv);
@@ -8962,7 +8997,7 @@ function openTab(tab) {
     openSheet(`<div class="sheet-head"><h2>The Charts</h2>${closeBtn()}</div>
       ${FR.inc.length ? `<div class="sec frreqs"><h3>Friend requests</h3>${FR.inc.map(x => `<div class="row frreq"><span class="rt"><b>${esc(cleanName(x.name))}</b><span>${x.albums || 0} albums</span></span><button class="hire" data-fracc="${esc(x.code)}">Accept</button><button class="lb-dec" data-frdec="${esc(x.code)}" aria-label="Decline">${LB_X}</button></div>`).join('')}</div>` : ''}
       <div class="stabs period-tabs">${[['week', 'This week'], ['all', 'All time']].map(([k, l]) => `<button class="stab ${Charts.period === k ? 'on' : ''}" data-period="${k}">${l}</button>`).join('')}</div>
-      ${Charts.period === 'week' ? (Charts.hasWeek === false ? `<p class="cnote">Weekly Charts need a quick database update. Showing all-time until then.</p>` : `<p class="cnote">New week in <b>${resetIn}</b></p>`) : ''}
+      ${Charts.period === 'week' ? (Charts.hasWeek === false ? `<p class="cnote">Weekly Charts need a quick database update. Showing all-time until then.</p>` : `<p class="cnote">New week in <b>${resetIn}</b></p>${chPrizeStrip(wk.albums)}`) : ''}
       <div class="row chartme" data-prof="me" role="button" tabindex="0" aria-label="See your profile"><span class="rank">${Charts.rank ? '#' + Charts.rank : '–'}</span>${rankEmblem(S.albums, S.maxLoc)}<span class="rt"><b>${esc(cleanName(S.name))}</b><span>${myTitleTag()}</span></span><span class="xv">${weekly ? wk.albums : S.albums || 0} <small>${weekly ? 'this week' : 'albums'}</small></span></div>
       ${rkNextStrip()}
       ${Charts.syncError ? `<p class="cerr">Your rank isn't updated yet. ${esc(Charts.syncError)} Your progress is safe on this phone. <button class="hire" data-chart-retry>Try again</button></p>` : ''}
