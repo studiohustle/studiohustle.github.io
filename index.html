@@ -2655,6 +2655,11 @@ html .lb-mc.lb-don .lb-don-note { margin: 20px 0 0; text-align: center; font: 60
 #dxPop .lg-prog { margin: 0; font: 800 13px var(--body); color: #6E6890; } #dxPop .lg-prog em { font-style: normal; color: #F2A11E; } #dxPop .lg-word { color: #7C5CFF; }
 #dxPop .cta { width: 100%; margin: 4px 0 0; }
 #dxPop .lg-pc.food { border-color: #CBCBCB; }
+.lb-chip.lb-chip2 { flex-direction: row; justify-content: center; gap: 4px; width: 96px; height: 44px; box-sizing: border-box; flex: none; } .lb-chip2 b { font: 400 18px var(--display); color: #14122A; }
+.lb-chip.lb-mc2 { width: 96px; height: 44px; box-sizing: border-box; flex: none; }
+.lb-rr-i { display: grid; place-items: center; flex: none; width: 22px; height: 22px; border-radius: 50%; color: #14122A; padding: 0; margin-right: 4px; }
+.lb-rl .pbn { display: none; }
+.lb-pet { display: inline-grid; place-items: center; flex: none; } .lb-pet svg { width: 100%; height: 100%; transform: scale(1.3); }
 .dxgoal .dxegg { flex: none; display: grid; place-items: center; } .dxgoal small { display: block; font-weight: 600; opacity: .75; }
 /* Legendary difficulty button */
 .evdf.legendary { background: linear-gradient(90deg, #E39B2C, #F2C14E); box-shadow: inset 0 0 0 1.5px rgba(150,90,10,.35), 0 7px 0 #B3711A, 0 0 16px rgba(255,200,90,.55); text-shadow: 0 2px 0 #9A5E10; }
@@ -2982,6 +2987,11 @@ html .evbody .sb-btns .gemprice { font-size: 18px; }
 @keyframes megpulse { 0%, 100% { fill: #9DA1F8; } 50% { fill: #78B3F9; } }
 .dxegg .megb, .qqtort .megb { animation: none; }   /* the silhouette stays a flat shadow */
 @media (prefers-reduced-motion: reduce) { .megb { animation: none; } }
+
+/* Build 355: pets help */
+.pet-hi { margin-left: 6px; vertical-align: 2px; border-color: #fff; color: #fff; }
+.pethelp { display: flex; flex-direction: column; gap: 10px; text-align: left; padding: 4px 2px 6px; }
+.pethelp p { margin: 0; font: 600 14.5px/1.4 var(--body); color: #1B1830; } .pethelp b { font-weight: 800; }
 </style>
 </head>
 <body>
@@ -4583,7 +4593,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 354, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 356, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -6487,21 +6497,24 @@ const lbBadge = (b, sz = 44) => `<svg class="lb-badge" width="${sz}" height="${s
   <path d="M9 15a17 17 0 0 1 9-7" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-linecap="round" fill="none"/></svg>`;
 
 // ---- progression: 30 levels per season (the Backstage Pass month); the multiplier steps up at set levels ----
-const LB_MAX = 30;
+const LB_MAX = 40;
 const lbXpAt = L => L <= 1 ? 0 : Math.round(48000 * Math.pow((L - 1) / (LB_MAX - 1), 1.6) / 50) * 50;   // total XP to reach level L
-const LB_MULT = [[1, 1.0], [2, 1.1], [5, 1.2], [10, 1.4], [15, 1.6], [20, 1.75], [25, 1.9], [29, 2.0]];   // Build 304: x2.0 at 29 so level 30 ends the season on 5 Label Boxes
+const LB_MULT = [[1, 1.0], [2, 1.1], [6, 1.2], [12, 1.4], [18, 1.6], [25, 1.75], [31, 1.9], [38, 2.0]];   // Build 304: x2.0 at 29 so level 30 ends the season on 5 Label Boxes
 const lbMult = L => LB_MULT.filter(([l]) => L >= l).pop()[1];
 // season rewards sit below the free Backstage Pass track in gems and skips; the multiplier is the label's main draw
 // Build 235: label rewards modeled on Eatventure's club track (their 50 levels squeezed into our 30): box stacks that grow,
 // Label Boxes (the only Mythics) every 6 levels, Big Box stacks between them, and gems that climb the higher a label gets
 // Build 304: like Eatventure, a level that raises the label multiplier gives only that; Label Boxes climb 1-2-3-4-5; boosts come in bigger bundles
 // Build 333: Big Boxes climb 3 → 5 → 7 → 10 → 12 → 15 across the season and Hype Hours are gone (boxes, gems and the multiplier are the draw)
-const LB_TABLE = { 3: 150, 4: ['small', 12], 6: ['label', 1], 7: ['big', 3], 8: 400, 9: ['frenzy', 2],
-  11: ['big', 5], 12: ['label', 2], 13: ['skip', 3], 14: 800, 16: ['big', 7], 17: ['small', 20], 18: ['label', 3], 19: ['frenzy', 3],
-  21: 1500, 22: ['skip', 5], 23: ['big', 10], 24: ['label', 4], 26: ['big', 12], 27: 2500, 28: ['big', 15], 30: ['label', 5] };
+const LB_TABLE = { 3: 150, 4: ['small', 12], 5: ['pfood', 150], 7: ['big', 3], 8: ['label', 1], 9: 400, 10: ['pfood', 300], 11: ['big', 5],
+  13: ['label', 2], 14: ['pfood', 450], 15: 800, 16: ['big', 7], 17: ['small', 20], 19: ['pfood', 600], 20: ['label', 3], 21: ['pegg', 'epic', 2], 22: 1500,
+  23: ['big', 10], 24: ['pfood', 800], 26: ['label', 4], 27: ['big', 12], 28: ['pfood', 1000], 29: 2500, 30: ['big', 15], 32: ['pfood', 1250], 33: ['small', 25],
+  34: ['big', 18], 35: 3000, 36: ['pfood', 1500], 37: ['big', 20], 39: ['pfood', 2000], 40: ['label', 5] };
 const LB_BOOST = { skip: ['Time Skip', 'Time Skips'], frenzy: ['Fan Frenzy', 'Fan Frenzies'], hype: ['Hype Hour', 'Hype Hours'] };
 const LB_REWARD = L => { const v = LB_TABLE[L], step = LB_MULT.find(([x]) => x === L);
   if (step) return { k: 'mult', n: step[1], t: `x${step[1]} All Profit`, ic: 'mult:' + step[1] };
+  if (Array.isArray(v) && v[0] === 'pfood') return { k: 'pfood', n: v[1], t: `${fmtN(v[1])} Pet Food`, ic: 'pfood:' + v[1] };
+  if (Array.isArray(v) && v[0] === 'pegg') { const [, r, n] = v; return { k: 'pegg', r, n, t: `${n} ${RARITY[r][0]} Egg${n > 1 ? 's' : ''}`, ic: 'pegg:' + r + ':' + n }; }
   if (Array.isArray(v) && LB_BOOST[v[0]]) { const [k, n] = v; return { k, n, t: `${n} ${LB_BOOST[k][n > 1 ? 1 : 0]}`, ic: k + ':' + n }; }
   if (Array.isArray(v)) { const [box, n] = v; return { k: 'box', box, n, t: boxCountTxt(box, n), ic: 'box:' + box + ':' + n }; }
   if (typeof v === 'number') return { k: 'gems', n: v, t: v.toLocaleString('en-US') + ' gems', ic: 'gems' };
@@ -6533,7 +6546,7 @@ function lbWeekPop(w) {   // w: { place, name, color, glyph, xp }
 }
 function lbSeasonPop(sz) {   // sz: { name: 'November', levels: [4, 5] }: rewards nobody claimed before the season ended, added automatically
   sz = Object.assign({}, sz, { levels: sz.levels.filter(l => LB_REWARD(l).k !== 'mult') }); if (!sz.levels.length) return;
-  const tot = {}; sz.levels.forEach(l => { const r = LB_REWARD(l), k = r.k === 'box' ? 'box:' + r.box + ':1' : r.k in LB_BOOST ? r.k + ':1' : r.ic; tot[k] = (tot[k] || 0) + (r.n || 1); });
+  const tot = {}; sz.levels.forEach(l => { const r = LB_REWARD(l), k = r.k === 'box' ? 'box:' + r.box + ':1' : r.k in LB_BOOST ? r.k + ':1' : r.k === 'pfood' ? 'pfood:0' : r.k === 'pegg' ? 'pegg:' + r.r : r.ic; tot[k] = (tot[k] || 0) + (r.n || 1); });
   const items = Object.entries(tot).map(([ic, n]) => [ic.startsWith('box:') ? ic.replace(/:1$/, ':' + n) : ic.replace(/:1$/, ''), n]);
   const lv = sz.levels.length > 1 ? `Levels ${sz.levels[0]}–${sz.levels[sz.levels.length - 1]}` : `Level ${sz.levels[0]}`;
   lbRwPop(`${sz.name} rewards`, items, `Unclaimed ${lv}, added for you`);
@@ -6633,7 +6646,7 @@ async function lbLoad(quiet) {
   save(); return true;
 }
 async function lbLoadChart() { const r = await lbCall('lb_chart'); if (r.ok) LB.chart = r.data || []; }
-const lbRefresh = () => { if (sheetKey === 'labels' && !$('scrim').hidden) openTab('labels'); };
+const lbRefresh = () => { if (sheetKey === 'labels' && !$('scrim').hidden && !floatOpen()) openTab('labels'); };
 // ---- Label XP from normal play: queued in the save and sent when online, only while in a label ----
 function lbQueue(kind, n = 1) { if (!S.lbIn) return; const q = S.lbq || (S.lbq = {}); q[kind] = (q[kind] || 0) + n; lbFlushSoon(); }
 let lbFlushT = 0;
@@ -6663,10 +6676,14 @@ function lbPay(season, level) {
   if (r.k === 'box') boxGive(r.box, r.n, 'label');   // the server grants these itself when the level is claimed
   if (r.k === 'skip') addInv('skips', r.n || 1, id);
   if (r.k === 'frenzy') addInv('frenzies', r.n || 1, id);
+  if (r.k === 'pfood') petS().food += r.n;
+  if (r.k === 'pegg') { const p = petS(); p.eggs[r.r] = (p.eggs[r.r] || 0) + r.n; p.dot = 1; }
   if (r.k === 'hype') S.hypeUntil = Math.max(Date.now(), S.hypeUntil || 0) + 3600000 * (r.n || 1);
   save(); render(); return r;
 }
-const lbRewardIc = (ic, sz = 30) => ic.startsWith('mult:') ? `<span class="lb-ric lbmx" style="width:${sz}px;height:${sz}px;font-size:${Math.round(sz * .36)}px">x${ic.slice(5)}</span>`
+const lbRewardIc = (ic, sz = 30) => ic.startsWith('pfood:') ? `<span class="lb-pet" style="width:${sz}px;height:${sz}px">${pbxArt({ pet: 'food' })}</span>`
+  : ic.startsWith('pegg:') ? `<span class="lb-pet" style="width:${sz}px;height:${sz}px">${pbxArt({ rar: ic.split(':')[1] })}</span>`
+  : ic.startsWith('mult:') ? `<span class="lb-ric lbmx" style="width:${sz}px;height:${sz}px;font-size:${Math.round(sz * .36)}px">x${ic.slice(5)}</span>`
   : /^(skip|frenzy|hype):\d+$/.test(ic) ? (([k, n]) => `<span class="pf pbox lbbox">${lbRewardIc(k, sz)}${+n > 1 ? `<i class="pbn">${n}</i>` : ''}</span>`)(ic.split(':'))
   : ic.startsWith('box:') ? (([, b, n]) => `<span class="pf pbox lbbox">${boxArt(b, Math.round(sz * 1.2))}${+n > 1 ? `<i class="pbn">${n}</i>` : ''}</span>`)(ic.split(':')) : ic === 'gems' ? `<img src="art/gem.webp" width="${sz}" height="${Math.round(sz * .82)}" alt="">`
   : ic === 'skip' ? `<img src="art/shop/boost-60.svg" width="${sz}" height="${sz}" alt="">`
@@ -6847,7 +6864,7 @@ function lbModal() {
       <p class="lb-mc-sub">Everything you already do levels up your label. Every level pays every member.</p>
       <div class="lb-rl">${Array.from({ length: LB_MAX - 1 }, (_, i) => i + 2).map(l => { const r = LB_REWARD(l), step = LB_MULT.find(([x]) => x === l), st = l <= L ? 'got' : l === L + 1 ? 'next' : '';
         return `<div class="lb-rr ${st}"><span class="lb-rr-l"><b>Level ${l}</b><span class="lb-rr-x">${st === 'next' ? `Next · ${fmtN(M.xp - lbXpAt(L))}/${fmtN(lbXpAt(l) - lbXpAt(L))} XP` : st === 'got' ? `${LB_IC.check} Reached` : fmtN(lbXpAt(l)) + ' XP'}</span></span>
-          ${step ? `<span class="lb-chip lb-mc2"><b>x${step[1]}</b><small>All Profit</small></span>` : `<span class="lb-chip">${lbRewardIc(r.ic, 26)}<small>${esc(r.t)}</small></span>`}</div>`; }).join('')}</div>
+          ${step ? `<span class="lb-chip lb-mc2"><b>x${step[1]}</b><small>All Profit</small></span>` : `${r.k === 'box' ? `<button class="sb-i lb-rr-i" data-sbox-odds="${r.box}" aria-label="Chances">i</button>` : ''}<span class="lb-chip lb-chip2">${lbRewardIc(r.ic, 30)}<b>${fmtN(r.n || 1)}</b></span>`}</div>`; }).join('')}</div>
       <div class="lb-mc-foot">Season ends in <b>${lbLeft()}</b></div></div></div>`;
   }
   if (LB.modal === 'member') {
@@ -8806,7 +8823,7 @@ document.addEventListener('click', async e => {
 });
 function openTab(tab) {
   if (tab === 'labels' && S.lbSeen !== dayKey()) { S.lbSeen = dayKey(); save(); }
-  const inShop = !$('scrim').hidden && (['shop', 'inv'].includes(sheetKey) || (sheetKey === 'style' && (tab === 'sbox' || tab === 'sbox-odds')));
+  const inShop = !$('scrim').hidden && (['shop', 'inv'].includes(sheetKey) || (sheetKey === 'style' && (tab === 'sbox' || tab === 'sbox-odds')) || (sheetKey === 'labels' && tab === 'sbox-odds'));
   if (inShop && SHOP_FLOAT(tab)) floatNext = true;              // open as a floating card over the Shop
   else if (floatOpen() && !SHOP_FLOAT(tab)) floatClose();      // going back (or anywhere else) closes the card; the Shop keeps its place
   if (tab === 'career' && isEv()) { tab = 'evhub'; evHubTab = 'rewards'; }
@@ -9766,7 +9783,7 @@ function sboxOddsSheet() { return evOddsSheet(); }
 let sboxBusy = 0;
 document.addEventListener('click', e => {
   const od = e.target.closest('[data-sbox-odds]'); if (od) { e.stopPropagation(); sfx('tap'); boxPopClose(); sboxKind = od.dataset.sboxOdds;
-    sboxOddsFrom = floatKey === 'sbox' || (sheetKey === 'sbox' && !floatKey) ? 'sbox' : null; if (!['shop', 'inv', 'sbox', 'style'].includes(sheetKey)) sheetKey = null; return openTab('sbox-odds'); }
+    sboxOddsFrom = floatKey === 'sbox' || (sheetKey === 'sbox' && !floatKey) ? 'sbox' : null; if (!['shop', 'inv', 'sbox', 'style', 'labels'].includes(sheetKey)) sheetKey = null; return openTab('sbox-odds'); }
   const v = e.target.closest('[data-sbox-view]'); if (v) { sfx('tap'); boxPopClose(); if (v.dataset.sboxView) sboxKind = v.dataset.sboxView; if (!['shop', 'inv', 'style'].includes(sheetKey)) sheetKey = null; return openTab('sbox'); }
   const o = e.target.closest('[data-sbox-open]'); if (!o || o.disabled || Date.now() < sboxBusy) return;
   const [k, how] = o.dataset.sboxOpen.split(':'), B = BOXES[k]; if (!B) return;
@@ -11525,7 +11542,7 @@ function petPane() {
   const eggs = PET_RAR.slice().reverse().filter(r => (p.eggs[r] || 0) > 0);
   const cards = pets.map(q => petCard(q, p.have[q.k])).join('') + eggs.map(r => eggCard(r, p.eggs[r])).join('');
   const m = petMerges().length;
-  return `<div class="pet-top"><span>Pets &amp; Eggs</span><span class="pfood-n">${petFoodImg(24)}<b>${fmtN(p.food)}</b></span></div>
+  return `<div class="pet-top"><span>Pets &amp; Eggs <button class="hinfo pet-hi" data-pethelp aria-label="How pets work">i</button></span><span class="pfood-n">${petFoodImg(24)}<b>${fmtN(p.food)}</b></span></div>
     ${cards ? `<div class="items">${cards}</div>` : '<p class="pet-empty">No pets or eggs yet. Pet Boxes always have 3 eggs, and Style Boxes sometimes have one.</p>'}
     <p class="bonusline"><small>Pet 1 adds its income. Pet 2 gives its perk. Tap a pet or egg to see what it does.</small></p>${bassSec()}
     <div class="pet-act"><button class="pact box" data-sbox-view="pet">Pet Box</button><button class="pact merge" data-petmerge>Merge Pets${m ? `<small>${m} ready</small>` : ''}</button></div>`;
@@ -11548,12 +11565,18 @@ function petModalHtml() {
     const btn = i => petOpen(i) ? `<button class="pslotb ${i ? 'pk' : 'inc'}" data-peggslot="${i}|${r}"><b>Pet ${i + 1}</b><small>${petEq(i) ? 'Swap out ' + PET_SP[petEq(i).sp].name : petEggEq(i) ? 'Swap out egg' : 'Empty'}</small></button>`
       : `<button class="pslotb lk" disabled><b>Pet ${i + 1}</b><small>${LOCK_S} Album ${PET_AT[i]}</small></button>`;
     return wrap(rc, 'Equip Egg', rn, `<div class="pet-hero">${petEgg(r, 90)}</div><p class="pet-txt">It sits in the slot until it hatches, then the pet takes its place.</p><div class="pslots">${btn(0)}${btn(1)}</div>`); }
+  if (kind === 'pethelp') return wrap('#8E74E0', 'How pets work', '', `<div class="pethelp">
+      <p><b>Pet 1</b> adds its income. The rarer the pet, the more it adds.</p>
+      <p><b>Pet 2</b> gives its perk. Swap it any time, like a Pet Food pet before you open a stack of boxes.</p>
+      <p><b>Eggs:</b> tap one and hold the Pet Food button to fill it, then hatch. You can also put an egg in a slot; it does nothing until it hatches.</p>
+      <p><b>Merging:</b> 3 pets of the same rarity make one of the next rarity, up to Ultimate. Merging raises both income and perk.</p>
+      <p><b>Pet Food</b> comes from the Pet Box and from Small and Big Boxes.</p></div>`);
   if (kind === 'pet' || kind === 'petnew') { const q = petParse(arg); if (!q || !(p.have[q.k] > 0)) { styleModal = null; return ''; } const [rn, rc] = RARITY[q.r];
     const btn = i => { const e = petEq(i), here = e && e.k === q.k;
       if (!petOpen(i)) return `<button class="pslotb lk" disabled><b>Pet ${i + 1}</b><small>${LOCK_S} Album ${PET_AT[i]}</small></button>`;
       return `<button class="pslotb ${i ? 'pk' : 'inc'} ${here ? 'here' : ''}" data-petequip="${i}|${q.k}"><b>${here ? 'In Pet ' + (i + 1) : 'Pet ' + (i + 1)}</b><small>${i ? petPerkTxt(q) : `+${Math.round(PET_PCT[q.r] * 100)}% income`}</small>${here ? '<i>Tap to take off</i>' : ''}</button>`; };
     return wrap(rc, kind === 'petnew' ? 'You hatched a pet!' : PET_SP[q.sp].name, rn + (kind === 'petnew' ? ' ' + PET_SP[q.sp].name : '') + (p.have[q.k] > 1 ? ` · ×${p.have[q.k]}` : ''),
-      `<div class="pet-hero ${kind === 'petnew' ? 'new' : ''}">${petArt(q.sp, 104)}</div><p class="pet-txt">Choose a slot:</p><div class="pslots">${btn(0)}${btn(1)}</div>`); }
+      `<div class="pet-hero egg-hero ${kind === 'petnew' ? 'new' : ''}">${petArt(q.sp, 104)}<button class="pegg-i" data-pethelp aria-label="How pets work">i</button></div><p class="pet-txt">Choose a slot:</p><div class="pslots">${btn(0)}${btn(1)}</div>`); }
   styleModal = null; return '';
 }
 function petHatch(r) { const p = petS(), c = PET_HATCH[r]; if (!(p.eggs[r] > 0) || (p.fed[r] || 0) < c) { sfx('denied'); return; }
@@ -11609,6 +11632,7 @@ document.addEventListener('click', e => {
     if (sl != null) { p.eq[sl] = null; save(); applyLook(); render(); return openTab('style'); } styleModal = 'petegq|' + r; return openTab('style'); }
   const gs = t.closest('[data-peggslot]'); if (gs) { const [i, r] = gs.dataset.peggslot.split('|'), p = petS(); sfx('tap');
     p.eq = p.eq.map(k => k === 'egg:' + r ? null : k); p.eq[+i] = 'egg:' + r; save(); applyLook(); render(); styleModal = 'petegg|' + r; return openTab('style'); }
+  if (t.closest('[data-pethelp]')) { sfx('tap'); styleModal = 'pethelp'; return openTab('style'); }
   if (t.closest('[data-peginfo]')) { sfx('tap'); const l = t.closest('.pet-mc').querySelector('.pet-list'); if (l) l.hidden = !l.hidden; return; }
   if (t.closest('#petHatch')) return petHatchClose();
   const q = t.closest('[data-petequip]'); if (q) { const [i, k] = q.dataset.petequip.split('|'); return petEquip(+i, k); }
@@ -11671,18 +11695,20 @@ function evCells(k) {
   if (L) out += L.eggs.map(([r, p]) => evCell(RARITY[r][1], petEgg(r, 46), RARITY[r][0], p)).join('') + (L.food ? evCell('#CBCBCB', petFoodImg(46), 'Pet Food', L.food[0], `x${L.food[1]}-${L.food[2]}`) : '');
   return out;
 }
+const evBoxName = () => { const D = EV_DEFS[boxTheme('event')]; return D ? D.name.replace(/ Event$/, '') : ''; };   // Build 355: the event whose Ultimates this box gives
 function evOddsSheet() {
   const k = sboxKind, P = boxPity(k), st = sboxState();
   return `${evHead(k)}<div class="evbody"><p class="evlab">Chances per item:</p><div class="evgrid">${evCells(k)}</div>
     ${k === 'pet' ? `<p class="evlab">Guaranteed per box:</p><div class="evgrid">${evCell('#CBCBCB', petFoodImg(46), 'Pet Food', null, 'x' + PETBOX_FOOD)}</div>` : ''}
     ${P ? `<p class="evnote">${RARITY[P.rar][0]} guaranteed within <b>${pityLeft(k)}</b> box${pityLeft(k) === 1 ? '' : 'es'}</p>` : ''}
+    ${k === 'event' ? `<p class="evnote">Ultimates: <b>${evBoxName()}</b> set only</p>` : ''}
     ${k !== 'pet' ? `<p class="evnote">Duplicates become Style Tokens · <b>${st.tokens}</b></p>` : ''}</div>`;
 }
 function evBoxSheet() {
   const k = sboxKind, noUlt = k === 'event' && !sboxPool('ultimate').length;
   return `${evHead(k)}<div class="evbody"><div class="evbox"><span class="bx-wrap">${boxArt(k, 112)}${boxSparks(3, k.length + 7)}</span><button class="evi" data-sbox-odds="${k}" aria-label="Chances">i</button></div>
     ${sboxBtns(k)}
-    ${k === 'event' && !boxBuyable(k) ? `<p class="evnote">On sale Thursday with the ${EV_DEFS[boxTheme('event')] ? EV_DEFS[boxTheme('event')].name : ''} Event</p>` : noUlt ? '<p class="evnote">Brand-new Ultimates are on the way.</p>' : ''}</div>`;
+    ${k === 'event' && !boxBuyable(k) ? `<p class="evnote">On sale Thursday with the ${evBoxName()} Event</p>` : noUlt ? '<p class="evnote">Brand-new Ultimates are on the way.</p>' : k === 'event' ? `<p class="evnote">Ultimates from this box: <b>${evBoxName()}</b> set only</p>` : ''}</div>`;
 }
 
 // ---------- Build 348: Collector pets hop over and grab bonus coins ----------
