@@ -2929,11 +2929,6 @@ html .evbody .sb-btns .gemprice { font-size: 18px; }
 .item.pcard .art { height: 112px; box-sizing: border-box; }   /* Build 340: art and rarity only, same size as outfit cards */
 
 #sheet .card.gold.sboxcard.sb-pet { --edge: #6E5229; }   /* Build 342: brown bottom edge, not the blue of the outfit boxes */
-/* Build 342: eggs and Pet Food fit the same square art box as outfits, so result cards line up */
-.bx-card.pbx .bx-art { position: relative; aspect-ratio: 1; min-height: 82px; }   /* same box as an outfit card's art: square, at least 64px art + padding */
-.bx-card.big.pbx .bx-art { min-height: 130px; }
-.bx-card.pbx .bx-art > svg, .bx-card.pbx .bx-art > img.pfood { position: absolute; top: 14px; bottom: 4px; left: 2px; right: 2px; width: calc(100% - 4px); height: calc(100% - 18px); max-width: none; object-fit: contain; }
-.bx-card.big.pbx .bx-art > svg, .bx-card.big.pbx .bx-art > img.pfood { top: 20px; bottom: 6px; left: 10px; right: 10px; width: calc(100% - 20px); height: calc(100% - 26px); }
 .bx-card.pbx .bx-band { white-space: nowrap; }
 </style>
 </head>
@@ -4530,7 +4525,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 346, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 347, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -8985,16 +8980,16 @@ function openTab(tab) {
     const week = days.map(x => `<button class="evd ${x.k === 0 ? 'today' : ''} ${x.k === (evPick || 0) ? 'sel' : ''} ${x.e && (x.w === 6 || x.w === 0) ? 'wk wk' + x.w : ''}" data-evday="${x.k}" style="--c:${x.e ? EVENTS[x.e].color : 'transparent'}" aria-label="${x.label} ${x.date}${x.e ? ', ' + EVENTS[x.e].name : ', no event'}">
       <small>${x.label}</small><b>${x.date}</b><span class="evic ${x.e || x.hol || x.lw ? '' : 'none'} ${!x.e && x.lw ? 'lw' : ''}" ${!x.e && x.hol ? `style="--c:${x.hol.card}"` : !x.e && x.lw ? `style="--c:${EV_DEFS[x.lw.id].color}"` : ''}>${x.e ? evIcon(x.e, 15) : x.lw ? evEmblem(x.lw.id, 24) : x.hol ? evIcon('leaf', 15) : ''}</span></button>`).join('');
     const lwCard = w => { const d = EV_DEFS[w.id], live = now >= w.start && now < w.end, open = live && evUnlocked();
-      return `<div class="evdet" style="--c:${d.color}"><div class="evhead"><span class="evbig">${evEmblem(w.id, 56)}</span><span class="t"><small>Long event · Thursday to Saturday</small><b>${d.title}</b><span>${live ? `<span class="live">Live now</span> · ends in ${cd(w.end)}` : `Starts in ${cd(w.start)}`}</span></span></div>
-        <div class="evtags"><span>3-day bonus map</span><span>15 tasks, 15 rewards</span><span>Rewards are yours to keep</span></div>
+      return `<div class="evdet" style="--c:${d.color}"><div class="evhead"><span class="evbig">${evEmblem(w.id, 56)}</span><span class="t"><small>Long event · Thursday to Sunday</small><b>${d.title}</b><span>${live ? `<span class="live">Live now</span> · ends in ${cd(w.end)}` : `Starts in ${cd(w.start)}`}</span></span></div>
+        <div class="evtags"><span>4-day bonus map</span><span>15 tasks, 15 rewards</span><span>Rewards are yours to keep</span></div>
         ${open ? `<button class="cta" data-evhub>Open the ${d.name} event</button>` : live ? '<p class="evauto">Reach Home Studio (map 2) to join long events.</p>' : '<p class="evauto">Opens automatically on Thursday. Western, Island and Galaxy take turns each week.</p>'}</div>`; };
     let detail;
     const holNote = sel.hol ? `<p class="evnote">${sel.e ? `<b>${sel.hol.name}.</b> ` : ''}${sel.hol.gift ? 'A free thank-you gift and seasonal packs are in the Shop.' : 'Seasonal packs are in the Shop.'}</p>` : '';
     if (!sel.e && sel.hol) detail = `<div class="evdet" style="--c:${sel.hol.card}"><div class="evhead"><span class="evbig">${ART.gift(...sel.hol.colors)}</span><span class="t"><small>${new Date(sel.t).toLocaleDateString('en-US', { weekday: 'long' })}, a quiet day</small><b>${sel.hol.name}</b><span>No game changes today</span></span></div>${holNote}</div>`;
     else if (!sel.e && sel.lw) detail = lwCard(sel.lw);
     else if (false) { const w = sel.lw, d = EV_DEFS[w.id], live = now >= w.start && now < w.end, open = live && evUnlocked();
-      detail = `<div class="evdet" style="--c:${d.color}"><div class="evhead"><span class="evbig">${evEmblem(w.id, 56)}</span><span class="t"><small>Long event · Thursday to Saturday</small><b>${d.title}</b><span>${live ? `<span class="live">Live now</span> · ends in ${cd(w.end)}` : `Starts in ${cd(w.start)}`}</span></span></div>
-        <div class="evtags"><span>3-day bonus map</span><span>15 tasks, 15 rewards</span><span>Rewards are yours to keep</span></div>
+      detail = `<div class="evdet" style="--c:${d.color}"><div class="evhead"><span class="evbig">${evEmblem(w.id, 56)}</span><span class="t"><small>Long event · Thursday to Sunday</small><b>${d.title}</b><span>${live ? `<span class="live">Live now</span> · ends in ${cd(w.end)}` : `Starts in ${cd(w.start)}`}</span></span></div>
+        <div class="evtags"><span>4-day bonus map</span><span>15 tasks, 15 rewards</span><span>Rewards are yours to keep</span></div>
         ${open ? `<button class="cta" data-evhub>Open the ${d.name} event</button>` : live ? '<p class="evauto">Reach Home Studio (map 2) to join long events.</p>' : '<p class="evauto">Opens automatically on Thursday. Western, Island and Galaxy take turns each week.</p>'}</div>`; }
     else if (!sel.e) { const nx = days.find(x => x.k > sel.k && x.e);
       detail = `<div class="evdet quiet"><div class="evhead"><span class="evbig none">${svgIc('star', '#8C86A6', 30)}</span><span class="t"><small>${sel.k ? sel.label + ' ' + sel.date : 'Today'}</small><b>No scheduled event</b><span>${nx ? `Next: ${EVENTS[nx.e].name}, ${nx.k === sel.k + 1 ? 'the day after' : nx.label}` : ''}</span></span></div></div>`; }
@@ -9873,7 +9868,7 @@ function offline() {
 }
 
 // ---------- LONG EVENTS (local prototype, TEMPORARY ART) ----------
-// A 3-day side map (Thu 00:00 to Sun 00:00, phone time), Western, Island and Galaxy rotating weekly. While you're on the event map the
+// A 4-day side map (Thu 00:00 to Mon 00:00, phone time), Western, Island and Galaxy rotating weekly. While you're on the event map the
 // game's live fields (cash, levels, crew, Upgrades, timers, selection) hold the event's copy and the career's copy waits in S.ev.car;
 // leaving swaps them back. Only the map you were last on earns offline, so no time is ever paid to both.
 const EV_BAR_H = 0;   // layout B: no event bar on the event map (the event tab in the left column replaces it)   // event bar height (CSS px) + the scenery hint strip under it; the station rows clear both
@@ -10410,7 +10405,7 @@ const isEv = () => !!(S && S.inEv);
 const evDef = () => EV_DEFS[S.inEv || (S.ev && S.ev.id)] || EV_DEFS.western;
 const evAnchor = (() => { const t = new Date(2026, 10, 12, 12).getTime(); return Math.floor((localDay(t) + 3) / 7); })();   // the week of Thu Nov 12 2026 is Western
 function evWindowAt(t) { const d = localDay(t), mon = d - ((new Date(t).getDay() + 6) % 7), wk = Math.floor((mon + 3) / 7);
-  return { key: 'w' + wk, id: EV_ROT[(((wk - evAnchor) % EV_ROT.length) + EV_ROT.length) % EV_ROT.length], start: dayStartMs(mon + 3), end: dayStartMs(mon + 6) }; }
+  return { key: 'w' + wk, id: EV_ROT[(((wk - evAnchor) % EV_ROT.length) + EV_ROT.length) % EV_ROT.length], start: dayStartMs(mon + 3), end: dayStartMs(mon + 7) }; }
 // the live event (or null). Test profile can override the calendar.
 function evLive(t = Date.now()) {
   const o = TEST && S && S.test && S.test.evOv; if (o && t < o.end) return t >= o.start ? o : null;
@@ -10568,7 +10563,7 @@ function evTick() {
       const tt = evLeft(end).replace(' left', ''); if ($('evTabTime').textContent !== tt) $('evTabTime').textContent = tt;
       t.classList.toggle('warn', end - Date.now() < 12 * 3600e3); } } }
 }
-const evEndTxt = o => o && String(o.key)[0] === 'w' ? 'Saturday at midnight' : new Date(o.end).toLocaleString('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit' }) + ' (test window)';
+const evEndTxt = o => o && String(o.key)[0] === 'w' ? 'Sunday night at midnight' : new Date(o.end).toLocaleString('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit' }) + ' (test window)';
 const evLeft = end => { const s = Math.max(0, Math.floor((end - Date.now()) / 1000)), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
   return d ? `${d}d ${h}h left` : h ? `${h}h ${m}m left` : `${m}m ${s % 60}s left`; };
 const evClaimable = () => { if (!S.ev) return false; for (let n = 1; n <= EV_TIERS; n++) if (evTaskOk(n) && (evHas('free', n) && !S.ev.got.free[n]) || (S.ev.pass && evHas('pass', n) && !S.ev.got.pass[n])) return true; return false; };
@@ -10581,13 +10576,13 @@ function evCard() {
     <div><button data-evt="cash">+10 min of event cash</button><button data-evt="pts">+$1T event cash</button></div>
     <div><button data-evt="unlock" ${S.test.evUnlock ? 'class="on"' : ''}>${S.test.evUnlock ? 'Joins before Map 2: on' : 'Let this test profile join before Map 2'}</button></div>
     <div><span>Event Fame:</span><button data-evt="f0" ${S.test.evFame === 0 ? 'class="on"' : ''}>x1.00</button><button data-evt="f8" ${S.test.evFame === 8 ? 'class="on"' : ''}>x2.40</button><button data-evt="f30" ${S.test.evFame === 30 ? 'class="on"' : ''}>x4.40</button><button data-evt="freal" ${S.test.evFame == null ? 'class="on"' : ''}>Real</button></div></div>` : '';
-  if (!w) return `<div class="evlong quiet" style="--c:${nd.color}"><div class="evl-h"><span class="evl-tag">Long event</span><b>${nd.title}</b><span>Starts in ${evLeft(nx.start).replace(' left', '')} · ${String(nx.key)[0] === 'w' ? 'Thursday through Saturday' : 'test window'}</span></div>${test}</div>`;
+  if (!w) return `<div class="evlong quiet" style="--c:${nd.color}"><div class="evl-h"><span class="evl-tag">Long event</span><b>${nd.title}</b><span>Starts in ${evLeft(nx.start).replace(' left', '')} · ${String(nx.key)[0] === 'w' ? 'Thursday through Sunday' : 'test window'}</span></div>${test}</div>`;
   if (w) return TEST ? test : '';   /* the live event is shown once, by the white card under the week strip */
   const here = isEv(), lock = !evUnlocked();
   const btn = lock ? `<p class="evl-lock">Reach Home Studio (map 2) to join long events.</p>` : here ? `<button class="cta" data-evhub>Open event · Exit to career</button>` : `<button class="cta" data-evhub>Open the ${d.name} event</button>`;
   const prog = S.ev && S.ev.key === w.key ? `<span class="evl-p">${evTier()} of ${EV_TIERS} tasks done${S.ev.pass ? ' · Mini Pass' : ''}</span>` : '';
   return `<div class="evlong" style="--c:${d.color}"><div class="evl-h"><span class="evl-tag">Long event · live</span><b>${d.title}</b><span>${evLeft(w.end)} · ends ${evEndTxt(w)}</span>${prog}</div>
-    <ul class="evl-pts"><li>Play a bonus map for 3 days</li><li>Finish 15 tasks, each one unlocks a reward</li><li>Rewards are yours to keep</li></ul>${btn}${test}</div>`;
+    <ul class="evl-pts"><li>Play a bonus map for 4 days</li><li>Finish 15 tasks, each one unlocks a reward</li><li>Rewards are yours to keep</li></ul>${btn}${test}</div>`;
 }
 // the shortcut sits under the right column's buttons; on maps whose stations reach that corner, it takes the smallest extra gap that keeps it off every station and badge
 // ---- long-event screen (approved mockup), wired to the live event state ----
@@ -10607,7 +10602,7 @@ const sprintEmblem = (sz = 44) => `<svg width="${sz}" height="${sz}" viewBox="0 
 // Build 313: the same stopwatch without its pink tile, cropped tight, for the white side button
 const sprintGlyph = (sz = 28) => sprintEmblem(sz).replace(/<rect x="4" y="4" width="56" height="56" rx="16" fill="#FFD3E4"\/>/, '').replace(/\n  <rect x="4" y="4" width="56" height="56" rx="16" fill="none" stroke="#14122A" stroke-width="3"\/>/, '').replace('viewBox="0 0 64 64"', 'viewBox="5 4 54 54"').replace('scale(.82)', 'scale(1)');
 const evMoney = n => fmt(n);
-const evWhen = o => String(o.key)[0] === 'w' ? 'Thursday through<br>Saturday' : 'Test window<br>ends ' + new Date(o.end).toLocaleString('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit' });
+const evWhen = o => String(o.key)[0] === 'w' ? 'Thursday through<br>Sunday' : 'Test window<br>ends ' + new Date(o.end).toLocaleString('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit' });
 // event badges: one per event, earned by claiming free tier 15. Earning it again never adds a second badge or any currency.
 // symmetric rosette: everything is centred on x = 50 (viewBox 100 x 120); the medal centre is (50, 44)
 const EV_ROSETTE = (() => { const n = 24, pts = []; for (let k = 0; k < 2 * n; k++) { const a = -Math.PI / 2 + k * Math.PI / n, r = k % 2 ? 34 : 39; pts.push((50 + r * Math.cos(a)).toFixed(2) + ' ' + (44 + r * Math.sin(a)).toFixed(2)); } return 'M' + pts.join(' L') + 'Z'; })();
@@ -10774,7 +10769,7 @@ function evSheet(tab) {
   if (tab === 'evdiff') return evDiffView();
   if (tab === 'sprint') return sprintView();
   if (tab === 'evintro') return `<div class="sheet-head"><h2>${d.title}</h2>${closeBtn()}</div><div class="pscroll evsheet">
-    <ul class="evl-pts big"><li>15 tasks: level stations, hire crew and buy Upgrades</li><li>Every task you finish unlocks a reward</li><li>Your All Profit${evFame() > 1.001 ? ` (×${evFame().toFixed(2)})` : ''}, Hype and the Golden Mic boost event earnings, exactly as in your career.</li><li>Ends ${String(S.ev.key)[0] === 'w' ? 'Saturday at midnight' : evEndTxt(S.ev)} · rewards are yours to keep</li></ul></div>
+    <ul class="evl-pts big"><li>15 tasks: level stations, hire crew and buy Upgrades</li><li>Every task you finish unlocks a reward</li><li>Your All Profit${evFame() > 1.001 ? ` (×${evFame().toFixed(2)})` : ''}, Hype and the Golden Mic boost event earnings, exactly as in your career.</li><li>Ends ${String(S.ev.key)[0] === 'w' ? 'Sunday night at midnight' : evEndTxt(S.ev)} · rewards are yours to keep</li></ul></div>
     <button class="cta" data-close>Let's go</button>`;
   if (tab === 'evresult') { const r = S.evResult; S.evResult = null; save();
     const parts = [r.got.gems ? r.got.gems + ' gems' : '', r.got.skips ? r.got.skips + ' Time Skip' + (r.got.skips > 1 ? 's' : '') : '', r.got.frenzy ? r.got.frenzy + ' Fan Frenz' + (r.got.frenzy > 1 ? 'ies' : 'y') : '', r.got.bk ? Object.entries(r.got.bk).map(([k, n]) => boxCountTxt(k, n)).join(', ') : r.got.boxes ? r.got.boxes + ' Event Box' + (r.got.boxes > 1 ? 'es' : '') : '', ...r.got.items.map(i => itemById(i).name), r.got.badge ? r.got.badge + ' badge' : ''].filter(Boolean);
@@ -11560,8 +11555,12 @@ function petBoxBuy(n) { const B = BOXES.pet, cost = n === 5 ? B.cost5 : B.cost;
 // Pet Food from several boxes shows as one card at the end, its total in the band
 const petResGrid = res => { const f = res.filter(x => x.pet === 'food'); if (!f.length) return res;
   return res.filter(x => x.pet !== 'food').concat(Object.assign({}, f[0], { n: f.reduce((a, x) => a + (x.n || 0), 0) })); };
+// Build 347: egg and Pet Food art drawn in the same square SVG box an outfit uses, so every result card sizes identically on every phone
+const pbxArt = x => x.pet === 'food'
+  ? `<svg viewBox="0 0 100 100" aria-hidden="true"><image href="art/petfood.webp" x="10" y="10" width="80" height="80"/></svg>`
+  : `<svg viewBox="0 0 120 120" aria-hidden="true"><g transform="translate(10 -8)">${petEgg(x.rar, 100).replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '')}</g></svg>`;
 const petBoxCard = (x, big) => { const [rn, rc] = x.pet === 'food' ? [big ? 'Pet Food' : '×' + fmtN(x.n), '#CBCBCB'] : RARITY[x.rar];
-  const c = `<div class="bx-card pbx ${big ? 'big' : ''}" style="--rc:${rc}"><span class="bx-art">${x.pet === 'food' ? petFoodImg(big ? 96 : 60) : petEgg(x.rar, big ? 84 : 52)}</span><span class="bx-band">${rn}</span>${big ? `<b class="bx-name">${x.it.name}</b>` : ''}</div>`;
+  const c = `<div class="bx-card pbx ${big ? 'big' : ''}" style="--rc:${rc}"><span class="bx-art">${pbxArt(x)}</span><span class="bx-band">${rn}</span>${big ? `<b class="bx-name">${x.it.name}</b>` : ''}</div>`;
   return c; };
 const petEvLeft = () => { const L = evLive(), left = L ? Math.max(0, L.end - Date.now()) : 0, dd = Math.floor(left / 864e5), hh = Math.floor(left % 864e5 / 36e5), mm = Math.floor(left % 36e5 / 6e4);
   return dd ? dd + 'd ' + hh + 'h' : hh + 'h ' + mm + 'm'; };
