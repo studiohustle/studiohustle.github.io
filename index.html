@@ -2930,6 +2930,30 @@ html .evbody .sb-btns .gemprice { font-size: 18px; }
 
 #sheet .card.gold.sboxcard.sb-pet { --edge: #6E5229; }   /* Build 342: brown bottom edge, not the blue of the outfit boxes */
 .bx-card.pbx .bx-band { white-space: nowrap; }
+
+/* Build 348: pet perk chips and the fetching pet */
+.pchip { display: inline-flex; align-items: center; gap: 3px; padding: 2px 8px 2px 3px; border-radius: 999px; background: #F4EDFF; box-shadow: 0 0 0 2px #C9A2FF; font: 800 12px/1.2 var(--body); color: #7A4FD6; white-space: nowrap; vertical-align: middle; text-shadow: none; -webkit-text-stroke: 0; letter-spacing: 0; text-transform: none; }
+.pchip svg { width: 16px; height: 19px; flex: none; }
+.floater.withchip { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.floater .pchip { font-size: 10px; padding: 1px 6px 1px 2px; } .floater .pchip svg { width: 13px; height: 15px; }
+.bx-card .pchip.on-card { position: absolute; top: 3px; left: 50%; transform: translateX(-50%); z-index: 3; font-size: 9.5px; padding: 1px 5px 1px 1px; gap: 1px; }
+.bx-card .pchip.on-card svg { width: 12px; height: 14px; }
+.bx-card.big .pchip.on-card { top: 5px; font-size: 12px; padding: 2px 7px 2px 2px; } .bx-card.big .pchip.on-card svg { width: 15px; height: 18px; }
+.toast.withchip { display: flex; align-items: center; justify-content: center; gap: 6px; }
+.awaychip { display: flex; justify-content: center; margin: 2px 0 10px; }
+.pfetch { position: fixed; z-index: 50; pointer-events: none; transform-origin: 50% 100%; display: flex; justify-content: center; }
+/* the Unicorn-boosted Backer: rainbow light, rainbow ring, and a "+50%" tag that sits still with his coin bubble */
+.backer.uni::after { background: linear-gradient(to top, rgba(255,150,210,.6) 0%, rgba(185,160,255,.45) 40%, rgba(130,215,255,.28) 72%, rgba(130,215,255,0) 100%); box-shadow: 0 0 20px rgba(200,160,255,.45);
+  animation: bkbeam 1.8s ease-in-out infinite alternate, unishift 6s linear infinite; }
+@keyframes unishift { to { filter: hue-rotate(360deg); } }
+.backer.uni::before { background: radial-gradient(closest-side, rgba(220,170,255,.65), rgba(220,170,255,0)); }
+.backer.uni .fig { filter: drop-shadow(0 0 2px #FFB3DD) drop-shadow(0 0 5px rgba(170,150,255,.8)); }
+.backer.uni .bub, .bk-pop.uni .bk-say { border: 3px solid transparent; background: linear-gradient(#fff, #fff) padding-box, conic-gradient(#FF9ACB, #C9A2FF, #8FD8FF, #9FF0C8, #FFE38A, #FF9ACB) border-box; animation: uniring 4s linear infinite; }
+.backer.uni .bub { box-shadow: 0 2px 0 rgba(0,0,0,.25), 0 0 10px rgba(200,160,255,.7); } .bk-pop.uni .bk-say { box-shadow: 0 0 14px rgba(200,160,255,.6); }
+@keyframes uniring { to { filter: hue-rotate(360deg); } }
+.backer.uni .pchip { position: absolute; left: 50%; top: -44px; transform: translateX(-50%); font-size: 10px; padding: 1px 6px 1px 2px; z-index: 3; } .backer.uni .pchip svg { width: 13px; height: 15px; }
+.bk-pop.uni .pchip { margin: 6px auto 0; font-size: 13px; padding: 3px 10px 3px 4px; } .bk-pop.uni .pchip svg { width: 20px; height: 24px; }
+@media (prefers-reduced-motion: reduce) { .backer.uni::after, .backer.uni .bub, .bk-pop.uni .bk-say { animation: none; } }
 </style>
 </head>
 <body>
@@ -4525,7 +4549,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 347, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 348, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -5996,8 +6020,10 @@ function drawPile(st, pop) {
     el.addEventListener('click', e => {
       e.stopPropagation(); if (el.classList.contains('gone')) return;
       const P = piles(), k = P[st.id] || 0; if (!k) return; delete P[st.id];
-      const v = k * coinValue(); earn(v); sfx('reward'); el.classList.add('gone');
-      const f = document.createElement('span'); f.className = 'floater'; f.textContent = '+' + fmt(v); f.style.left = el.style.left; f.style.top = el.style.top; stage.appendChild(f); setTimeout(() => f.remove(), 1000);
+      const pb = el._petGrab ? petPerkX('collect', 'bonus') : 0, v = Math.round(k * coinValue() * (1 + pb)); earn(v); sfx('reward'); el.classList.add('gone');
+      const f = document.createElement('span'); f.className = 'floater'; f.textContent = '+' + fmt(v);
+      if (pb) { f.classList.add('withchip'); f.insertAdjacentHTML('beforeend', petChip('collect', pcxs(pb))); }   // the chip is part of the pop, so it fades with it
+      f.style.left = el.style.left; f.style.top = el.style.top; stage.appendChild(f); setTimeout(() => f.remove(), 1000);
       setTimeout(() => el.remove(), 400); save();
     });
   } else if (pop) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
@@ -6120,6 +6146,7 @@ function addHype() {
   if (add <= 0) { toast('Hype is maxed at ' + capText()); return; }
   S.hypeUntil = base + add; S.stats.hypes++; sfx('hype'); save(); render();
   toast('+' + Math.round(add / 60000) + ' min of Hype');
+  if (petPerk('hype')) { const t = document.querySelector('.toast'); if (t) { t.classList.add('withchip'); t.insertAdjacentHTML('beforeend', petChip('hype', pcxs(petPerk('hype')))); } }
 }
 let adTimer = null;
 const AD_GEMS = 5, AD_GEM_LIMIT = 8;   // 40 gems a day from ads (daily tasks add 20); ads past the limit still give their normal reward
@@ -8015,13 +8042,14 @@ function spawnBacker() {
   el.className = 'backer' + (gem ? ' gemoffer' : ''); el.setAttribute('aria-label', 'The Backer has an offer for you');
   el.innerHTML = `<span class="bub${gem ? ' gem' : ''}">${gem ? GEM_MINI : COIN_MINI}</span><div class="fig">${backerFigure()}${CASE_SVG()}</div><span class="sparks">${SPARKS(7)}</span>`;
   el._gem = gem; el._until = Date.now() + BACKER_LIFE;
+  const uo = petPerkX('backer', 'offer'); if (uo) { el.classList.add('uni'); el._uo = uo; el.insertAdjacentHTML('beforeend', petChip('backer', pcxs(uo))); }   // an Ultimate Backer pet makes his offers bigger
   stage.appendChild(el); backerEl = el; sfx('doorbell');   // part of the room: same wall spot on every map, and he moves with the room when you drag it
   el.addEventListener('click', e => { e.stopPropagation(); openBacker(); });
 }
 function backerLeave() { const el = backerEl; backerEl = null; backerOffer = null; if (!el) return; el.classList.add('leave'); setTimeout(() => el.remove(), 400); }
 function openBacker() {
   if (!backerEl) return;
-  if (!backerOffer) backerOffer = backerEl._gem ? { gems: BACKER_GEMS * (ev() === 'gems' ? 2 : 1) } : { cash: Math.max(50, Math.round(skipValue(BACKER_CASH_SECS) * upgFx().fanVal * vaultFx('case'))) };   // the amount is fixed when you look at it
+  if (!backerOffer) { const uo = backerEl._uo || 0; backerOffer = backerEl._gem ? { gems: Math.round(BACKER_GEMS * (ev() === 'gems' ? 2 : 1) * (1 + uo)), uo } : { cash: Math.max(50, Math.round(skipValue(BACKER_CASH_SECS) * upgFx().fanVal * vaultFx('case') * (1 + uo))), uo }; }   // the amount is fixed when you look at it
   if (!backerEl._met) { backerEl._met = true; S.stats.fans = (S.stats.fans || 0) + 1; S.stats.backer = (S.stats.backer || 0) + 1; }
   openTab('backer');
 }
@@ -8789,9 +8817,9 @@ function openTab(tab) {
     const o = backerOffer; if (!o) return closeSheet();
     const amt = o.gems ? `+${o.gems} gems` : `+${fmt(o.cash)}`;
     openSheet(`<div class="sheet-head"><h2>The Backer</h2>${closeBtn()}</div>
-      <div class="bk-pop"><div class="bk-say">${o.gems ? GEM_MINI : COIN_MINI}<b>${o.gems ? o.gems : fmt(o.cash).replace(/^\$/, "")}</b></div>
+      <div class="bk-pop ${o.uo ? 'uni' : ''}"><div class="bk-say">${o.gems ? GEM_MINI : COIN_MINI}<b>${o.gems ? o.gems : fmt(o.cash).replace(/^\$/, "")}</b></div>
         <div class="bk-stage"><div class="bk-fig">${backerFigure(96, 128)}${CASE_SVG(40)}</div></div>
-        <p>${o.gems ? 'Free gems for the studio!' : 'Free cash for the studio!'}</p></div>
+        <p>${o.gems ? 'Free gems for the studio!' : 'Free cash for the studio!'}</p>${o.uo ? petChip('backer', PET_SP[petPerkPet('backer').sp].name + ' bonus ' + pcxs(o.uo)) : ''}</div>
       <button class="cta pink bk-claim" data-backer-ad>${S.perks.adFree ? '' : PLAY_IC}Claim</button>`);
   } else if (tab === 'testaccess') {
     if (!TESTG) return closeSheet();
@@ -9862,7 +9890,7 @@ function offline() {
   const h = Math.floor(secs / 3600), m = Math.floor(secs % 3600 / 60);
   nextSheetKey = 'away';
   openSheet(`<div class="sheet-head"><h2>Welcome back</h2>${closeBtn()}</div>
-    <span class="awayamt">+${fmt(v)}</span>
+    <span class="awayamt">+${fmt(v)}</span>${petPerk('offline') ? `<div class="awaychip">${petChip('offline', '+' + petPerk('offline') + 'h away time')}</div>` : ''}
     <button class="cta pink" data-ad="away">${S.perks.adFree ? '2x earnings' : 'Watch ad: 2x earnings'}</button>
     <p class="adnote">${adGemNote()}</p>`);
 }
@@ -11155,19 +11183,21 @@ const PET_PCT = { common: 0.03, rare: 0.09, epic: 0.27, legendary: 0.81, ultimat
 const PET_HATCH = { common: 100, rare: 300, epic: 900, legendary: 2700, ultimate: 8100, mythic: 24300 };   // Eatventure's Feed to hatch
 const pcx = x => Math.round(x * 100) + '%';
 // each animal hatches from one rarity's eggs (like Eatventure); merging 3 pets of a rarity lifts the one you pick to the next rarity
+// Build 348: five perks (Pet 2), each stronger as the pet's rarity goes up: common, rare, epic, legendary, ultimate, mythic
 const PET_PERKS = {
-  backer: { fx: [0.1, 0.15, 0.2, 0.3, 0.4, 0.5], txt: x => `+${pcx(x)} Backer visits` },
-  offline: { fx: [0.5, 1, 1.5, 2, 3, 4], txt: x => `+${x}h offline time` },
+  backer: { fx: [0.1, 0.15, 0.2, 0.3, 0.5, 0.6], offer: [0, 0, 0, 0, 0.5, 0.75], txt: (x, r) => `+${pcx(x)} Backer visits${PET_PERKS.backer.offer[r] ? `, offers +${pcx(PET_PERKS.backer.offer[r])}` : ''}` },
+  offline: { fx: [0.5, 1, 1.5, 2, 3, 4], txt: x => `+${x}h away time` },
   hype: { fx: [0.05, 0.1, 0.15, 0.2, 0.25, 0.3], txt: x => `+${pcx(x)} Hype per ad` },
-  coins: { fx: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6], txt: x => `+${pcx(x)} bonus coins` },
-  food: { fx: [0.05, 0.1, 0.15, 0.2, 0.25, 0.3], txt: x => `+${pcx(x)} Pet Food` },
+  collect: { fx: [45, 30, 22, 15, 0, 0], bonus: [0, 0, 0.1, 0.25, 0.5, 0.75],   // seconds before the pet fetches a bonus coin, and the extra it pays
+    txt: (x, r) => `Collects bonus coins ${x ? 'within ' + x + 's' : 'instantly'}${PET_PERKS.collect.bonus[r] ? `, worth +${pcx(PET_PERKS.collect.bonus[r])}` : ''}` },
+  food: { fx: [0.1, 0.25, 0.5, 0.75, 1, 1.25], txt: x => `+${pcx(x)} Pet Food` },
 };
 const PET_SP = {
   chick: { name: 'Chick', home: 'common', perk: 'backer' },
-  cat: { name: 'Cat', home: 'rare', perk: 'food' }, hedgehog: { name: 'Hedgehog', home: 'rare', perk: 'offline' },
-  axolotl: { name: 'Axolotl', home: 'epic', perk: 'hype' }, frog: { name: 'Frog', home: 'epic', perk: 'coins' },
-  koala: { name: 'Koala', home: 'legendary', perk: 'offline' }, penguin: { name: 'Penguin', home: 'legendary', perk: 'food' },
-  unicorn: { name: 'Unicorn', home: 'ultimate', perk: 'backer' }, owl: { name: 'Owl', home: 'ultimate', perk: 'hype' },
+  cat: { name: 'Cat', home: 'rare', perk: 'food' }, hedgehog: { name: 'Hedgehog', home: 'rare', perk: 'collect' },
+  axolotl: { name: 'Axolotl', home: 'epic', perk: 'hype' }, frog: { name: 'Frog', home: 'epic', perk: 'food' },
+  koala: { name: 'Koala', home: 'legendary', perk: 'offline' }, penguin: { name: 'Penguin', home: 'legendary', perk: 'collect' },
+  unicorn: { name: 'Unicorn', home: 'ultimate', perk: 'backer' }, owl: { name: 'Owl', home: 'ultimate', perk: 'collect' },
 };
 // eggs to merge (like Eatventure): the egg you pick plus this many more of its rarity make one egg of the next rarity
 const EGG_NEED = { common: 5, rare: 5, epic: 9, legendary: 4 };
@@ -11194,7 +11224,14 @@ function petEqClean() { const p = petS(); p.eq = p.eq.map((k, i) => !k ? null : 
 const petIncome = () => { const q = S && S.pet && petEq(0); return q ? PET_PCT[q.r] : 0; };
 const petPerk = t => { const q = S && S.pet && petEq(1); return q && PET_SP[q.sp].perk === t ? PET_PERKS[t].fx[PET_RAR.indexOf(q.r)] : 0; };
 const petName = q => `${RARITY[q.r][0]} ${PET_SP[q.sp].name}`;
-const petPerkTxt = q => { const P = PET_PERKS[PET_SP[q.sp].perk]; return P.txt(P.fx[PET_RAR.indexOf(q.r)]); };
+const petPerkTxt = q => { const P = PET_PERKS[PET_SP[q.sp].perk], r = PET_RAR.indexOf(q.r); return P.txt(P.fx[r], r); };
+// the Pet 2 pet when it has perk t (or null), and the extra parts some perks have
+const petPerkPet = t => { const q = S && S.pet && petEq(1); return q && PET_SP[q.sp].perk === t ? q : null; };
+const petPerkX = (t, key) => { const q = petPerkPet(t); return q ? PET_PERKS[t][key][PET_RAR.indexOf(q.r)] : 0; };
+const petCollectOn = () => !!petPerkPet('collect');
+// the lavender perk chip: the Pet 2 pet's mini icon + what its perk just did
+const petChip = (t, txt, cls = '') => { const q = petPerkPet(t); return q ? `<span class="pchip ${cls}">${petArt(q.sp, 16)}${txt}</span>` : ''; };
+const pcxs = x => '+' + pcx(x);
 function petFoodAdd(n) { const p = petS(), g = Math.round(n * (1 + petPerk('food'))); p.food += g; return g; }
 // first time Pets open: one Common egg and enough Pet Food to hatch it
 function petCheck() { if (!S || !S.onboarded || !petsOn()) return; const p = petS(); if (p.start) return;
@@ -11535,7 +11572,7 @@ document.addEventListener('click', e => {
 
 // ---------- Pet Box (shop) and pet extras in Style Boxes; both use the box reveal ----------
 const petEggRes = (r, b) => { const p = petS(); p.eggs[r] = (p.eggs[r] || 0) + 1; return { pet: 'egg', rar: r, it: { name: RARITY[r][0] + ' Egg' }, dup: false, tk: 0, box: b }; };
-const petFoodRes = (n, b) => ({ pet: 'food', n: petFoodAdd(n), rar: 'common', it: { name: 'Pet Food' }, dup: false, tk: 0, box: b });
+const petFoodRes = (n, b) => ({ pet: 'food', n: petFoodAdd(n), pb: petPerk('food'), rar: 'common', it: { name: 'Pet Food' }, dup: false, tk: 0, box: b });
 function petRollItem(kind) { const L = PET_BOXLOOT[kind]; if (!L) return null; let r = Math.random() * 100;
   for (const [rar, p] of L.eggs) { if ((r -= p) < 0) return rar; } return L.food && r - L.food[0] < 0 ? 'food' : null; }
 function petBoxLoot(kind, nb) { const L = PET_BOXLOOT[kind]; if (!L || !S || !petsOn() || !(nb > 0)) return [];
@@ -11554,13 +11591,13 @@ function petBoxBuy(n) { const B = BOXES.pet, cost = n === 5 ? B.cost5 : B.cost;
   const res = petBoxOpen(n); save(); render(); sfx('bling'); if (n > 1) boxReceived(res, 'pet'); else boxReveal(res, 'pet', 'shop'); }
 // Pet Food from several boxes shows as one card at the end, its total in the band
 const petResGrid = res => { const f = res.filter(x => x.pet === 'food'); if (!f.length) return res;
-  return res.filter(x => x.pet !== 'food').concat(Object.assign({}, f[0], { n: f.reduce((a, x) => a + (x.n || 0), 0) })); };
+  return res.filter(x => x.pet !== 'food').concat(Object.assign({}, f[0], { n: f.reduce((a, x) => a + (x.n || 0), 0), pb: Math.max(...f.map(x => x.pb || 0)) })); };
 // Build 347: egg and Pet Food art drawn in the same square SVG box an outfit uses, so every result card sizes identically on every phone
 const pbxArt = x => x.pet === 'food'
   ? `<svg viewBox="0 0 100 100" aria-hidden="true"><image href="art/petfood.webp" x="10" y="10" width="80" height="80"/></svg>`
   : `<svg viewBox="0 0 120 120" aria-hidden="true"><g transform="translate(10 -8)">${petEgg(x.rar, 100).replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '')}</g></svg>`;
 const petBoxCard = (x, big) => { const [rn, rc] = x.pet === 'food' ? [big ? 'Pet Food' : '×' + fmtN(x.n), '#CBCBCB'] : RARITY[x.rar];
-  const c = `<div class="bx-card pbx ${big ? 'big' : ''}" style="--rc:${rc}"><span class="bx-art">${pbxArt(x)}</span><span class="bx-band">${rn}</span>${big ? `<b class="bx-name">${x.it.name}</b>` : ''}</div>`;
+  const c = `<div class="bx-card pbx ${big ? 'big' : ''}" style="--rc:${rc}">${x.pet === 'food' && x.pb ? petChip('food', pcxs(x.pb), 'on-card') : ''}<span class="bx-art">${pbxArt(x)}</span><span class="bx-band">${rn}</span>${big ? `<b class="bx-name">${x.it.name}</b>` : ''}</div>`;
   return c; };
 const petEvLeft = () => { const L = evLive(), left = L ? Math.max(0, L.end - Date.now()) : 0, dd = Math.floor(left / 864e5), hh = Math.floor(left % 864e5 / 36e5), mm = Math.floor(left % 36e5 / 6e4);
   return dd ? dd + 'd ' + hh + 'h' : hh + 'h ' + mm + 'm'; };
@@ -11598,6 +11635,41 @@ function evBoxSheet() {
     ${sboxBtns(k)}
     ${k === 'event' && !boxBuyable(k) ? `<p class="evnote">On sale Thursday with the ${EV_DEFS[boxTheme('event')] ? EV_DEFS[boxTheme('event')].name : ''} Event</p>` : noUlt ? '<p class="evnote">Brand-new Ultimates are on the way.</p>' : ''}</div>`;
 }
+
+// ---------- Build 348: Collector pets hop over and grab bonus coins ----------
+let pcFetching = false;
+function petFetch(pile) { return new Promise(done => {
+  const pet = document.querySelector('.artist .petl.r'), fast = matchMedia('(prefers-reduced-motion: reduce)').matches || document.hidden;
+  const grab = () => { if (pile.isConnected && !pile.classList.contains('gone')) { pile._petGrab = true; pile.click(); } };
+  if (!pet || fast) { grab(); return done(); }
+  const a = pet.getBoundingClientRect(), c = pile.getBoundingClientRect();
+  if (!a.width || !c.width) { grab(); return done(); }
+  const w0 = pet.offsetWidth, h0 = pet.offsetHeight, sc = a.width / w0;   // same on-screen size as the pet (pets are drawn at 88% on the play screen)
+  const fly = document.createElement('div'); fly.className = 'pfetch'; fly.innerHTML = pet.innerHTML;
+  Object.assign(fly.style, { left: (a.left + (a.width - w0) / 2) + 'px', top: (a.bottom - h0) + 'px', width: w0 + 'px', height: h0 + 'px' });
+  document.body.appendChild(fly); pet.style.visibility = 'hidden';
+  const dx = (c.left + c.width / 2) - (a.left + a.width / 2), dy = (c.top + c.height * .2) - a.bottom, face = dx < 0 ? -1 : 1;
+  const T = Math.min(1100, 380 + Math.hypot(dx, dy) * 2.2);
+  const path = (fx, fy, tx, ty, f) => { const hops = Math.max(3, Math.round(Math.hypot(tx - fx, ty - fy) / 45)), k = [];
+    for (let i = 0; i <= hops * 4; i++) { const p = i / (hops * 4), h = Math.sin(p * hops * Math.PI) ** 2 * 5;
+      k.push({ transform: `translate(${fx + (tx - fx) * p}px, ${fy + (ty - fy) * p - h}px) scale(${sc}) scaleX(${f}) scaleY(${1 + (h < 1 ? -.02 : .015)})`, offset: p }); } return k; };
+  const end = () => { fly.remove(); pet.style.visibility = ''; done(); };
+  fly.animate(path(0, 0, dx, dy, face), { duration: T, easing: 'linear', fill: 'forwards' }).onfinish = () => {
+    grab();
+    fly.animate([{ transform: `translate(${dx}px, ${dy}px) scale(${sc}) scaleX(${face})` }, { transform: `translate(${dx}px, ${dy - 7}px) scale(${sc}) scaleX(${face})` }, { transform: `translate(${dx}px, ${dy}px) scale(${sc}) scaleX(${face})` }],
+      { duration: 260, easing: 'ease-out', fill: 'forwards' }).onfinish = () => {
+      const b = pet.isConnected ? pet.getBoundingClientRect() : a, bx = (b.left + b.width / 2) - (a.left + a.width / 2), by = b.bottom - a.bottom;
+      fly.animate(path(dx, dy, bx, by, -face), { duration: T * .9, easing: 'linear', fill: 'forwards' }).onfinish = end; }; };
+  setTimeout(() => { if (fly.isConnected) end(); }, 6000);   // never leave the pet hidden
+}); }
+setInterval(() => {   // the oldest waiting coin pile gets fetched once it has waited as long as this pet's rarity allows
+  if (pcFetching || typeof stage === 'undefined' || !stage || !S || !petCollectOn()) return;
+  const wait = petPerkX('collect', 'fx') * 1000, now = Date.now();
+  const piles = [...stage.querySelectorAll('.bcoin[data-pile]:not(.gone)')]; if (!piles.length) return;
+  piles.forEach(el => { if (!el._seen) el._seen = now; });
+  const due = piles.filter(el => now - el._seen >= wait).sort((x, y) => x._seen - y._seen)[0]; if (!due) return;
+  pcFetching = true; petFetch(due).then(() => { pcFetching = false; });
+}, 400);
 
 function start(data) {
   setTimeout(onAudioState, 0);   // a tap on the loading screen may already have woken the audio: start the music as soon as the game is up
