@@ -2654,6 +2654,8 @@ html .lb-mc.lb-don .lb-don-note { margin: 20px 0 0; text-align: center; font: 60
 #dxPop .lg-rw b { display: block; font: 800 14.5px var(--body); } #dxPop .lg-rw span span { display: block; font: 600 12px var(--body); color: #6E6890; }
 #dxPop .lg-prog { margin: 0; font: 800 13px var(--body); color: #6E6890; } #dxPop .lg-prog em { font-style: normal; color: #F2A11E; } #dxPop .lg-word { color: #7C5CFF; }
 #dxPop .cta { width: 100%; margin: 4px 0 0; }
+#dxPop .lg-pc.food { border-color: #CBCBCB; }
+.dxgoal .dxegg { flex: none; display: grid; place-items: center; } .dxgoal small { display: block; font-weight: 600; opacity: .75; }
 /* Legendary difficulty button */
 .evdf.legendary { background: linear-gradient(90deg, #E39B2C, #F2C14E); box-shadow: inset 0 0 0 1.5px rgba(150,90,10,.35), 0 7px 0 #B3711A, 0 0 16px rgba(255,200,90,.55); text-shadow: 0 2px 0 #9A5E10; }
 .evdf.legendary:disabled { background: #E3E0EE; box-shadow: 0 7px 0 #CFCADF; text-shadow: none; }
@@ -2972,6 +2974,14 @@ html .evbody .sb-btns .gemprice { font-size: 18px; }
 .backer.uni .pchip { position: absolute; left: 50%; top: -44px; transform: translateX(-50%); font-size: 10px; padding: 1px 6px 1px 2px; z-index: 3; } .backer.uni .pchip svg { width: 13px; height: 15px; }
 .bk-pop.uni .pchip { margin: 6px auto 0; font-size: 13px; padding: 3px 10px 3px 4px; } .bk-pop.uni .pchip svg { width: 20px; height: 24px; }
 @media (prefers-reduced-motion: reduce) { .backer.uni::after, .backer.uni .bub, .bk-pop.uni .bk-say { animation: none; } }
+
+.phx-card b.long { font-size: 16px; line-height: 2.1; white-space: nowrap; }   /* Build 354: Bassline Jr. fits on one line */
+
+/* Build 354: the Mythic egg's shell pulses like the Mythic card border (blue-violet <-> light blue) */
+.megb { animation: megpulse 2.6s ease-in-out infinite; }
+@keyframes megpulse { 0%, 100% { fill: #9DA1F8; } 50% { fill: #78B3F9; } }
+.dxegg .megb, .qqtort .megb { animation: none; }   /* the silhouette stays a flat shadow */
+@media (prefers-reduced-motion: reduce) { .megb { animation: none; } }
 </style>
 </head>
 <body>
@@ -4443,7 +4453,7 @@ function seedCash() { const L = vLv('seed'); if (!L) return; const st = LOC().st
 const CRATE_CD = 600, OFFLINE_BASE = 2 * 3600, OFFLINE_OWL = 8 * 3600;
 const OFFLINE_RATE = 0.5;
 // Night Owl was retired: longer offline time is the Vault's Night Shift
-const offlineCap = () => OFFLINE_BASE * vaultFx('night') + petPerk('offline') * 3600, offlineRate = () => OFFLINE_RATE * vaultFx('ot');
+const offlineCap = () => OFFLINE_BASE * vaultFx('night') + (petPerk('offline') + petPerk('steady')) * 3600, offlineRate = () => petSteady() ? Math.max(1, OFFLINE_RATE * vaultFx('ot')) : OFFLINE_RATE * vaultFx('ot');   // Bassline Jr.: 100% away earnings
 const capHrs = () => { const h = Math.round(offlineCap() / 360) / 10; return h + (h === 1 ? ' hour' : ' hours'); };   // crew earn at half speed while you're away; the ad doubles it back to full, so playing stays the best way to earn
 const AD_SECONDS = 5;
 const HYPE_LEN = [20, 24, 28, 32], HYPE_LEN_COST = [50, 120, 250];     // minutes per ad, gems for the next level
@@ -4573,7 +4583,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 353, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 354, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -9315,7 +9325,7 @@ function openTab(tab) {
         <div class="sec"><h3>Details</h3>${markPick()}</div>
         <div class="sec"><h3>Skin tone</h3><div class="swatches">${SKINS.map(c => `<button class="sw ${S.skin === c ? 'on' : ''}" style="background:${c}" data-skin="${c}" aria-label="Skin tone ${c}"></button>`).join('')}</div></div>
         <div class="sec"><h3>Headphones</h3><div class="swatches"><button class="sw none ${S.phones === 'none' ? 'on' : ''}" data-phones="none" aria-label="No headphones"></button>${PHONES.map(c => `<button class="sw ${S.phones === c ? 'on' : ''}" style="background:${c}" data-phones="${c}" aria-label="Headphone color ${c}"></button>`).join('')}</div></div>
-        ${Object.keys(PHONES_X).some(k => (S.phonesX || {})[k]) ? `<div class="sec"><h3>Earned colors <small class="h3note">from long-term goals</small></h3><div class="swatches earned">${Object.entries(PHONES_X).filter(([k]) => (S.phonesX || {})[k]).map(([k, [n, c]]) => `<button class="sw ${S.phones === c ? 'on' : ''}" style="background:${c}" data-phones="${c}" aria-label="${n} headphones"></button>`).join('')}</div></div>` : ''}${bassSec()}`;
+        ${Object.keys(PHONES_X).some(k => (S.phonesX || {})[k]) ? `<div class="sec"><h3>Earned colors <small class="h3note">from long-term goals</small></h3><div class="swatches earned">${Object.entries(PHONES_X).filter(([k]) => (S.phonesX || {})[k]).map(([k, [n, c]]) => `<button class="sw ${S.phones === c ? 'on' : ''}" style="background:${c}" data-phones="${c}" aria-label="${n} headphones"></button>`).join('')}</div></div>` : ''}`;
     } else {
       const tier = i => i.id === 'basic' ? -2 : i.gift ? -1 : RAR_ORDER.indexOf(i.rar), within = i => i.album ? 1000 + i.album : i.gems || 0;
       const rank = i => (S.owned[i.id] ? 0 : bpHas(i.id) ? 50000 : 100000) + tier(i) * 10000 + within(i);
@@ -9915,7 +9925,7 @@ function offline() {
   const h = Math.floor(secs / 3600), m = Math.floor(secs % 3600 / 60);
   nextSheetKey = 'away';
   openSheet(`<div class="sheet-head"><h2>Welcome back</h2>${closeBtn()}</div>
-    <span class="awayamt">+${fmt(v)}</span>${petPerk('offline') ? `<div class="awaychip">${petChip('offline', '+' + petPerk('offline') + 'h away time')}</div>` : ''}
+    <span class="awayamt">+${fmt(v)}</span>${petPerk('offline') ? `<div class="awaychip">${petChip('offline', '+' + petPerk('offline') + 'h away time')}</div>` : petSteady() ? `<div class="awaychip">${petChip('steady', '100% away earnings · +4h')}</div>` : ''}
     <button class="cta pink" data-ad="away">${S.perks.adFree ? '2x earnings' : 'Watch ad: 2x earnings'}</button>
     <p class="adnote">${adGemNote()}</p>`);
 }
@@ -10909,18 +10919,20 @@ const DEX_REWARD = { western: 'dexponcho', island: 'dexbeads', galaxy: 'dexspecs
 const dexS = () => { if (!S.dex || typeof S.dex !== 'object') S.dex = {}; const d = S.dex; d.q = Array.isArray(d.q) ? d.q : []; d.pop = Array.isArray(d.pop) ? d.pop : []; d.clr = d.clr || {}; return d; };
 const dexMet = () => !!(S && S.dex && S.dex.met);
 const dexDone = () => !!(S && S.dex && S.dex.done);
-const dexBass = () => dexDone() && S.dex.bass !== false;
+const dexBass = () => false;   // Build 354: no studio companion any more; Bassline's gift is the Mythic Tortoise Egg (a pet)
+const DEX_FOOD = 6000;
 const dexCleared = () => EV_ROT.filter(id => S.dex && S.dex.clr && S.dex.clr[id]).length;
 // a Legendary clear: the event's Signature piece is yours straight away; the panel says so when you're back in the studio
 function dexClear(id) {
   const d = dexS(); if (d.clr[id]) return; d.clr[id] = 1;
   const it = DEX_REWARD[id]; if (it && !S.owned[it]) { S.owned[it] = true; S.newItems = [...(S.newItems || []), it]; }
+  petS().food += DEX_FOOD;   // toward the Mythic hatch, into the normal Pet Food balance
   d.pop.push(id); save();
 }
 // album drops queue the scenes; they play when you tap "Start the next run" (the album panel closing)
 function dexAlbum() {
   const d = dexS(), n = S.albums || 0;
-  if (dexBass()) d.ba = (d.ba || 0) + 1;   // albums dropped with Bassline out unlock his colours
+  if (S.pet && (S.pet.eq || []).some(k => k && k.startsWith('bassjr:'))) d.ba = (d.ba || 0) + 1;   // albums dropped with Bassline Jr. in a slot unlock his colours
   if (n >= 5 && n < 10 && !d.letter && !d.q.includes('letter')) d.q.push('letter');
 }
 // Build 301: the ??? trail. 0 nothing yet, 1 Normal everywhere (gray), 2 Hard everywhere (gold), 3 Extreme everywhere (Dex)
@@ -10943,7 +10955,7 @@ function qqEventsRow() { if (dexMet()) return ''; const st = qqStage(); if (st <
     return `<div class="dxrow"><span class="em">${evEmblem(id, 26)}</span><span class="nm">${EV_DEFS[id].name}</span><span class="pips">${[0, 1, 2, 3].map(i => `<i class="${i < lv ? 'on' : i === 3 ? 'qq' : ''}"></i>`).join('')}</span><span class="st">${lv >= 3 ? '???' : EV_DIFF[EV_DIFF_IDS[lv]].name} next</span></div>`; };
   const n = Object.keys(EV_DEFS).filter(id => evTierHave(id, QQ_REQ[st])).length;
   return `<div class="evdet dxcard qqc ${st === 2 ? 'gold' : ''}"><div class="evhead"><span class="evbig qqf">${st === 2 ? qqTwinkles() : ''}${QQ_SIL(st === 2)}</span><span class="t"><small>???’s challenge · long-term</small><b>Mystery Challenge</b><span>${n} of 3 cleared on ${EV_DIFF[QQ_REQ[st]].name}</span></span></div>
-    <div class="dxsteps">${EV_ROT.map(row).join('')}</div><div class="dxgoal"><span class="qqtort">${TORT(22).replace(/<ellipse cx="50" cy="115"[^>]*\/>/, '').replace(/(fill|stroke)="(?!none)[^"]*"/g, '$1="#BDB7D2"')}</span><span>Clear all three on ??? to earn a mystery reward</span></div></div>`; }
+    <div class="dxsteps">${EV_ROT.map(row).join('')}</div><div class="dxgoal"><span class="qqtort">${petEgg('mythic', 22).replace(/<ellipse cx="50" cy="115"[^>]*\/>/, '').replace(/(fill|stroke)="(?!none)[^"]*"/g, '$1="#BDB7D2"')}</span><span>Clear all three on ??? to earn a mystery reward</span></div></div>`; }
 const QQ_LINE = { 1: () => 'Wait… did you see that? Something just appeared in Events.',
   2: () => S.dex && S.dex.letter ? 'It’s glowing now… Remember that letter? I don’t think that was a coincidence.' : 'It’s glowing now… Somebody out there is paying attention.' };
 let qqBusy = false;
@@ -11034,10 +11046,10 @@ const STORY = {
     { bg: '', html: stSay({ n: 5, i: 1, who: 'dex', d: 'calm', m: 'explaining', text: 'Western, Island, and Galaxy. All three, on Legendary. You’re the first artist besides me to finish them.' }) },
     { bg: '', html: stSay({ n: 5, i: 2, who: 'dex', d: 'sincere', m: 'explaining', text: 'I came here to help you find your sound. Somewhere along the way, you found it.' }) },
     { bg: '', html: stSay({ n: 5, i: 3, who: 'dex', d: 'sincere', m: 'thinking', aside: 'Maya: “So this is goodbye?”', text: 'For the lessons, maybe. I’ll still be around.' }) },
-    { bg: '', html: stSay({ n: 5, i: 4, who: 'dex', d: 'surprised', m: 'celebrating', extra: stTort(), aside: 'Maya: “And Bassline?”', text: 'Looks like Bassline has really taken a liking to you. I’ve never seen him choose someone that quickly.' }) },
-    { bg: '', html: stSay({ n: 5, i: 5, who: 'dex', d: 'sly', m: 'celebrating', extra: stTort(), next: 'TAKE BASSLINE ›', aside: 'Maya: “He’s going with you?”', text: 'If you want him, I think he’s chosen his next partner. Keep a sandwich handy—he has standards.' }) },
-    { bg: '', reward: true, html: () => `<div class="halo" style="top:34%"></div><div class="rw"><h2>Bassline joined you</h2><div class="rwt">${TORT(170)}</div><span class="dxttl big">${DEX_TITLE}</span><p class="sub">New title · shows on your profile</p>
-      <button class="tog" data-sttog aria-pressed="${S.dex.bass !== false}">Bassline follows you in the studio <span class="sw ${S.dex.bass !== false ? 'on' : ''}"></span></button><button class="btn" data-stgo>Keep going</button></div>` }],
+    { bg: '', html: stSay({ n: 5, i: 4, who: 'dex', d: 'surprised', m: 'celebrating', extra: stTort(), aside: 'Maya: “And Bassline?”', text: 'Funny you ask. Bassline’s been keeping something warm for you. I’ve never seen him do that for anyone.' }) },
+    { bg: '', html: stSay({ n: 5, i: 5, who: 'dex', d: 'sly', m: 'celebrating', extra: stTort(), next: 'TAKE THE EGG ›', aside: 'Maya: “Is that… an egg?”', text: 'His little one. Feed it well and it’ll hatch. Keep a sandwich handy—it runs in the family.' }) },
+    { bg: '', reward: true, html: () => `<div class="halo" style="top:34%"></div><div class="rw"><h2>Mythic Tortoise Egg</h2><div class="rwt">${petEgg('mythic', 150)}</div><p class="sub">Hatch it with Pet Food in Style › Pets</p><span class="dxttl big">${DEX_TITLE}</span><p class="sub">New title · shows on your profile</p>
+      <button class="btn" data-stgo>Keep going</button></div>` }],
 };
 let storyBusy = false;
 // plays one or more scenes back to back. replay = no effects (Events > Replay story)
@@ -11054,7 +11066,7 @@ function storyPlay(ids, replay) {
   const finish = id => { if (replay) return; const d = dexS(); d.q = d.q.filter(x => x !== id);
     if (id === 'letter') d.letter = 1;
     if (id === 'reveal') { d.met = 1; d.letter = 1; d.point = 1; }
-    if (id === 'farewell') { d.done = 1; if (d.bass == null) d.bass = true; applyLook(); setTimeout(() => syncChart(true), 1500); }   // Build 289: the title goes public right away
+    if (id === 'farewell') { d.done = 1; if (!d.egg) { d.egg = 1; const p = petS(); p.eggs.mythic = (p.eggs.mythic || 0) + 1; } applyLook(); setTimeout(() => syncChart(true), 1500); }   // Build 289: the title goes public right away
     save(); };
   const show = popped => { const b = beats[bi], h = typeof b.html === 'function' ? b.html() : b.html;
     const out = popped ? `<div class="halo ${b.bg} burst"></div><div class="float envout">${stEnv(b.bg === 'gold')}</div>${Array.from({ length: 10 }, (_, i) => { const a = i / 10 * Math.PI * 2; return `<i class="stspk" style="--x:${Math.round(Math.cos(a) * 150)}px;--y:${Math.round(Math.sin(a) * 120 - 30)}px;animation-delay:${(i % 3) * 40}ms"></i>`; }).join('')}` : '';
@@ -11096,6 +11108,7 @@ function dexPopShow() {
   const el = document.createElement('div'); el.id = 'dxPop';
   el.innerHTML = `<div class="lgd" role="dialog" aria-label="Legendary cleared"><div class="lg-hd"><b>Legendary cleared!</b><small>${ev.title} · ${EV_MAX_PTS} / ${EV_MAX_PTS}</small></div><div class="lg-bd">
     <div class="lg-rw"><span class="lg-pc">${itemArt(it, 54)}</span><span><b>${it.name}</b><span>Dex’s challenge reward · look only</span></span></div>
+    <div class="lg-rw"><span class="lg-pc food">${petFoodImg(44)}</span><span><b>+${DEX_FOOD.toLocaleString('en-US')} Pet Food</b><span>Toward your Mythic hatch · added to your Pet Food</span></span></div>
     <p class="lg-prog"><em>${n} of 3</em> events cleared on Legendary</p>${last ? '<p class="lg-prog lg-word">Dex wants a word…</p>' : ''}<button class="cta" data-dxcollect>Collect</button></div></div>`;
   $('app').appendChild(el); sfx('reward');
 }
@@ -11111,12 +11124,12 @@ document.addEventListener('click', e => {
 function dexCard() {
   if (!dexMet()) return '';
   const face = `<img src="${STA('dex-face')}" alt="" draggable="false">`;
-  if (dexDone()) return `<div class="dxdone"><span class="fc">${face}</span><span class="t"><b>Legendary Challenge</b><small>Complete <svg class="ckm" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg> · Bassline is ${dexBass() ? 'with you' : 'resting'}</small></span>
+  if (dexDone()) return `<div class="dxdone"><span class="fc">${face}</span><span class="t"><b>Legendary Challenge</b><small>Complete <svg class="ckm" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg> · ${petHaveSp('bassjr') ? 'Bassline Jr. hatched' : 'Mythic egg waiting'}</small></span>
     <span class="lk"><button data-dxreplay>Replay story</button></span></div>`;
   const row = id => { const best = evBestOf(id), got = S.dex.clr[id], lv = got ? 4 : EV_DIFF_IDS.indexOf(best) + 1, nx = EV_DIFF_IDS[Math.min(3, lv)];
     return `<div class="dxrow"><span class="em">${evEmblem(id, 26)}</span><span class="nm">${EV_DEFS[id].name}</span><span class="pips">${[0, 1, 2, 3].map(i => `<i class="${i < lv ? (i === 3 ? 'gold' : 'on') : ''}"></i>`).join('')}</span><span class="st ${got ? 'ok' : ''}">${got ? 'Cleared <svg class="ckm" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>' : EV_DIFF[nx].name + ' next'}</span></div>`; };
   return `<div class="evdet dxcard"><div class="evhead"><span class="evbig">${face}</span><span class="t"><small>Dex’s challenge · long-term</small><b>Legendary Challenge</b><span>${dexCleared()} of 3 cleared on Legendary</span></span></div>
-    <div class="dxsteps">${EV_ROT.map(row).join('')}</div><div class="dxgoal">${TORT(22)}<span>Clear all three on Legendary to earn Bassline</span></div></div>`;
+    <div class="dxsteps">${EV_ROT.map(row).join('')}</div><div class="dxgoal"><span class="dxegg">${petEgg('mythic', 30).replace(/<ellipse cx="50" cy="115"[^>]*\/>/, '').replace(/(fill|stroke)="(?!none)[^"]*"/g, '$1="#BDB7D2"')}</span><span>Clear all three on Legendary for a <b>Mythic Tortoise Egg</b> · hatch with Pet Food<small>Each clear: Dex piece + ${DEX_FOOD.toLocaleString('en-US')} Pet Food</small></span></div></div>`;
 }
 // after the reveal Maya points at Events once (tutorial style); it ends when Events opens
 const DEX_TIP = { id: 'dexev', force: true, text: () => say('explaining', 'Dex’s challenges live in the Events tab. Let’s take a look!'), target: () => $('eventsBtn'),
@@ -11125,16 +11138,16 @@ const DEX_TIP = { id: 'dexev', force: true, text: () => say('explaining', 'Dex�
 const mayaNote = (pose, text) => `<div class="maya-note v2"><span class="m2fig"><span class="mcrop"><img src="${STA('maya-' + pose)}" alt="" draggable="false"></span></span><div class="m2card"><span class="nm2">Maya</span><p>${text}</p></div></div>`;
 
 // Style > character: Bassline on/off and his colour variants (hidden until the farewell)
-function bassSec() {
-  if (!dexDone()) return '';
-  const on = dexBass(), cur = bassVar(), n = bassAlbums(), nx = BASS_IDS.find(v => n < BASS_V[v].at);
+function bassSec() {   // Build 354: Bassline Jr.'s colours, on the Pets tab once he's hatched
+  if (!S || !petHaveSp('bassjr')) return '';
+  const on = true, cur = bassVar(), n = bassAlbums(), nx = BASS_IDS.find(v => n < BASS_V[v].at);
   const pk = v => { const V = BASS_V[v], open = n >= V.at;
     return `<button class="pk bassv ${on && cur === v ? 'on' : ''} ${open ? '' : 'lk'}" data-bassv="${v}" ${open ? '' : 'disabled'} aria-label="Bassline ${V.name}${open ? '' : ', locked'}">${TORT(44, v)}<small>${open ? V.name : LOCK_S + ' ' + V.at}</small></button>`; };
-  return `<div class="sec"><h3>Bassline</h3><div class="picks bassp" style="--n:5"><button class="pk bassv off ${on ? '' : 'on'}" data-bassv="off" aria-label="Bassline off"><span class="sw none"></span><small>Off</small></button>${BASS_IDS.map(pk).join('')}</div>
-    <p class="bassnote">${nx ? `Drop albums with Bassline out to unlock new colors · ${n} / ${BASS_V[nx].at} for ${BASS_V[nx].name}` : 'Every Bassline color unlocked!'}</p></div>`;
+  return `<div class="sec bassjr"><h3>Bassline Jr. colors</h3><div class="picks bassp" style="--n:4">${BASS_IDS.map(pk).join('')}</div>
+    <p class="bassnote">${nx ? `Drop albums with Bassline Jr. in a pet slot to unlock colors · ${n} / ${BASS_V[nx].at} for ${BASS_V[nx].name}` : 'Every Bassline Jr. color unlocked!'}</p></div>`;
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-bassv]'); if (!b || b.disabled) return; sfx('tap'); const d = dexS(), v = b.dataset.bassv;
-  if (v === 'off') d.bass = false; else { d.bass = true; d.bv = v; } save(); applyLook(); openTab('style'); });
+  if (v === 'off') d.bass = false; else { d.bass = true; d.bv = v; } save(); applyLook(); render(); openTab('style'); });
 
 // ---------- the Signature Set: Dex's three look-only pieces, one per long event cleared on Legendary ----------
 ITEMS.push({ id: 'dexponcho', rar: 'signature', slot: 'top', name: 'Dex’s Desert Poncho', gift: true, bonus: 0, perk: 'Western on Legendary', look: { style: 'dexponcho', body: '#F2E6CC', trim: '#5A3E2B' } },
@@ -11216,6 +11229,8 @@ const PET_PERKS = {
   collect: { fx: [45, 30, 22, 15, 0, 0], bonus: [0, 0, 0.1, 0.25, 0.5, 0.75],   // seconds before the pet fetches a bonus coin, and the extra it pays
     txt: (x, r) => `Collects bonus coins ${x ? 'within ' + x + 's' : 'instantly'}${PET_PERKS.collect.bonus[r] ? `, worth +${pcx(PET_PERKS.collect.bonus[r])}` : ''}` },
   food: { fx: [0.1, 0.25, 0.5, 0.75, 1, 1.25], txt: x => `+${pcx(x)} Pet Food` },
+  // Build 354: Bassline Jr.'s own perk (Mythic only): away earnings at 100%, +4h away time, collects bonus coins instantly
+  steady: { fx: [0, 0, 0, 0, 0, 4], txt: () => 'Slow & Steady: away earnings at 100%, +4h away time, collects bonus coins instantly' },
 };
 const PET_SP = {
   chick: { name: 'Chick', home: 'common', perk: 'backer' },
@@ -11253,7 +11268,8 @@ const petPerkTxt = q => { const P = PET_PERKS[PET_SP[q.sp].perk], r = PET_RAR.in
 // the Pet 2 pet when it has perk t (or null), and the extra parts some perks have
 const petPerkPet = t => { const q = S && S.pet && petEq(1); return q && PET_SP[q.sp].perk === t ? q : null; };
 const petPerkX = (t, key) => { const q = petPerkPet(t); return q ? PET_PERKS[t][key][PET_RAR.indexOf(q.r)] : 0; };
-const petCollectOn = () => !!petPerkPet('collect');
+const petCollectOn = () => !!petPerkPet('collect') || !!petPerkPet('steady');   // Bassline Jr. collects instantly (wait 0)
+const petSteady = () => !!petPerkPet('steady');
 // the lavender perk chip: the Pet 2 pet's mini icon + what its perk just did
 const petChip = (t, txt, cls = '') => { const q = petPerkPet(t); return q ? `<span class="pchip ${cls}">${petArt(q.sp, 16)}${txt}</span>` : ''; };
 const pcxs = x => '+' + pcx(x);
@@ -11396,7 +11412,14 @@ const petArt = (sp, w) => { const f = PET_FIT[sp], svg = (PET_ART[sp] || PET_ART
 // eggs wear their rarity's card color: spots in the color, shell a light tint of it
 // eggs are their rarity's color all over, with darker patches (like Eatventure's eggs)
 const EGG_TINT = { common: ['#E4E1DA', '#B3AEA3'], rare: ['#A8DC8E', '#5E9F45'], epic: ['#BFA6F7', '#7A4DDB'], legendary: ['#F4CB45', '#C98F14'], ultimate: ['#E2645C', '#A3302A'], mythic: ['#9FB9FA', '#5677DB'] };
-const petEgg = (r, w) => { const [b, s] = EGG_TINT[r] || EGG_TINT.common; return `<svg width="${w}" height="${Math.round(w * 1.2)}" viewBox="0 0 100 120" aria-hidden="true"><ellipse cx="50" cy="115" rx="28" ry="4.5" fill="rgba(0,0,0,.18)"/>
+// Build 354: the Mythic egg pulses between the Mythic card colours (light blue <-> blue-violet, like the Mythic card border), with bright spots
+const petEggMythic = w => `<svg width="${w}" height="${Math.round(w * 1.2)}" viewBox="0 0 100 120" aria-hidden="true"><ellipse cx="50" cy="115" rx="28" ry="4.5" fill="rgba(0,0,0,.18)"/>
+  <path class="megb" d="M50 22 C76 22 90 56 90 78 C90 100 72 112 50 112 C28 112 10 100 10 78 C10 56 24 22 50 22 Z" fill="#9DA1F8"/>
+  <path d="M66 28 C82 42 90 62 90 78 C90 100 72 112 50 112 C40 112 32 110 26 106 C60 106 80 84 66 28 Z" fill="rgba(0,0,0,.1)"/>
+  <g fill="#EEF4FF"><rect x="27" y="48" width="12" height="15" rx="2.5" transform="rotate(-14 33 55)"/><rect x="57" y="36" width="9" height="11" rx="2" transform="rotate(10 61 41)"/><rect x="64" y="66" width="12" height="15" rx="2.5" transform="rotate(12 70 73)"/><rect x="24" y="84" width="10" height="11" rx="2" transform="rotate(-8 29 89)"/><rect x="47" y="96" width="12" height="9" rx="2"/></g>
+  <path d="M50 22 C76 22 90 56 90 78 C90 100 72 112 50 112 C28 112 10 100 10 78 C10 56 24 22 50 22 Z" fill="none" stroke="${PO}" stroke-width="4"/>
+  <path d="M28 46 q4-10 12-14" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".6"/></svg>`;
+const petEgg = (r, w) => { if (r === 'mythic') return petEggMythic(w); const [b, s] = EGG_TINT[r] || EGG_TINT.common; return `<svg width="${w}" height="${Math.round(w * 1.2)}" viewBox="0 0 100 120" aria-hidden="true"><ellipse cx="50" cy="115" rx="28" ry="4.5" fill="rgba(0,0,0,.18)"/>
   <path d="M50 22 C76 22 90 56 90 78 C90 100 72 112 50 112 C28 112 10 100 10 78 C10 56 24 22 50 22 Z" fill="${b}"/>
   <path d="M66 28 C82 42 90 62 90 78 C90 100 72 112 50 112 C40 112 32 110 26 106 C60 106 80 84 66 28 Z" fill="rgba(0,0,0,.1)"/>
   <g fill="${s}"><rect x="27" y="48" width="12" height="15" rx="2.5" transform="rotate(-14 33 55)"/><rect x="57" y="36" width="9" height="11" rx="2" transform="rotate(10 61 41)"/><rect x="64" y="66" width="12" height="15" rx="2.5" transform="rotate(12 70 73)"/><rect x="24" y="84" width="10" height="11" rx="2" transform="rotate(-8 29 89)"/><rect x="47" y="96" width="12" height="9" rx="2"/></g>
@@ -11504,7 +11527,7 @@ function petPane() {
   const m = petMerges().length;
   return `<div class="pet-top"><span>Pets &amp; Eggs</span><span class="pfood-n">${petFoodImg(24)}<b>${fmtN(p.food)}</b></span></div>
     ${cards ? `<div class="items">${cards}</div>` : '<p class="pet-empty">No pets or eggs yet. Pet Boxes always have 3 eggs, and Style Boxes sometimes have one.</p>'}
-    <p class="bonusline"><small>Pet 1 adds its income. Pet 2 gives its perk. Tap a pet or egg to see what it does.</small></p>
+    <p class="bonusline"><small>Pet 1 adds its income. Pet 2 gives its perk. Tap a pet or egg to see what it does.</small></p>${bassSec()}
     <div class="pet-act"><button class="pact box" data-sbox-view="pet">Pet Box</button><button class="pact merge" data-petmerge>Merge Pets${m ? `<small>${m} ready</small>` : ''}</button></div>`;
 }
 
@@ -11565,7 +11588,7 @@ function petHatchShow(r, k) { const q = petParse(k), [rn, rc] = RARITY[q.r], big
   let el = $('petHatch'); if (!el) { el = document.createElement('div'); el.id = 'petHatch'; el.className = 'phx'; document.body.appendChild(el); }
   el.style.setProperty('--rc', rc); el.className = 'phx' + (big ? ' big' : ''); el.hidden = false;
   el.innerHTML = `<div class="phx-glow"></div><div class="phx-egg">${petEgg(r, 150)}${PHX_CRACK}</div><div class="phx-flash"></div>
-    <div class="phx-res"><div class="phx-rays"></div><div class="phx-card"><span class="phx-a">${petArt(q.sp, 104)}</span><b>${PET_SP[q.sp].name}</b></div><div class="phx-rn">${rn}</div><div class="phx-tap">Tap to continue</div></div>`;
+    <div class="phx-res"><div class="phx-rays"></div><div class="phx-card"><span class="phx-a">${petArt(q.sp, 104)}</span><b class="${PET_SP[q.sp].name.length > 9 ? 'long' : ''}">${PET_SP[q.sp].name}</b></div><div class="phx-rn">${rn}</div><div class="phx-tap">Tap to continue</div></div>`;
   const fast = matchMedia('(prefers-reduced-motion: reduce)').matches, T = fast ? 0 : big ? 3000 : 2400;
   const ts = fast ? [] : (big ? [500, 1200, 1800, 2300, 2700] : [450, 1050, 1600, 2000]).map(t => setTimeout(() => sfx('tap'), t));
   const show = setTimeout(() => { el.classList.add('done'); sfx(big ? 'bling' : 'claim'); }, T);
@@ -11698,6 +11721,13 @@ setInterval(() => {   // the oldest waiting coin pile gets fetched once it has w
   const due = piles.filter(el => now - el._seen >= wait).sort((x, y) => x._seen - y._seen)[0]; if (!due) return;
   pcFetching = true; petFetch(due).then(() => { pcFetching = false; });
 }, 400);
+
+// ---------- Build 354: Bassline Jr., the only Mythic pet (from the Mythic Tortoise Egg, Dex's final reward) ----------
+PET_SP.bassjr = { name: 'Bassline Jr.', home: 'mythic', perk: 'steady' };
+PET_ART.bassjr = w => TORT(w, bassVar());   // wears the colour you picked (unlocked by dropping albums with him out)
+PET_FIT.bassjr = [1, 115];
+PET_IDS.push('bassjr');
+const petHaveSp = sp => !!(S && S.pet && Object.keys(S.pet.have || {}).some(k => k.split(':')[0] === sp && S.pet.have[k] > 0));
 
 function start(data) {
   setTimeout(onAudioState, 0);   // a tap on the loading screen may already have woken the audio: start the music as soon as the game is up
