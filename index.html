@@ -3038,6 +3038,15 @@ html .pet-mc .pslots .pslotb.inc { box-shadow: 0 7px 0 #2C7F40; } html .pet-mc .
 html .pet-mc .pslots .pf-feed.plv-upb { box-shadow: 0 7px 0 #2C7F40; } html .pet-mc .pslots .pslotb.rm { box-shadow: 0 7px 0 #BC4C40; }
 html .pet-mc .pslots { margin-bottom: 7px; }
 html .pet-mc .pslots .pslotb:active, html .pet-mc .pslots .pf-feed:active { transform: translateY(4px); box-shadow: 0 3px 0 rgba(0,0,0,.25); }
+/* Build 361: Pet Box / Merge Pets sit in a fixed bar under a clear edge; the grid scrolls above it */
+.pet-act { margin: 4px -16px 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); background: var(--panel, #3A336F); border-top: 3px solid rgba(12,10,30,.45); box-shadow: 0 -1px 0 rgba(255,255,255,.08); }
+.pet-act .pact.box { box-shadow: 0 7px 0 #3C9A4A; } .pet-act .pact.merge { box-shadow: 0 7px 0 #2F7FC8; } .pet-act .pact:disabled { box-shadow: 0 7px 0 #6B6590; }
+.petp > .items:first-child, .petp .items { margin-top: 4px; }
+.pet-act { background: #2C2659; border-top: 3px solid #1C1840; box-shadow: none; }
+.bonusline .pet-hi { display: inline-grid; place-items: center; width: 18px; height: 18px; margin-left: 4px; border-radius: 50%; border: 2px solid currentColor; background: none; color: inherit; font: 800 10px/1 var(--body); padding: 0; vertical-align: middle; }
+.pet-act { background: #2A2454; border-top: 4px solid #120F2A; }
+.pcard .psb.pcq { bottom: 32px; }
+.pet-act { justify-content: center; } .pet-act .pact.merge { flex: 0 0 62%; }
 </style>
 </head>
 <body>
@@ -4646,7 +4655,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 360, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 361, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -11631,10 +11640,9 @@ function petPane() {
   const eggs = PET_RAR.slice().reverse().filter(r => (p.eggs[r] || 0) > 0);
   const cards = pets.map(q => petCard(q, p.have[q.k])).join('') + eggs.map(r => eggCard(r, p.eggs[r])).join('');
   const m = petMerges().length;
-  return `<div class="pet-top"><span>Pets &amp; Eggs <button class="hinfo pet-hi" data-pethelp aria-label="How pets work">i</button></span><span class="pfood-n">${petFoodImg(24)}<b>${fmtN(p.food)}</b></span></div>
-    ${cards ? `<div class="items">${cards}</div>` : '<p class="pet-empty">No pets or eggs yet. Pet Boxes always have 3 eggs, and Style Boxes sometimes have one.</p>'}
-    <p class="bonusline"><small>Pet 1 adds its All Profit. Pet 2 gives its perk. Tap a pet to level it up with Pet Food.</small></p>${bassSec()}
-    <div class="pet-act"><button class="pact box" data-sbox-view="pet">Pet Box</button><button class="pact merge" data-petmerge>Merge Pets${m ? `<small>${m} ready</small>` : ''}</button></div>`;
+  return `${cards ? `<div class="items">${cards}</div>` : '<p class="pet-empty">No pets or eggs yet. Pet Boxes always have 3 eggs, and Style Boxes sometimes have one.</p>'}
+    <p class="bonusline"><small>Pet 1 adds its All Profit. Pet 2 gives its perk. Tap a pet to level it up with Pet Food. <button class="hinfo pet-hi" data-pethelp aria-label="How pets work">i</button></small></p>${bassSec()}
+    <div class="pet-act"><button class="pact merge" data-petmerge>Merge Pets${m ? `<small>${m} ready</small>` : ''}</button></div>`;
 }
 
 // ---------- pet windows (inside the Style screen) ----------
