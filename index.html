@@ -3163,6 +3163,10 @@ html .pet-mc .pf-have + .pslots, html .pet-mc .pf-have + .pf-btns, html .pet-mc 
 html .pet-mc .pf-have + .pslots, html .pet-mc .pf-have + .pf-btns, html .pet-mc .pf-have + .itc-btns { margin-top: -7px !important; } html .pet-mc .pf-have { margin-top: 6px; }
 html .pet-mc .pf-have, html .pet-mc .pf-have b { font: 800 15px/18px var(--body) !important; color: #14122A; letter-spacing: 0; }
 html .pet-mc .pf-have { gap: 1px !important; height: 20px; } html .pet-mc .pf-have, html .pet-mc .pf-have b { font: 900 17px/20px var(--body) !important; letter-spacing: -.045em !important; } html .pet-mc .pf-have img, html .pet-mc .pf-have svg { margin-right: 1px; }
+/* Build 370: the count sits centered over the button it feeds */
+html .pet-mc .pf-have { align-self: flex-start; justify-content: center; margin-left: 0 !important; box-sizing: border-box; }
+html .pet-mc .pf-have:has(+ .pslots.three) { width: calc((100% - 14px) / 3); }
+html .pet-mc .pf-have:has(+ .pf-btns), html .pet-mc .pf-have:has(+ .itc-btns.two) { width: 54px; }
 </style>
 </head>
 <body>
@@ -4771,7 +4775,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 369, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 370, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -6707,8 +6711,8 @@ const LB_REWARD = L => { const v = LB_TABLE[L], step = LB_MULT.find(([x]) => x =
 };
 // Build 270 (demo): weekly label rewards by place in your group of 20, paid to every member who earned XP for the label that week.
 // A label needs LB_WEEK_MIN XP that week to get rewards. Ties go to the label that reached its total first.
-const LB_WEEK_RW = [[1, 1, [['box:label:1', 1, 'label', 1], ['gems', 150]]], [2, 2, [['box:big:2', 2, 'big', 2], ['gems', 100]]], [3, 3, [['box:big:1', 1, 'big', 1], ['gems', 75]]],
-  [4, 10, [['box:small:3', 3, 'small', 3], ['gems', 50]]], [11, 20, [['box:small:2', 2, 'small', 2], ['gems', 25]]]];
+const LB_WEEK_RW = [[1, 1, [['box:label:1', 1, 'label', 1], ['gems', 250]]], [2, 2, [['box:big:2', 2, 'big', 2], ['gems', 175]]], [3, 3, [['box:big:1', 1, 'big', 1], ['gems', 125]]],
+  [4, 10, [['box:small:3', 3, 'small', 3], ['gems', 75]]], [11, 20, [['box:small:2', 2, 'small', 2], ['gems', 40]]]];
 const LB_WEEK_MIN = 1000;
 const lbWeekRw = place => (LB_WEEK_RW.find(([a, b]) => place >= a && place <= b) || [])[2] || null;
 const CH_RW = [[1, 1, [['box:big:3', 3], ['gems', 1000]]], [2, 2, [['box:big:2', 2], ['gems', 600]]], [3, 3, [['box:big:1', 1], ['gems', 400]]], [4, 10, [['gems', 150]]]], CH_MIN = 5;
