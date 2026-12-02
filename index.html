@@ -3168,6 +3168,8 @@ html .pet-mc .pf-have { align-self: flex-start; justify-content: center; margin-
 html .pet-mc .pf-have:has(+ .pslots.three) { width: calc((100% - 14px) / 3); }
 html .pet-mc .pf-have:has(+ .pf-btns), html .pet-mc .pf-have:has(+ .itc-btns.two) { width: 54px; }
 .evnote b { color: #fff; font-weight: 900; }
+.itc-feed svg { filter: drop-shadow(0 1px 0 rgba(20,18,42,.25)); } #itBar.bump { animation: pfbump .18s ease-out; }
+html .pet-mc .itc-feed svg { width: 30px !important; height: 30px !important; }
 </style>
 </head>
 <body>
@@ -4776,7 +4778,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 371, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 372, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -8513,16 +8515,16 @@ function styleModalHtml() {
   const X = `<button class="lb-x gx" data-stymx aria-label="Close">${GAME_X}</button>`;
   if (styleModal.startsWith('it:')) { const it = itemById(styleModal.slice(3)); if (!it || !S.owned[it.id]) { styleModal = null; return ''; }
     const [rn, rc] = rarity(it), on = S.equip[it.slot] === it.id, best = bestInSlot(it.slot), isBest = best && best.id === it.id;
-    const L = itLv(it), lvOk = !!it.bonus, max = L >= IT_LV_MAX, cost = lvOk && !max ? itLvCost(it) : 0, tk = sboxState().tokens || 0, can = lvOk && !max && tk >= cost;
+    const L = itLv(it), lvOk = !!it.bonus, max = L >= IT_LV_MAX, cost = lvOk && !max ? itLvCost(it) : 0, tk = sboxState().tokens || 0, fed = Math.min(cost, itFed(it)), can = lvOk && !max && fed >= cost;
     const dg = lvOk && !max ? (itBonus(it, L + 1) - itBonus(it, L)) * 100 : 0;
     const btn = on ? (it.slot === 'top' ? `<button class="itc-b wear" disabled>Wearing</button>` : `<button class="itc-b rm" data-itwear="${it.id}">Remove</button>`) : `<button class="itc-b wear" data-itwear="${it.id}">Wear</button>`;
     return `<div class="lb-modal" data-stymodalbg><div class="lb-mc bp-mc pet-mc itc-mc" role="dialog" aria-label="${it.name}" style="--rc:${rc}"><div class="lb-mc-h"><b>${it.name}</b><small>${rn}</small>${X}</div>
       <div class="pet-hero itc-hero">${itemArt(it, 120)}</div>
       ${lvOk ? `<span class="plv-b">${L}</span>` : ''}${it.bonus ? `<p class="plv-st">+${Math.round(itBonus(it) * 100).toLocaleString('en-US')}% All Profit ${max || !can ? '' : `<em>+${dg < 1 ? dg.toFixed(1) : Math.round(dg)}%</em>`}</p>` : '<p class="plv-st">Looks only</p>'}
       ${it.perk ? `<p class="plv-pk">${esc(it.perk)}</p>` : ''}${it.bonus && !isBest && best ? `<p class="itc-note"><span class="itc-bestc"><span class="itc-bi">${itemArt(best, 30)}</span><span><b>${esc(best.name)}</b> (+${Math.round(itBonus(best) * 100).toLocaleString('en-US')}%) gives this slot's bonus</span></span></p>` : ''}
-      ${lvOk ? `<div class="pf-lab">Style Tokens to level up</div><div class="pf-bar"><i style="width:${max ? 100 : Math.min(100, tk / cost * 100)}%"></i><span>${max ? 'MAX' : fmtN(Math.min(tk, cost)) + '/' + fmtN(cost)}</span></div>
-      <div class="pf-have">${TK_IC(24)}<b>${fmtN(tk)}</b></div>` : ''}
-      <div class="itc-btns ${lvOk && !max ? 'two' : ''}">${lvOk && !max ? `<button class="itc-up ${can ? '' : 'off'}" data-itlvup="${it.id}" aria-label="Level up">${UP_ARROW}</button>` : ''}${btn}</div></div></div>`; }
+      ${lvOk ? `<div class="pf-lab">Style Tokens to level up</div><div class="pf-bar" id="itBar"><i style="width:${max ? 100 : fed / cost * 100}%"></i><span>${max ? 'MAX' : fmtN(fed) + '/' + fmtN(cost)}</span></div>
+      ${max ? '' : `<div class="pf-have">${TK_IC(24)}<b id="itHave">${fmtN(tk)}</b></div>`}` : ''}
+      <div class="itc-btns ${lvOk && !max ? 'two' : ''}">${lvOk && !max ? (can ? `<button class="itc-up" data-itlvup="${it.id}" aria-label="Level up">${UP_ARROW}</button>` : `<button class="itc-up itc-feed" data-itfeed="${it.id}" aria-label="Hold to add Style Tokens"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.6" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M12 6.6 l1.6 3.4 3.7.4 -2.8 2.4 .9 3.6 -3.4-1.9 -3.4 1.9 .9-3.6 -2.8-2.4 3.7-.4z" fill="#fff"/></svg></button>`) : ''}${btn}</div></div></div>`; }
   if (styleModal.startsWith('bp:')) { const it = itemById(styleModal.slice(3)); if (!it || !bpHas(it.id)) { styleModal = null; return ''; }
     const [rn, rc] = rarity(it), need = bpNeed(it), [nn, nc] = RARITY[need], parts = bpParts(it), rdy = bpReady(it);
     const CK = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.5 5.5L20.5 6" stroke="#fff" stroke-width="7"/><path d="M4 12.5l5.5 5.5L20.5 6" stroke="#2BB673" stroke-width="3.6"/></svg>';
@@ -9957,13 +9959,33 @@ let bpBusy = false;
 // Build 362: level an outfit with Style Tokens (the server checks and spends the tokens when boxes are on the server)
 let itLvBusy = false;
 const UP_ARROW = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>';   // Build 362: the Career button's arrow
+const itFed = it => (S && S.ifed && S.ifed[it.id]) || 0;
+// hold the token button: the bar fills a step at a time (about 20 presses a level), and the tokens go to the server in one go when you let go or the bar fills
+let itHold = null;
+function itFeedStep(it) { const st = sboxState(), L = itLv(it), cost = itLvCost(it), fed = itFed(it); if (L >= IT_LV_MAX || fed >= cost) return false;
+  const g = Math.min(Math.max(1, Math.ceil(cost / 20)), cost - fed, st.tokens || 0);
+  if (g <= 0) { itFeedStop(); sfx('denied'); toast('Not enough Style Tokens. Duplicates from boxes give tokens'); return false; }
+  st.tokens -= g; S.ifed = Object.assign({}, S.ifed, { [it.id]: fed + g }); if (itHold) itHold.n += g; sfx('tap');
+  const now = fed + g, bar = $('itBar'), hv = $('itHave');
+  if (bar) { bar.firstElementChild.style.width = (now / cost * 100) + '%'; bar.lastElementChild.textContent = fmtN(now) + '/' + fmtN(cost); bar.classList.remove('bump'); void bar.offsetWidth; bar.classList.add('bump'); }
+  if (hv) hv.textContent = fmtN(st.tokens);
+  if (now >= cost) { itFeedStop(); return false; } return true; }
+function itFeedStop() { if (!itHold) return; clearTimeout(itHold.t); const h = itHold; itHold = null; save();
+  if (h.n > 0 && SRV_BOX) lbCall('item_feed', { item: h.it.id, rar: h.it.rar, amount: h.n }).then(r => { if (!r.ok) { toast(lbNet(r) ? BOX_OFFLINE : lbErr(r)); sboxSync && sboxSync(); return; }
+    sboxState().tokens = r.data.tokens; S.ifed = Object.assign({}, S.ifed, { [h.it.id]: r.data.fed }); save(); if (styleModal === 'it:' + h.it.id) openTab('style'); });
+  else if (styleModal === 'it:' + h.it.id) openTab('style'); }
+document.addEventListener('pointerdown', e => { const f = e.target.closest && e.target.closest('[data-itfeed]'); if (!f) return; e.preventDefault(); itFeedStop();
+  const it = itemById(f.dataset.itfeed); if (!it) return; itHold = { it, n: 0, t: 0 }; if (!itFeedStep(it)) return; let d = 280;
+  const step = () => { if (!itHold) return; if (!itFeedStep(it)) return; d = Math.max(33, d * 0.76); itHold.t = setTimeout(step, d); };
+  itHold.t = setTimeout(step, d); });
+document.addEventListener('pointerleave', e => { if (itHold && e.target.closest && e.target.closest('[data-itfeed]')) itFeedStop(); }, true);
+['pointerup', 'pointercancel', 'blur'].forEach(ev => window.addEventListener(ev, () => itFeedStop()));
 async function itLvUp(it) { if (itLvBusy || !S.owned[it.id] || !it.bonus) return; const L = itLv(it), cost = itLvCost(it), st = sboxState();
-  if (L >= IT_LV_MAX) return; if ((st.tokens || 0) < cost) { sfx('denied'); toast('Not enough Style Tokens. Duplicates from boxes give tokens'); return; }
+  if (L >= IT_LV_MAX) return; if (itFed(it) < cost) { sfx('denied'); return; }
   itLvBusy = true;
   try { let lv = L + 1;
     if (SRV_BOX) { const r = await lbCall('item_level_up', { item: it.id, rar: it.rar }); if (!r.ok) { sfx('denied'); toast(lbNet(r) ? BOX_OFFLINE : lbErr(r)); return; } lv = r.data.lv; st.tokens = r.data.tokens; }
-    else st.tokens -= cost;
-    S.ilv = Object.assign({}, S.ilv, { [it.id]: lv }); bumpRev(); sfx('bling'); toast(`${it.name} reached Lv ${lv}`); track('item/level/' + it.rar); save(); render(); openTab('style');
+    S.ilv = Object.assign({}, S.ilv, { [it.id]: lv }); S.ifed = Object.assign({}, S.ifed, { [it.id]: 0 }); bumpRev(); sfx('bling'); toast(`${it.name} reached Lv ${lv}`); track('item/level/' + it.rar); save(); render(); openTab('style');
   } finally { itLvBusy = false; } }
 async function bpBuild(it) {
   if (bpBusy || !bpHas(it.id) || !bpReady(it)) return; bpBusy = true;
@@ -9976,7 +9998,8 @@ async function bpBuild(it) {
 function sboxMine() { if (!SRV_BOX) return Promise.resolve();
   return lbCall('sbox_mine').then(r => { if (!r.ok || !r.data) return; const add = (r.data.bp || []).filter(id => itemById(id) && !S.owned[id] && !(S.bp || {})[id]);
     if (add.length) { S.bp = Object.assign({}, S.bp, ...add.map(id => ({ [id]: true }))); save(); render(); }
-    if (r.data.lv && typeof r.data.lv === 'object') { const lv = Object.assign({}, S.ilv); let ch = 0; Object.entries(r.data.lv).forEach(([k, v]) => { if (itemById(k) && v > (lv[k] || 1)) { lv[k] = v; ch = 1; } }); if (ch) { S.ilv = lv; save(); render(); } } }); }
+    if (r.data.lv && typeof r.data.lv === 'object') { const lv = Object.assign({}, S.ilv); let ch = 0; Object.entries(r.data.lv).forEach(([k, v]) => { if (itemById(k) && v > (lv[k] || 1)) { lv[k] = v; ch = 1; } }); if (ch) { S.ilv = lv; save(); render(); } }
+    if (r.data.fed && typeof r.data.fed === 'object') S.ifed = Object.assign({}, r.data.fed); }); }
 function sboxOpen(kind, n) {
   const st = sboxState(), out = [];
   for (let b = 0; b < n; b++) {
