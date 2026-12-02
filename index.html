@@ -3123,6 +3123,20 @@ html .pet-mc .pslotb b { font-size: 13px; } html .pet-mc .pslotb small { font-si
 html .pet-mc .cta.pet-hatch { width: 100%; font-size: 17px; margin-top: 8px; }
 html .pet-mc .pf-have { font-size: 15px; margin: 5px 0 3px; } html .pet-mc .pet-txt { font-size: 11.5px; }
 html .lb-modal .lb-mc.pet-mc { box-sizing: border-box; width: min(250px, 68vw); }
+/* Build 368: Eatventure-like card balance: bigger pet/item art, tighter stat spacing, red X like the game's other X buttons */
+html .pet-mc .lb-x { width: 36px; height: 32px; border-radius: 9px; background: #EC6351; color: #fff; box-shadow: 0 4px 0 #BC4C40; } html .pet-mc .lb-x svg { width: 15px; height: 15px; stroke: #fff; } html .pet-mc .lb-x svg * { stroke: #fff; }
+html .pet-mc .lb-x:active { transform: translateY(3px); box-shadow: 0 1px 0 #BC4C40; }
+html .pet-mc .lb-mc-h { margin-bottom: 0; }
+html .pet-mc .pet-hero { margin: 2px 0 4px; } html .pet-mc .pet-hero > svg, html .pet-mc .pet-hero > span > svg, html .pet-mc .pet-hero img, html .pet-mc .itc-hero svg { max-height: 108px; }
+html .pet-mc .plv-st { font-size: 16px; margin: 0 0 2px; } html .pet-mc .plv-st::after { width: 56px; height: 3px; margin: 5px auto 0; }
+html .pet-mc .plv-pk { margin: 4px 4px 2px; font-size: 12px; line-height: 1.3; } html .pet-mc .plv-pk small { margin-top: 1px; }
+html .pet-mc .pf-lab { margin-top: 8px; }
+html .pet-mc .plv-st { white-space: nowrap; font-size: 15px; letter-spacing: -.01em; } html .pet-mc .plv-st em { font-size: 14px; }
+/* Build 368: match Eatventure's card ratios 1:1 (X ~18% of the card width, tucked in the corner; level tab ~21%) */
+html .pet-mc .lb-mc-h { position: static; min-height: 48px; justify-content: center; } html .pet-mc .lb-mc-h b { font-size: 16px; padding: 0 50px; } html .pet-mc .lb-mc-h small { font-size: 14px; font-weight: 800; }
+html .pet-mc .lb-x { position: absolute; top: 7px; right: 7px; width: 46px; height: 38px; border-radius: 10px; box-shadow: 0 5px 0 #BC4C40; z-index: 3; } html .pet-mc .lb-x svg { width: 18px; height: 18px; }
+html .pet-mc .plv-b { min-width: 52px; height: 50px; padding: 0 10px; font-size: 28px; line-height: 50px; border-radius: 0 0 18px 0; }
+html .pet-mc .lb-mc-h b { font-size: 14px; padding: 0 44px; line-height: 1.15; }
 </style>
 </head>
 <body>
@@ -4731,7 +4745,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 367, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 368, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -8472,7 +8486,7 @@ function styleModalHtml() {
     const btn = on ? (it.slot === 'top' ? `<button class="itc-b wear" disabled>Wearing</button>` : `<button class="itc-b rm" data-itwear="${it.id}">Remove</button>`) : `<button class="itc-b wear" data-itwear="${it.id}">Wear</button>`;
     return `<div class="lb-modal" data-stymodalbg><div class="lb-mc bp-mc pet-mc itc-mc" role="dialog" aria-label="${it.name}" style="--rc:${rc}"><div class="lb-mc-h"><b>${it.name}</b><small>${rn}</small>${X}</div>
       <div class="pet-hero itc-hero">${itemArt(it, 120)}</div>
-      ${lvOk ? `<span class="plv-b">${L}</span>` : ''}${it.bonus ? `<p class="plv-st">+${Math.round(itBonus(it) * 100).toLocaleString('en-US')}% All Profit ${max ? '' : `<em>+${dg < 1 ? dg.toFixed(1) : Math.round(dg)}%</em>`}</p>` : '<p class="plv-st">Looks only</p>'}
+      ${lvOk ? `<span class="plv-b">${L}</span>` : ''}${it.bonus ? `<p class="plv-st">+${Math.round(itBonus(it) * 100).toLocaleString('en-US')}% All Profit ${max || !can ? '' : `<em>+${dg < 1 ? dg.toFixed(1) : Math.round(dg)}%</em>`}</p>` : '<p class="plv-st">Looks only</p>'}
       ${it.perk ? `<p class="plv-pk">${esc(it.perk)}</p>` : ''}${it.bonus && !isBest && best ? `<p class="itc-note"><span class="itc-bestc"><span class="itc-bi">${itemArt(best, 30)}</span><span><b>${esc(best.name)}</b> (+${Math.round(itBonus(best) * 100).toLocaleString('en-US')}%) gives this slot's bonus</span></span></p>` : ''}
       ${lvOk ? `<div class="pf-lab">Style Tokens to level up</div><div class="pf-bar"><i style="width:${max ? 100 : Math.min(100, tk / cost * 100)}%"></i><span>${max ? 'MAX' : fmtN(Math.min(tk, cost)) + '/' + fmtN(cost)}</span></div>
       <div class="pf-have">${TK_IC(24)}<b>${fmtN(tk)}</b></div>` : ''}
@@ -11783,7 +11797,7 @@ function petModalHtml() {
     const lvOk = petLvOk(q.r) && kind === 'pet', L = petLv(q.k), max = L >= PET_LV_MAX, c = max ? 0 : petLvCost(q.r, L), fed = Math.min(p.lvFed[q.k] || 0, c), full = !max && fed >= c;
     const dg = max ? 0 : (petPct(q, L + 1) - petPct(q, L)) * 100, gain = max ? '' : `<em>+${dg < 1 ? dg.toFixed(1) : Math.round(dg)}%</em>`;
     const bj = q.sp === 'bassjr', bn = ((S.dex && S.dex.ba) || 0) % BASS_LV_EVERY;
-    const lvUi = `<p class="plv-st">${petPctTxt(petPct(q, L))} All Profit ${lvOk || (bj && !max) ? gain : ''}</p><p class="plv-pk">${petPerkTxt(q)}<small>Pet 2 perk</small></p>` + (bj ? `<div class="pf-lab">Drop albums with him to level up</div><div class="pf-bar"><i style="width:${max ? 100 : bn / BASS_LV_EVERY * 100}%"></i><span>${max ? 'MAX' : bn + '/' + BASS_LV_EVERY + ' albums'}</span></div><div class="plv-gap"></div>` : '') + (!lvOk ? '' : `
+    const lvUi = `<p class="plv-st">${petPctTxt(petPct(q, L))} All Profit ${lvOk && full ? gain : ''}</p><p class="plv-pk">${petPerkTxt(q)}<small>Pet 2 perk</small></p>` + (bj ? `<div class="pf-lab">Drop albums with him to level up</div><div class="pf-bar"><i style="width:${max ? 100 : bn / BASS_LV_EVERY * 100}%"></i><span>${max ? 'MAX' : bn + '/' + BASS_LV_EVERY + ' albums'}</span></div><div class="plv-gap"></div>` : '') + (!lvOk ? '' : `
       <div class="pf-lab">Feed to level up</div><div class="pf-bar" id="pfBar"><i style="width:${max ? 100 : fed / c * 100}%"></i><span>${max ? 'MAX' : fed.toLocaleString('en-US') + '/' + c.toLocaleString('en-US')}</span></div>
       ${max ? '' : `<div class="pf-have">${petFoodImg(26, 'inl')}<b id="pfHave">${fmtN(p.food)}</b></div>`}`);
     const lvBtn = !lvOk || max ? '' : full ? `<button class="pf-feed plv-upb" data-petlvup="${q.k}" aria-label="Level up">${UP_ARROW}</button>`
