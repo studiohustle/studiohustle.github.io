@@ -3047,6 +3047,21 @@ html .pet-mc .pslots .pslotb:active, html .pet-mc .pslots .pf-feed:active { tran
 .pet-act { background: #2A2454; border-top: 4px solid #120F2A; }
 .pcard .psb.pcq { bottom: 32px; }
 .pet-act { justify-content: center; } .pet-act .pact.merge { flex: 0 0 62%; }
+/* Build 362: outfit card */
+.itc-hero { display: grid; place-items: center; min-height: 130px; }
+.itc-note { font-size: 12px; }
+.itc-btns { align-self: stretch; display: flex; justify-content: center; margin: 6px 0 7px; }
+.itc-b { width: 70%; height: 60px; border: 0; border-radius: 14px; color: #fff; font: 400 22px var(--display); }
+.itc-b.wear { background: #4FA8F5; box-shadow: 0 7px 0 #2F7FC8; } .itc-b.rm { background: #EC6351; box-shadow: 0 7px 0 #BC4C40; }
+.itc-b:disabled { background: #B9B4CC; box-shadow: 0 7px 0 #9893AE; }
+.itc-b:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 3px 0 rgba(0,0,0,.25); }
+.item .ilv { position: absolute; top: 0; left: 0; z-index: 2; min-width: 22px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 10px 0 10px 0; background: var(--rc, #8C86A6); color: #fff; font: 400 12px/20px var(--display); text-align: center; }
+.item .ilv ~ .eq { left: auto; right: 4px; }
+.itc-btns.two { display: grid; grid-template-columns: 74px 1fr; gap: 10px; } .itc-btns.two .itc-b { width: auto; }
+.itc-up { height: 60px; border: 0; border-radius: 14px; background: #4FA8F5; box-shadow: 0 7px 0 #2F7FC8; display: grid; place-items: center; }
+.itc-up.off { background: #B9B4CC; box-shadow: 0 7px 0 #9893AE; } .itc-up:active:not(.off) { transform: translateY(4px); box-shadow: 0 3px 0 rgba(0,0,0,.25); }
+.item:has(.ilv) > .eq { left: 27px; }
+.item:has(.ilv) > .eq { left: 27px; top: 1px; width: 20px; height: 20px; padding: 0; font-size: 0; display: grid; place-items: center; } .item:has(.ilv) > .eq::before { content: '\2713'; font-size: 12px; font-weight: 900; color: #fff; }
 </style>
 </head>
 <body>
@@ -4539,7 +4554,7 @@ const capText = () => { const h = vaultFx('cap'); return h === 1 ? '1 hour' : h 
 const SLOTS = [['top', 'Tops'], ['hat', 'Hats'], ['neck', 'Necklaces'], ['face', 'Glasses']];
 // rar: rarity (common, rare, epic, legendary, mythic) is separate from the source. album: reward for dropping that album. gems: bought in the shop.
 // bonus: added to your wardrobe bonus while owned (the best item in each slot counts, whatever you wear)
-const GEAR_RAR = { common: 3, rare: 9, epic: 27, legendary: 81, ultimate: 243, mythic: 365 };   // Build 276: Mythic = 1.5x Ultimate (the label chase, above every event set)   // % on a top (weight 1), x3 a tier, level 1 (Build 159)
+const GEAR_RAR = { common: 3, rare: 9, epic: 27, legendary: 81, ultimate: 243, mythic: 729 };   // Build 362: Mythic = 3x Ultimate, like Eatventure   // Build 276: Mythic = 1.5x Ultimate (the label chase, above every event set)   // % on a top (weight 1), x3 a tier, level 1 (Build 159)
 const GEAR_PRICE_TOP = { rare: 200, epic: 900, legendary: 4000, ultimate: 14000, mythic: 21000 };   // gems for a top; other slots pay their weight. Ultimate is the top tier sold in v1; Mythic is kept for a future merge/level system
 const GEAR_SLOT_W = { top: 1, hat: 0.75, neck: 0.6, face: 0.5 };
 const ITEMS = (() => { const list = [
@@ -4655,7 +4670,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 361, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 362, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -5536,7 +5551,7 @@ const goalScaleBase = a => Math.round((2 - 0.64 * Math.pow(0.6, Math.max(0, a)))
 // (outfits, Vault, label, Hype and the Golden Mic still make you faster)
 let PRICE_FAME = 1;
 const PRICE_FAME_FROM = 10, PRICE_GEAR = 3;   // 3 = a typical wardrobe's share of All Profit, so Fame's gain is cancelled for an average outfit
-const PRICE_RAMP = a => a <= 40 ? 1 + 0.8 * Math.max(0, (a - 20) / 20) : 1.8 + 2.4 * Math.min(1, (a - 40) / 200);   // Build 335: x1.0 at album 20 up to x1.8 at album 40
+const PRICE_RAMP = a => a <= 40 ? 1 + 0.8 * Math.max(0, (a - 20) / 20) : 1.8 * Math.pow(34 / 1.8, Math.min(1, (a - 40) / 200));   // Build 362: x1.8 at album 40 rising to x34 at 240, tuned so a fully leveled account lands near 5 minute albums   // Build 335: x1.0 at album 20 up to x1.8 at album 40
 const goalScale = (a = S.albums || 0) => goalScaleBase(a) * PRICE_RAMP(a) * (PRICE_FAME && a > PRICE_FAME_FROM ? (PRICE_GEAR + fameBonusAt(a)) / (PRICE_GEAR + fameBonusAt(PRICE_FAME_FROM)) : 1);
 const goalOf = i => LOCATIONS[i].goal * goalScale() * (S && ev() === 'tour' ? 0.75 : 1);
 const nextExclusive = () => ITEMS.filter(i => i.album && i.album > (S.albums || 0)).sort((a, b) => a.album - b.album)[0];
@@ -5554,8 +5569,12 @@ function shuffleOutfit() {
 // Build 300: tour stop digits as shapes, so they sit dead-center in the bubble on every phone
 const TOUR_DIG = {"0":[602,728,"M302 728Q217 728 148 682Q79 636 40 554Q0 471 0 363Q0 254 39 172Q78 91 146 46Q214 0 300 0Q387 0 455 46Q523 91 562 173Q602 255 602 364Q602 473 562 555Q523 637 456 682Q388 728 302 728ZM301 589Q345 589 377 564Q409 538 426 488Q444 437 444 364Q444 290 426 240Q409 190 377 164Q345 139 300 139Q257 139 224 164Q192 189 175 239Q158 289 158 363Q158 437 175 487Q192 537 224 563Q257 589 301 589Z"],"1":[292,706,"M136 706V133H0V0H292V706Z"],"2":[509,717,"M1 717V629L272 349Q297 324 312 303Q327 282 334 264Q341 245 341 226Q341 185 314 162Q288 138 245 138Q203 138 170 160Q136 183 105 234L0 143Q42 72 107 36Q172 0 256 0Q329 0 382 27Q436 54 466 104Q495 154 495 221Q495 263 484 298Q473 334 448 368Q424 403 383 444L243 583H509V717Z"],"3":[512,717,"M237 717Q164 717 103 692Q42 666 0 618L101 517Q120 545 156 562Q193 580 234 580Q271 580 298 567Q325 554 340 530Q356 506 356 473Q356 440 340 416Q325 393 296 380Q266 367 225 367Q206 367 186 370Q165 372 151 377V290L285 133H44V0H499V87L337 272Q381 275 418 296Q461 322 486 368Q512 415 512 479Q512 549 478 603Q443 657 382 687Q320 717 237 717Z"],"4":[566,706,"M0 461 232 0H403L189 416H333V269H487V416H566V549H487V706H333V549H0Z"],"5":[519,717,"M242 717Q169 717 106 692Q42 666 0 618L102 517Q121 545 158 562Q194 580 237 580Q275 580 303 566Q331 553 347 528Q363 502 363 468Q363 433 347 408Q331 383 302 370Q274 356 238 356Q202 356 172 366Q142 375 117 394L49 331L83 0H480V133H210L196 254Q208 250 220 247Q245 241 279 241Q357 241 410 273Q464 305 492 358Q519 411 519 475Q519 545 484 600Q450 655 388 686Q326 717 242 717Z"],"6":[524,717,"M262 717Q188 717 128 684Q69 651 34 596Q0 540 0 471Q0 381 63 289L262 0H439L270 236Q279 235 289 235Q355 235 408 266Q460 296 492 348Q524 401 524 469Q524 538 489 594Q454 651 395 684Q336 717 262 717ZM262 580Q293 580 318 565Q343 550 357 524Q371 498 371 466Q371 433 357 408Q343 382 318 368Q293 353 262 353Q230 353 206 368Q181 382 167 408Q153 433 153 466Q153 498 167 524Q181 550 206 565Q230 580 262 580Z"],"7":[487,706,"M94 706 317 133H0V0H487V88L256 706Z"],"8":[504,729,"M252 729Q176 729 120 702Q63 675 32 628Q0 581 0 521Q0 471 20 431Q39 391 75 364Q91 351 110 343Q97 335 86 325Q58 301 43 266Q28 231 28 193Q28 137 56 94Q85 50 136 25Q187 0 252 0Q318 0 368 25Q419 50 448 94Q476 137 476 193Q476 231 462 266Q447 301 419 325Q408 335 395 343Q414 351 431 364Q466 391 485 431Q504 471 504 521Q504 581 473 628Q442 675 386 702Q329 729 252 729ZM252 595Q282 595 305 582Q328 570 342 548Q355 526 355 499Q355 471 342 450Q328 428 305 416Q282 403 252 403Q222 403 199 416Q176 428 163 450Q150 471 150 499Q150 526 163 548Q176 570 199 582Q222 595 252 595ZM252 289Q287 289 310 266Q332 244 332 210Q332 175 310 152Q287 130 252 130Q218 130 195 152Q172 174 172 209Q172 243 195 266Q218 289 252 289Z"],"9":[523,717,"M84 717 254 480Q245 481 234 481Q170 481 116 450Q63 420 32 368Q0 315 0 248Q0 178 35 122Q70 66 129 33Q188 0 262 0Q336 0 395 32Q454 65 488 120Q523 176 523 246Q523 336 461 427L262 717ZM262 364Q293 364 318 349Q343 334 357 308Q371 283 371 251Q371 218 357 192Q343 166 318 152Q293 137 262 137Q230 137 206 152Q181 166 166 192Q152 218 152 251Q152 283 166 308Q181 334 206 349Q231 364 262 364Z"]};
 const tourNum = n => String(n).split('').map(c => { const [w, h, d] = TOUR_DIG[c]; return `<svg class="tdig" viewBox="0 0 ${w} ${h}" width="${w / 1000}em" height="${h / 1000}em" aria-hidden="true"><path d="${d}" fill="currentColor"/></svg>`; }).join('');
-const bestInSlot = sl => ITEMS.filter(i => i.slot === sl && S.owned && S.owned[i.id]).sort((a, b) => b.bonus - a.bonus)[0];
-const gearMult = () => 1 + SLOTS.reduce((a, [sl]) => { const it = bestInSlot(sl); return a + (it ? it.bonus : 0); }, 0);
+const IT_LV_MAX = 50, IT_LV_BASE = { common: 1, rare: 2, epic: 5, legendary: 10, ultimate: 15, mythic: 20 };
+const itLv = it => (it && it.bonus && S && S.ilv && S.ilv[it.id]) ? Math.min(IT_LV_MAX, Math.max(1, S.ilv[it.id])) : 1;
+const itBonus = (it, L = itLv(it)) => it && it.bonus ? it.bonus * Math.pow(1.05, L - 1) : 0;
+const itLvCost = (it, L = itLv(it)) => Math.round((IT_LV_BASE[it.rar] || 1) * (1 + (L - 1) / 3));
+const bestInSlot = sl => ITEMS.filter(i => i.slot === sl && S.owned && S.owned[i.id]).sort((a, b) => itBonus(b) - itBonus(a))[0];
+const gearMult = () => 1 + SLOTS.reduce((a, [sl]) => { const it = bestInSlot(sl); return a + itBonus(it); }, 0);
 const wearingUlt = () => SLOTS.some(([sl]) => { const it = itemById(S.equip && S.equip[sl]); return it && it.rar === 'ultimate'; });
 const wearingMythic = () => SLOTS.some(([sl]) => { const it = itemById(S.equip && S.equip[sl]); return topTier(it); });
 const micBought = () => perkOn('goldenMic');   // the Golden Mic is paid-only; older saves that already hold the 2x keep it
@@ -7484,9 +7503,12 @@ $('scrim').addEventListener('click', e => {
   const stb = e.target.closest('[data-stab]');
   if (stb) { styleSlot = stb.dataset.stab; return openTab('style'); }
   if (e.target.closest('[data-outfit-shuffle]')) { shuffleOutfit(); sfx('pop'); return openTab('style'); }
+  const iu = e.target.closest('[data-itlvup]'); if (iu) { const it = itemById(iu.dataset.itlvup); return it && itLvUp(it); }
+  const iw = e.target.closest('[data-itwear]');
+  if (iw) { const it = itemById(iw.dataset.itwear); if (it && S.owned[it.id]) { if (S.equip[it.slot] === it.id) { if (it.slot !== 'top') S.equip[it.slot] = null; } else S.equip[it.slot] = it.id; applyLook(); save(); render(); sfx('tap'); } styleModal = null; return openTab('style'); }
   const itb = e.target.closest('[data-item]');
   if (itb) { const it = itemById(itb.dataset.item); if (!it) return;
-    if (S.owned[it.id]) { if (S.equip[it.slot] === it.id) { if (it.slot !== 'top') S.equip[it.slot] = null; } else S.equip[it.slot] = it.id; applyLook(); save(); render(); sfx('tap'); return openTab('style'); }
+    if (S.owned[it.id]) { sfx('tap'); styleModal = 'it:' + it.id; return openTab('style'); }
     if (bpHas(it.id)) { sfx('tap'); styleModal = 'bp:' + it.id; bpInfo = false; bpPeek = null; return openTab('style'); }
     if (it.album) { sfx('denied'); toast(`Unlocks when you drop album ${it.album}`); return; }
     if (it.cm) { sfx('denied'); toast('Commons come from Style Boxes'); return; }
@@ -8364,7 +8386,7 @@ function styleCard(it, still) {
         const tier = topTier(it) ? tierCls(it) : ['epic', 'legendary', 'signature'].includes(it.rar) ? it.rar : '', best = own && it.bonus && bestInSlot(it.slot) === it;
         return `<${still ? 'div' : 'button'} class="item ${own ? 'own' : 'locked'} ${bp ? 'bp' : ''} ${rdy ? 'rdy' : ''} ${tier} ${it.album ? 'album' : ''}" ${still ? '' : `data-item="${it.id}"`} style="--rc:${rc}" aria-label="${it.name}${own ? (on ? ', wearing' : '') : bp ? (rdy ? ', blueprint, ready to build' : ', blueprint, ' + bpLine(it)) : it.album ? ', unlocks with album ' + it.album : ', ' + it.gems + ' gems'}">
           ${on ? '<span class="eq">Wearing</span>' : ''}${rdy && !still ? '<span class="bpdot"></span>' : ''}${best ? '<span class="bestb" title="This item gives your bonus for this slot">Bonus</span>' : ''}<span class="art ${own ? 'glow' : ''}">${own && tier ? '<i class="spk" style="left:14%;top:12%"></i><i class="spk" style="left:78%;top:30%;animation-delay:-1.2s;--k:.7"></i>' : ''}${itemArt(it, 78)}</span>
-          <span class="nm">${it.name}${it.bonus ? ` <em>+${Math.round(it.bonus * 100)}%</em>` : ''}${it.perk ? `<em class="perk">${it.perk}</em>` : ''}</span>
+          ${own && it.bonus ? `<span class="ilv">${itLv(it)}</span>` : ''}<span class="nm">${it.name}${it.bonus ? ` <em>+${Math.round((own ? itBonus(it) : it.bonus) * 100).toLocaleString('en-US')}%</em>` : ''}${it.perk ? `<em class="perk">${it.perk}</em>` : ''}</span>
           <span class="bar" style="background:${own ? rc : bp ? '#fff' : '#8C86A6'}">${bar}</span></${still ? 'div' : 'button'}>`;
 }
 let bpInfo = false, bpPeek = null;
@@ -8382,6 +8404,18 @@ function styleModalHtml() {
   if (!styleModal) return '';
   if (styleModal.startsWith('pet')) return petModalHtml();
   const X = `<button class="lb-x" data-stymx aria-label="Close">${LB_X}</button>`;
+  if (styleModal.startsWith('it:')) { const it = itemById(styleModal.slice(3)); if (!it || !S.owned[it.id]) { styleModal = null; return ''; }
+    const [rn, rc] = rarity(it), on = S.equip[it.slot] === it.id, best = bestInSlot(it.slot), isBest = best && best.id === it.id;
+    const L = itLv(it), lvOk = !!it.bonus, max = L >= IT_LV_MAX, cost = lvOk && !max ? itLvCost(it) : 0, tk = sboxState().tokens || 0, can = lvOk && !max && tk >= cost;
+    const dg = lvOk && !max ? (itBonus(it, L + 1) - itBonus(it, L)) * 100 : 0;
+    const btn = on ? (it.slot === 'top' ? `<button class="itc-b wear" disabled>Wearing</button>` : `<button class="itc-b rm" data-itwear="${it.id}">Remove</button>`) : `<button class="itc-b wear" data-itwear="${it.id}">Wear</button>`;
+    return `<div class="lb-modal" data-stymodalbg><div class="lb-mc bp-mc pet-mc itc-mc" role="dialog" aria-label="${it.name}" style="--rc:${rc}"><div class="lb-mc-h"><b>${it.name}</b><small>${rn}</small>${X}</div>
+      <div class="pet-hero itc-hero">${itemArt(it, 120)}</div>
+      ${lvOk ? `<span class="plv-b">${L}</span>` : ''}${it.bonus ? `<p class="plv-st">+${Math.round(itBonus(it) * 100).toLocaleString('en-US')}% All Profit ${max ? '' : `<em>+${dg < 1 ? dg.toFixed(1) : Math.round(dg)}%</em>`}</p>` : '<p class="plv-st">Looks only</p>'}
+      ${it.perk ? `<p class="plv-pk">${esc(it.perk)}</p>` : ''}${it.bonus && !isBest ? `<p class="plv-pk itc-note">Your best ${it.slot === 'top' ? 'top' : 'item'} in this slot already gives the bonus</p>` : ''}
+      ${lvOk ? `<div class="pf-lab">Style Tokens to level up</div><div class="pf-bar"><i style="width:${max ? 100 : Math.min(100, tk / cost * 100)}%"></i><span>${max ? 'MAX' : fmtN(Math.min(tk, cost)) + '/' + fmtN(cost)}</span></div>
+      <div class="pf-have">${TK_IC(24)}<b>${fmtN(tk)}</b></div>` : ''}
+      <div class="itc-btns ${lvOk && !max ? 'two' : ''}">${lvOk && !max ? `<button class="itc-up ${can ? '' : 'off'}" data-itlvup="${it.id}" aria-label="Level up"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7.5 8.5H15v8.5H9V12H4.5z" fill="#fff" stroke="#14122A" stroke-width="1.6" stroke-linejoin="round"/></svg></button>` : ''}${btn}</div></div></div>`; }
   if (styleModal.startsWith('bp:')) { const it = itemById(styleModal.slice(3)); if (!it || !bpHas(it.id)) { styleModal = null; return ''; }
     const [rn, rc] = rarity(it), need = bpNeed(it), [nn, nc] = RARITY[need], parts = bpParts(it), rdy = bpReady(it);
     const CK = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.5 5.5L20.5 6" stroke="#fff" stroke-width="7"/><path d="M4 12.5l5.5 5.5L20.5 6" stroke="#2BB673" stroke-width="3.6"/></svg>';
@@ -9813,6 +9847,16 @@ async function sboxOpenSrv(kind, n, src) {
 }
 // Build 286: turn a blueprint into the real item
 let bpBusy = false;
+// Build 362: level an outfit with Style Tokens (the server checks and spends the tokens when boxes are on the server)
+let itLvBusy = false;
+async function itLvUp(it) { if (itLvBusy || !S.owned[it.id] || !it.bonus) return; const L = itLv(it), cost = itLvCost(it), st = sboxState();
+  if (L >= IT_LV_MAX) return; if ((st.tokens || 0) < cost) { sfx('denied'); toast('Not enough Style Tokens. Duplicates from boxes give tokens'); return; }
+  itLvBusy = true;
+  try { let lv = L + 1;
+    if (SRV_BOX) { const r = await lbCall('item_level_up', { item: it.id, rar: it.rar }); if (!r.ok) { sfx('denied'); toast(lbNet(r) ? BOX_OFFLINE : lbErr(r)); return; } lv = r.data.lv; st.tokens = r.data.tokens; }
+    else st.tokens -= cost;
+    S.ilv = Object.assign({}, S.ilv, { [it.id]: lv }); bumpRev(); sfx('bling'); toast(`${it.name} reached Lv ${lv}`); track('item/level/' + it.rar); save(); render(); openTab('style');
+  } finally { itLvBusy = false; } }
 async function bpBuild(it) {
   if (bpBusy || !bpHas(it.id) || !bpReady(it)) return; bpBusy = true;
   try {
@@ -9823,7 +9867,8 @@ async function bpBuild(it) {
 // blueprints follow the account: anything the server holds as a blueprint that this save doesn't have yet
 function sboxMine() { if (!SRV_BOX) return Promise.resolve();
   return lbCall('sbox_mine').then(r => { if (!r.ok || !r.data) return; const add = (r.data.bp || []).filter(id => itemById(id) && !S.owned[id] && !(S.bp || {})[id]);
-    if (add.length) { S.bp = Object.assign({}, S.bp, ...add.map(id => ({ [id]: true }))); save(); render(); } }); }
+    if (add.length) { S.bp = Object.assign({}, S.bp, ...add.map(id => ({ [id]: true }))); save(); render(); }
+    if (r.data.lv && typeof r.data.lv === 'object') { const lv = Object.assign({}, S.ilv); let ch = 0; Object.entries(r.data.lv).forEach(([k, v]) => { if (itemById(k) && v > (lv[k] || 1)) { lv[k] = v; ch = 1; } }); if (ch) { S.ilv = lv; save(); render(); } } }); }
 function sboxOpen(kind, n) {
   const st = sboxState(), out = [];
   for (let b = 0; b < n; b++) {
@@ -11319,7 +11364,7 @@ const EV_ART2 = {
 // animal's perk instead, stronger with rarity. Eggs hatch a random animal of the egg's rarity for Pet Food. 5 eggs or 3 of the same pet
 // make one of the next rarity. Eggs and Pet Food come from the Pet Box and, now and then, from Style Boxes. All of it lives in S.pet.
 const PET_RAR = ['common', 'rare', 'epic', 'legendary', 'ultimate', 'mythic'];
-const PET_PCT = { common: 0.03, rare: 0.09, epic: 0.27, legendary: 0.81, ultimate: 2.43, mythic: 3.65 };
+const PET_PCT = { common: 0.06, rare: 0.18, epic: 0.54, legendary: 1.62, ultimate: 4.86, mythic: 7.29 };   // Build 362: Eatventure's pet numbers
 // Build 359: pet levels, like Eatventure. Feed Pet Food to raise a pet to Lv 50; each level multiplies its All Profit by 1.05 (x10.9 at Lv 50).
 // Food per level starts at the base and grows by a third of it each level (Ultimate: 103 at Lv 1, about 790 at Lv 21, about 45,000 food from 1 to 50)
 const PET_LV_MAX = 50, PET_LV_X = 1.05, PET_LV_BASE = { common: 4, rare: 10, epic: 20, legendary: 45, ultimate: 103 };
@@ -11374,7 +11419,7 @@ const BASS_LV_EVERY = 2, bassLv = () => Math.min(PET_LV_MAX, 1 + Math.floor(((S 
 const petLv = k => { const p = S && S.pet, q = petParse(k); if (q && q.sp === 'bassjr') return bassLv(); return q && petLvOk(q.r) ? Math.min(PET_LV_MAX, Math.max(1, (p && p.lv && p.lv[k]) || 1)) : 1; };
 const petPct = (q, L = petLv(q.k)) => PET_PCT[q.r] * Math.pow(PET_LV_X, L - 1);
 const petPctTxt = x => '+' + Math.round(x * 100).toLocaleString('en-US') + '%';
-const petIncome = () => { const q = S && S.pet && petEq(0); return q ? petPct(q) : 0; };
+const petIncome = () => { if (!S || !S.pet) return 0; return [0, 1].reduce((a, i) => { const q = petEq(i); return a + (q ? petPct(q) : 0); }, 0); };   // Build 362: both pets add their All Profit; Pet 2 also gives its perk
 const petPerk = t => { const q = S && S.pet && petEq(1); return q && PET_SP[q.sp].perk === t ? PET_PERKS[t].fx[PET_RAR.indexOf(q.r)] : 0; };
 const petName = q => `${RARITY[q.r][0]} ${PET_SP[q.sp].name}`;
 const petPerkTxt = q => { const P = PET_PERKS[PET_SP[q.sp].perk], r = PET_RAR.indexOf(q.r); return P.txt(P.fx[r], r); };
