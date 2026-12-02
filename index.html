@@ -3062,6 +3062,10 @@ html .pet-mc .pslots .pslotb:active, html .pet-mc .pslots .pf-feed:active { tran
 .itc-up.off { background: #B9B4CC; box-shadow: 0 7px 0 #9893AE; } .itc-up:active:not(.off) { transform: translateY(4px); box-shadow: 0 3px 0 rgba(0,0,0,.25); }
 .item:has(.ilv) > .eq { left: 27px; }
 .item:has(.ilv) > .eq { left: 27px; top: 1px; width: 20px; height: 20px; padding: 0; font-size: 0; display: grid; place-items: center; } .item:has(.ilv) > .eq::before { content: '\2713'; font-size: 12px; font-weight: 900; color: #fff; }
+/* Build 362: level-up arrows match the Career button (blue, dark arrow) */
+.itc-up, html .pet-mc .pslots .pf-feed.plv-upb { background: #6CBCF8; border-radius: 8px; box-shadow: inset 0 0 0 1.5px rgba(40,100,165,.35), 0 7px 0 #4F95D2; animation: none; }
+.itc-up.off { background: #C9C5DA; box-shadow: inset 0 0 0 1.5px rgba(70,62,110,.18), 0 7px 0 #9E97B8; }
+.itc-up svg, .plv-upb svg { width: 30px; height: 30px; }
 </style>
 </head>
 <body>
@@ -8415,7 +8419,7 @@ function styleModalHtml() {
       ${it.perk ? `<p class="plv-pk">${esc(it.perk)}</p>` : ''}${it.bonus && !isBest ? `<p class="plv-pk itc-note">Your best ${it.slot === 'top' ? 'top' : 'item'} in this slot already gives the bonus</p>` : ''}
       ${lvOk ? `<div class="pf-lab">Style Tokens to level up</div><div class="pf-bar"><i style="width:${max ? 100 : Math.min(100, tk / cost * 100)}%"></i><span>${max ? 'MAX' : fmtN(Math.min(tk, cost)) + '/' + fmtN(cost)}</span></div>
       <div class="pf-have">${TK_IC(24)}<b>${fmtN(tk)}</b></div>` : ''}
-      <div class="itc-btns ${lvOk && !max ? 'two' : ''}">${lvOk && !max ? `<button class="itc-up ${can ? '' : 'off'}" data-itlvup="${it.id}" aria-label="Level up"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7.5 8.5H15v8.5H9V12H4.5z" fill="#fff" stroke="#14122A" stroke-width="1.6" stroke-linejoin="round"/></svg></button>` : ''}${btn}</div></div></div>`; }
+      <div class="itc-btns ${lvOk && !max ? 'two' : ''}">${lvOk && !max ? `<button class="itc-up ${can ? '' : 'off'}" data-itlvup="${it.id}" aria-label="Level up">${UP_ARROW}</button>` : ''}${btn}</div></div></div>`; }
   if (styleModal.startsWith('bp:')) { const it = itemById(styleModal.slice(3)); if (!it || !bpHas(it.id)) { styleModal = null; return ''; }
     const [rn, rc] = rarity(it), need = bpNeed(it), [nn, nc] = RARITY[need], parts = bpParts(it), rdy = bpReady(it);
     const CK = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.5 5.5L20.5 6" stroke="#fff" stroke-width="7"/><path d="M4 12.5l5.5 5.5L20.5 6" stroke="#2BB673" stroke-width="3.6"/></svg>';
@@ -9849,6 +9853,7 @@ async function sboxOpenSrv(kind, n, src) {
 let bpBusy = false;
 // Build 362: level an outfit with Style Tokens (the server checks and spends the tokens when boxes are on the server)
 let itLvBusy = false;
+const UP_ARROW = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#14122A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>';   // Build 362: the Career button's arrow
 async function itLvUp(it) { if (itLvBusy || !S.owned[it.id] || !it.bonus) return; const L = itLv(it), cost = itLvCost(it), st = sboxState();
   if (L >= IT_LV_MAX) return; if ((st.tokens || 0) < cost) { sfx('denied'); toast('Not enough Style Tokens. Duplicates from boxes give tokens'); return; }
   itLvBusy = true;
@@ -11724,7 +11729,7 @@ function petModalHtml() {
     const lvUi = `<p class="plv-st">${petPctTxt(petPct(q, L))} All Profit ${lvOk || (bj && !max) ? gain : ''}</p><p class="plv-pk">${petPerkTxt(q)}<small>Pet 2 perk</small></p>` + (bj ? `<div class="pf-lab">Drop albums with him to level up</div><div class="pf-bar"><i style="width:${max ? 100 : bn / BASS_LV_EVERY * 100}%"></i><span>${max ? 'MAX' : bn + '/' + BASS_LV_EVERY + ' albums'}</span></div><div class="plv-gap"></div>` : '') + (!lvOk ? '' : `
       <div class="pf-lab">Feed to level up</div><div class="pf-bar" id="pfBar"><i style="width:${max ? 100 : fed / c * 100}%"></i><span>${max ? 'MAX' : fed.toLocaleString('en-US') + '/' + c.toLocaleString('en-US')}</span></div>
       ${max ? '' : `<div class="pf-have">${petFoodImg(26, 'inl')}<b id="pfHave">${fmtN(p.food)}</b></div>`}`);
-    const lvBtn = !lvOk || max ? '' : full ? `<button class="pf-feed plv-upb" data-petlvup="${q.k}" aria-label="Level up"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7.5 8.5H15v8.5H9V12H4.5z" fill="#fff" stroke="#14122A" stroke-width="1.6" stroke-linejoin="round"/></svg></button>`
+    const lvBtn = !lvOk || max ? '' : full ? `<button class="pf-feed plv-upb" data-petlvup="${q.k}" aria-label="Level up">${UP_ARROW}</button>`
       : `<button class="pf-feed" data-petlvfeed="${q.k}" aria-label="Hold to feed">${petFoodImg(44)}</button>`;
     return wrap(rc, kind === 'petnew' ? 'You hatched a pet!' : PET_SP[q.sp].name, rn + (kind === 'petnew' ? ' ' + PET_SP[q.sp].name : '') + (p.have[q.k] > 1 ? ` · ×${p.have[q.k]}` : ''),
       `${petLvOk(q.r) || q.sp === 'bassjr' ? `<span class="plv-b">${L}</span>` : ''}<div class="pet-hero egg-hero ${kind === 'petnew' ? 'new' : ''}">${petArt(q.sp, 104)}<button class="pegg-i" data-pethelp aria-label="How pets work">i</button></div>${lvUi}<div class="pslots ${lvBtn ? 'three' : ''}">${lvBtn}${btn(0)}${btn(1)}</div>`); }
