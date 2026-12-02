@@ -3084,6 +3084,10 @@ html .sty-pane.petp .pet-act { padding-top: 8px; padding-bottom: max(8px, calc(e
 html .sty-pane.petp .pet-act .pact { padding: 0; height: 44px; font-size: 17px; }
 html .sty-pane.petp .pet-scroll { padding-top: 10px; }
 html .sty-pane.petp .pet-act { padding-top: 14px; padding-bottom: max(21px, env(safe-area-inset-bottom, 0px)); }
+.itc-note { margin: 2px 0 10px; text-align: center; }
+.itc-bestc { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border-radius: 12px; background: #F1EFF8; color: #5A5480; font: 700 12.5px/1.3 var(--body); text-align: left; } .itc-bestc b { color: #14122A; }
+.itc-bi { flex: none; width: 32px; height: 32px; border-radius: 8px; background: #fff; display: grid; place-items: center; overflow: hidden; } .itc-bi svg { width: 30px; height: 30px; }
+.itc-up svg, .plv-upb svg { filter: drop-shadow(0 1px 0 rgba(20,18,42,.25)); }
 </style>
 </head>
 <body>
@@ -4692,7 +4696,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 365, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 366, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -8434,7 +8438,7 @@ function styleModalHtml() {
     return `<div class="lb-modal" data-stymodalbg><div class="lb-mc bp-mc pet-mc itc-mc" role="dialog" aria-label="${it.name}" style="--rc:${rc}"><div class="lb-mc-h"><b>${it.name}</b><small>${rn}</small>${X}</div>
       <div class="pet-hero itc-hero">${itemArt(it, 120)}</div>
       ${lvOk ? `<span class="plv-b">${L}</span>` : ''}${it.bonus ? `<p class="plv-st">+${Math.round(itBonus(it) * 100).toLocaleString('en-US')}% All Profit ${max ? '' : `<em>+${dg < 1 ? dg.toFixed(1) : Math.round(dg)}%</em>`}</p>` : '<p class="plv-st">Looks only</p>'}
-      ${it.perk ? `<p class="plv-pk">${esc(it.perk)}</p>` : ''}${it.bonus && !isBest ? `<p class="plv-pk itc-note">Your best ${it.slot === 'top' ? 'top' : 'item'} in this slot already gives the bonus</p>` : ''}
+      ${it.perk ? `<p class="plv-pk">${esc(it.perk)}</p>` : ''}${it.bonus && !isBest && best ? `<p class="itc-note"><span class="itc-bestc"><span class="itc-bi">${itemArt(best, 30)}</span><span><b>${esc(best.name)}</b> (+${Math.round(itBonus(best) * 100).toLocaleString('en-US')}%) gives this slot's bonus</span></span></p>` : ''}
       ${lvOk ? `<div class="pf-lab">Style Tokens to level up</div><div class="pf-bar"><i style="width:${max ? 100 : Math.min(100, tk / cost * 100)}%"></i><span>${max ? 'MAX' : fmtN(Math.min(tk, cost)) + '/' + fmtN(cost)}</span></div>
       <div class="pf-have">${TK_IC(24)}<b>${fmtN(tk)}</b></div>` : ''}
       <div class="itc-btns ${lvOk && !max ? 'two' : ''}">${lvOk && !max ? `<button class="itc-up ${can ? '' : 'off'}" data-itlvup="${it.id}" aria-label="Level up">${UP_ARROW}</button>` : ''}${btn}</div></div></div>`; }
@@ -9871,7 +9875,7 @@ async function sboxOpenSrv(kind, n, src) {
 let bpBusy = false;
 // Build 362: level an outfit with Style Tokens (the server checks and spends the tokens when boxes are on the server)
 let itLvBusy = false;
-const UP_ARROW = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#14122A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>';   // Build 362: the Career button's arrow
+const UP_ARROW = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>';   // Build 362: the Career button's arrow
 async function itLvUp(it) { if (itLvBusy || !S.owned[it.id] || !it.bonus) return; const L = itLv(it), cost = itLvCost(it), st = sboxState();
   if (L >= IT_LV_MAX) return; if ((st.tokens || 0) < cost) { sfx('denied'); toast('Not enough Style Tokens. Duplicates from boxes give tokens'); return; }
   itLvBusy = true;
