@@ -3088,6 +3088,41 @@ html .sty-pane.petp .pet-act { padding-top: 14px; padding-bottom: max(21px, env(
 .itc-bestc { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border-radius: 12px; background: #F1EFF8; color: #5A5480; font: 700 12.5px/1.3 var(--body); text-align: left; } .itc-bestc b { color: #14122A; }
 .itc-bi { flex: none; width: 32px; height: 32px; border-radius: 8px; background: #fff; display: grid; place-items: center; overflow: hidden; } .itc-bi svg { width: 30px; height: 30px; }
 .itc-up svg, .plv-upb svg { filter: drop-shadow(0 1px 0 rgba(20,18,42,.25)); }
+/* Build 367: compact Eatventure-size pet / egg / outfit cards, sitting low so your character stays in view */
+html .lb-modal:has(.pet-mc) { align-items: end; padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px)); }
+html .lb-modal .lb-mc.pet-mc { width: min(276px, 80vw); padding: 10px 12px 14px; border-width: 6px; border-radius: 18px; }
+html .pet-mc .lb-mc-h { min-height: 30px; margin-bottom: 4px; } html .pet-mc .lb-mc-h b { font-size: 15px; padding: 0 30px; } html .pet-mc .lb-mc-h small { font-size: 12.5px; margin-top: 0; }
+html .pet-mc .lb-x { width: 30px; height: 30px; } html .pet-mc .lb-x svg { width: 14px; height: 14px; }
+html .pet-mc .plv-b { min-width: 40px; height: 36px; font-size: 20px; line-height: 36px; border-radius: 0 0 14px 0; }
+html .pet-mc .pet-hero { margin: 0 0 2px; min-height: 0; } html .pet-mc .pet-hero > svg, html .pet-mc .pet-hero > span > svg, html .pet-mc .pet-hero img { max-height: 84px; width: auto; }
+html .pet-mc .itc-hero { min-height: 0; } html .pet-mc .itc-hero svg { max-height: 88px; width: auto; }
+html .pet-mc .pegg-i { transform: scale(.8); }
+html .pet-mc .plv-st { font-size: 15px; margin: 0 0 4px; } html .pet-mc .plv-st::after { width: 48px; margin-top: 6px; }
+html .pet-mc .plv-pk { font-size: 12px; margin: 0 4px 6px; } html .pet-mc .plv-pk small { font-size: 9px; }
+html .pet-mc .pf-lab { font-size: 13px; margin: 2px 2px 3px; } html .pet-mc .pf-bar { height: 18px; } html .pet-mc .pf-bar span { font-size: 11px; line-height: 18px; }
+html .pet-mc .pf-have { margin: 6px 0 4px; font-size: 16px; } html .pet-mc .pf-have img, html .pet-mc .pf-have svg { width: 20px; height: 20px; }
+html .pet-mc .pslots, html .pet-mc .pslots.three { gap: 8px; margin-bottom: 7px; } html .pet-mc .pslots.three { grid-template-columns: 1fr 1fr 1fr; }
+html .pet-mc .pslots .pslotb, html .pet-mc .pslots .pf-feed { height: 50px; min-height: 50px; } html .pet-mc .pslotb b { font-size: 14px; } html .pet-mc .pslotb small { font-size: 10.5px; } html .pet-mc .pslots .pslotb.rm b { font-size: 15px; }
+html .pet-mc .pslots .pf-feed img { width: 32px; height: 32px; } html .pet-mc .itc-up svg, html .pet-mc .plv-upb svg { width: 26px; height: 26px; }
+html .pet-mc .itc-btns { margin: 4px 0 7px; } html .pet-mc .itc-b, html .pet-mc .itc-up { height: 50px; } html .pet-mc .itc-b { font-size: 18px; } html .pet-mc .itc-btns.two { grid-template-columns: 62px 1fr; gap: 8px; }
+html .pet-mc .itc-bestc { font-size: 11px; padding: 4px 8px 4px 4px; } html .pet-mc .itc-bi { width: 26px; height: 26px; } html .pet-mc .itc-bi svg { width: 24px; height: 24px; }
+html .pet-mc .pet-txt { font-size: 12.5px; margin: 2px 0 8px; } html .pet-mc .cta.pet-hatch { height: 52px; font-size: 20px; margin-top: 10px; }
+/* Build 367b: Eatventure proportions: a narrow card, every button exactly the same height */
+html .lb-modal .lb-mc.pet-mc { width: min(244px, 66vw); padding: 8px 10px 12px; }
+html .pet-mc .pet-hero > svg, html .pet-mc .pet-hero > span > svg, html .pet-mc .pet-hero img, html .pet-mc .itc-hero svg { max-height: 74px; }
+html .pet-mc .lb-mc-h b { font-size: 14px; padding: 0 26px; }
+html .pet-mc .plv-st { font-size: 14px; }
+html .pet-mc .pslots, html .pet-mc .pslots.three, html .pet-mc .pf-btns, html .pet-mc .itc-btns { display: grid; gap: 7px; margin: 4px 0 7px; align-items: stretch; }
+html .pet-mc .pslots.three { grid-template-columns: 1fr 1fr 1fr; } html .pet-mc .pslots:not(.three) { grid-template-columns: 1fr 1fr; }
+html .pet-mc .pf-btns, html .pet-mc .itc-btns.two { grid-template-columns: 54px 1fr; } html .pet-mc .itc-btns:not(.two) { grid-template-columns: 1fr; }
+html .pet-mc .pslots.three .pf-feed, html .pet-mc .pslots .pf-feed, html .pet-mc .pslots .pslotb, html .pet-mc .pf-btns .pf-feed, html .pet-mc .pf-btns .cta.pf-eq, html .pet-mc .itc-b, html .pet-mc .itc-up, html .pet-mc .cta.pet-hatch {
+  height: 46px !important; min-height: 46px !important; max-height: 46px; width: auto; margin: 0; padding: 0 2px; box-sizing: border-box; border-radius: 12px; }
+html .pet-mc .pf-btns .pf-feed { box-shadow: 0 7px 0 #3B86C4; } html .pet-mc .pf-btns .cta.pf-eq { font-size: 17px; box-shadow: 0 7px 0 #2F7FC8; background: #4FA8F5; color: #fff; }
+html .pet-mc .pf-feed img { width: 28px !important; height: 28px !important; } html .pet-mc .itc-up svg, html .pet-mc .plv-upb svg { width: 22px; height: 22px; }
+html .pet-mc .pslotb b { font-size: 13px; } html .pet-mc .pslotb small { font-size: 9.5px; } html .pet-mc .pslots .pslotb.rm b { font-size: 13px; } html .pet-mc .itc-b { font-size: 16px; }
+html .pet-mc .cta.pet-hatch { width: 100%; font-size: 17px; margin-top: 8px; }
+html .pet-mc .pf-have { font-size: 15px; margin: 5px 0 3px; } html .pet-mc .pet-txt { font-size: 11.5px; }
+html .lb-modal .lb-mc.pet-mc { box-sizing: border-box; width: min(250px, 68vw); }
 </style>
 </head>
 <body>
@@ -4696,7 +4731,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 366, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 367, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
