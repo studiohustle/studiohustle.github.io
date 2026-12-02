@@ -3004,6 +3004,14 @@ html .evbody .sb-btns .gemprice { font-size: 18px; }
 .pet-hi { margin-left: 6px; vertical-align: 2px; border-color: #fff; color: #fff; }
 .pethelp { display: flex; flex-direction: column; gap: 10px; text-align: left; padding: 4px 2px 6px; }
 .pethelp p { margin: 0; font: 600 14.5px/1.4 var(--body); color: #1B1830; } .pethelp b { font-weight: 800; }
+/* Build 359: pet levels */
+.pcard .plv { position: absolute; top: 0; left: 0; z-index: 2; min-width: 24px; height: 22px; padding: 0 5px; box-sizing: border-box; border-radius: 10px 0 10px 0; background: var(--rc); color: #fff; font: 400 13px/22px var(--display); text-align: center; text-shadow: 0 1px 0 rgba(0,0,0,.2); }
+.pcard .plv ~ .eq { left: auto; right: 4px; top: auto; bottom: 26px; }
+html .lb-mc.pet-mc { position: relative; overflow: hidden; }
+.pet-mc .plv-b { position: absolute; top: 0; left: 0; z-index: 2; min-width: 52px; height: 46px; padding: 0 10px; box-sizing: border-box; border-radius: 0 0 18px 0; background: var(--rc); color: #fff; font: 400 26px/46px var(--display); text-align: center; text-shadow: 0 2px 0 rgba(0,0,0,.18); }
+html .pet-mc .plv-st { text-align: center; font: 400 19px var(--display); color: #5A5480; opacity: 1; margin: 2px 0 6px; } .plv-st em { font-style: normal; color: #4FBF6A; }
+.plv-up { align-self: stretch; margin: 12px 0 6px; }
+.plv-btns { justify-content: center; }
 </style>
 </head>
 <body>
@@ -3909,7 +3917,14 @@ const EU_SCENE = {
   const post = x => `<ellipse cx="${x}" cy="182" rx="12" ry="4" fill="#000" opacity=".18"/><path d="M${x} 180 V58" stroke="#6B4A2E" stroke-width="6" stroke-linecap="round"/><circle cx="${x}" cy="56" r="5" fill="#6B4A2E" ${sw}/>`;
   const bulbs = (x0, x1, y, sag) => { const pts = []; for (let i = 0; i <= 12; i++) { const t = i / 12; pts.push([x0 + (x1 - x0) * t, y + sag * 4 * t * (1 - t)]); }
     return `<path d="M${pts.map(p => p.join(' ')).join(' L')}" fill="none" stroke="#3B3A55" stroke-width="1.6"/>` + pts.slice(1, -1).map(([x, y], i) => bulbG(x, y + 4, i, 9)).join(''); };
-  const tulips = (x, y, w) => `<rect x="${x}" y="${y}" width="${w}" height="20" rx="4" fill="#2F5E63" ${sw}/>` + Array.from({ length: Math.floor(w / 12) }, (_, i) => { const fx = x + 8 + i * 12; return `<path d="M${fx} ${y} V${y - 12}" stroke="#4E9A55" stroke-width="2.4"/><path d="M${fx - 5} ${y - 12} V${y - 20} L${fx - 2} ${y - 16} L${fx} ${y - 21} L${fx + 2} ${y - 16} L${fx + 5} ${y - 20} V${y - 12} Q${fx} ${y - 8} ${fx - 5} ${y - 12}Z" fill="${['#E0474C', '#FFD93D', '#FF6FAE', '#FF8A5B'][i % 4]}" stroke="${N}" stroke-width="1.4"/>`; }).join('');
+  const tulips = (x, y, w, seed) => { const n = Math.max(3, Math.floor(w / 15)), cols = ['#E0474C', '#FFD93D', '#FF6FAE', '#FF8A5B', '#B98AF2'];
+    let fl = '', lv = '';
+    for (let i = 0; i < n; i++) { const r = k => ((Math.sin((i + 1) * 12.9898 + seed * 78.233 + k * 37.7) * 43758.5453) % 1 + 1) % 1;
+      const fx = x + 10 + i * (w - 20) / (n - 1), lean = (r(1) - .5) * 7, hgt = 15 + r(2) * 9, hx = fx + lean, hy = y - hgt, c = cols[Math.floor(r(3) * cols.length)];
+      if (i % 2 === 0) lv += `<path d="M${fx} ${y + 1} Q${fx - 9} ${y - 6} ${fx - 7} ${y - 13} Q${fx - 2} ${y - 7} ${fx} ${y + 1}Z" fill="#5FAE5E" stroke="${N}" stroke-width="1.2"/>`;
+      fl += `<path d="M${fx} ${y + 1} Q${fx + lean * .2} ${y - hgt * .6} ${hx} ${hy + 2}" fill="none" stroke="#4E9A55" stroke-width="2.2" stroke-linecap="round"/>`
+        + `<g transform="rotate(${(lean * 2.2).toFixed(1)} ${hx.toFixed(1)} ${hy.toFixed(1)})"><path d="M${hx - 5.5} ${hy - 1} Q${hx - 6.5} ${hy - 9} ${hx - 3} ${hy - 11} Q${hx - 1} ${hy - 7.5} ${hx} ${hy - 7} Q${hx + 1} ${hy - 7.5} ${hx + 3} ${hy - 11} Q${hx + 6.5} ${hy - 9} ${hx + 5.5} ${hy - 1} Q${hx} ${hy + 4} ${hx - 5.5} ${hy - 1}Z" fill="${c}" stroke="${N}" stroke-width="1.3" stroke-linejoin="round"/><path d="M${hx} ${hy - 6} Q${hx - 1.5} ${hy - 2} ${hx} ${hy + 1.5}" fill="none" stroke="${N}" stroke-width="1" opacity=".35"/></g>`; }
+    return `<ellipse cx="${x + w / 2}" cy="${y + 19}" rx="${w / 2 + 4}" ry="4" fill="#000" opacity=".15"/>${lv}${fl}<path d="M${x} ${y} H${x + w} L${x + w - 4} ${y + 16} Q${x + w - 5} ${y + 18} ${x + w - 8} ${y + 18} H${x + 8} Q${x + 5} ${y + 18} ${x + 4} ${y + 16}Z" fill="#8A5A3A" ${sw}/><path d="M${x + 3} ${y + 6} H${x + w - 3}" stroke="#6B4A2E" stroke-width="2"/>`; };
   const chair = (x, y, c) => `<ellipse cx="${x + 16}" cy="${y + 40}" rx="22" ry="4" fill="#000" opacity=".14"/><path d="M${x} ${y + 38} L${x + 8} ${y} M${x + 32} ${y + 38} L${x + 24} ${y}" stroke="#8A5A3A" stroke-width="3.4" stroke-linecap="round"/><path d="M${x + 6} ${y + 2} H${x + 26} L${x + 30} ${y + 26} H${x + 2}Z" fill="${c}" ${sw}/><path d="M${x + 4} ${y + 10} H${x + 28} M${x + 3} ${y + 18} H${x + 29}" stroke="#fff" stroke-width="3" opacity=".8"/>`;
   const buoy = (x, y) => `<circle cx="${x}" cy="${y}" r="15" fill="#fff" ${sw}/><circle cx="${x}" cy="${y}" r="7" fill="#C8915A" ${sw}/>${[0, 90, 180, 270].map(a => `<path d="M${x + 15 * Math.cos((a + 20) * Math.PI / 180)} ${y + 15 * Math.sin((a + 20) * Math.PI / 180)} A15 15 0 0 1 ${x + 15 * Math.cos((a + 70) * Math.PI / 180)} ${y + 15 * Math.sin((a + 70) * Math.PI / 180)} L${x + 7 * Math.cos((a + 70) * Math.PI / 180)} ${y + 7 * Math.sin((a + 70) * Math.PI / 180)} A7 7 0 0 0 ${x + 7 * Math.cos((a + 20) * Math.PI / 180)} ${y + 7 * Math.sin((a + 20) * Math.PI / 180)}Z" fill="#E0474C"/>`).join('')}`;
   const rope = (x, y) => `<ellipse cx="${x}" cy="${y}" rx="18" ry="11" fill="#D9B77A" ${sw}/><ellipse cx="${x}" cy="${y}" rx="11" ry="6" fill="none" stroke="#A8844A" stroke-width="2.4"/><ellipse cx="${x}" cy="${y}" rx="4" ry="2" fill="#A8844A"/>`;
@@ -3917,13 +3932,13 @@ const EU_SCENE = {
     <rect x="-390" width="1170" height="${R + 80}" fill="#5FA8C9"/>${ripples}
     <path d="M14 ${D0} H376 V${D1 - 30} Q376 ${D1 + 20} 195 ${D1 + 26} Q14 ${D1 + 20} 14 ${D1 - 30}Z" fill="#2F5E63" ${sw}/>
     <path d="M26 ${D0 + 6} H364 V${D1 - 34} Q364 ${D1 + 8} 195 ${D1 + 12} Q26 ${D1 + 8} 26 ${D1 - 34}Z" fill="#C8915A"/>
-    ${planks}
+    <clipPath id="amsDeck"><path d="M26 ${D0 + 6} H364 V${D1 - 34} Q364 ${D1 + 8} 195 ${D1 + 12} Q26 ${D1 + 8} 26 ${D1 - 34}Z"/></clipPath><g clip-path="url(#amsDeck)">${planks}</g>
     <path d="M26 ${D0 + 6} H364 V${D1 - 34} Q364 ${D1 + 8} 195 ${D1 + 12} Q26 ${D1 + 8} 26 ${D1 - 34}Z" fill="none" stroke="#8A5A3A" stroke-width="3"/>
     <rect x="171" y="${D0 + 10}" width="48" height="${D1 - D0 - 40}" fill="#3D6FA8" ${sw}/>${Array.from({ length: Math.floor((D1 - D0 - 40) / 24) }, (_, i) => `<rect x="173" y="${D0 + 16 + i * 24}" width="44" height="10" fill="#F4EFE6"/>`).join('')}
     ${bulbs(92, 298, 64, 30)}${post(92)}${post(298)}
     ${chair(40, 236, '#E0474C')}${chair(318, 236, '#3D6FA8')}${chair(40, 452, '#D9A23B')}${chair(318, 452, '#2F5E63')}
     ${buoy(74, 168)}${rope(316, 172)}
-    ${tulips(110, D1 - 26, 170)}
+    ${tulips(70, D1 - 34, 88, 1)}${tulips(232, D1 - 34, 88, 2)}
   </svg>`;
   return { up: up + (typeof clouds === 'string' ? clouds : ''), down }; },
   berlin: (OH, RH) => {
@@ -4605,7 +4620,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 358, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 359, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -5486,7 +5501,7 @@ const goalScaleBase = a => Math.round((2 - 0.64 * Math.pow(0.6, Math.max(0, a)))
 // (outfits, Vault, label, Hype and the Golden Mic still make you faster)
 let PRICE_FAME = 1;
 const PRICE_FAME_FROM = 10, PRICE_GEAR = 3;   // 3 = a typical wardrobe's share of All Profit, so Fame's gain is cancelled for an average outfit
-const PRICE_RAMP = a => 1 + 0.8 * Math.min(1, Math.max(0, (a - 20) / 20));   // Build 335: x1.0 at album 20 up to x1.8 at album 40
+const PRICE_RAMP = a => a <= 40 ? 1 + 0.8 * Math.max(0, (a - 20) / 20) : 1.8 + 2.4 * Math.min(1, (a - 40) / 200);   // Build 335: x1.0 at album 20 up to x1.8 at album 40
 const goalScale = (a = S.albums || 0) => goalScaleBase(a) * PRICE_RAMP(a) * (PRICE_FAME && a > PRICE_FAME_FROM ? (PRICE_GEAR + fameBonusAt(a)) / (PRICE_GEAR + fameBonusAt(PRICE_FAME_FROM)) : 1);
 const goalOf = i => LOCATIONS[i].goal * goalScale() * (S && ev() === 'tour' ? 0.75 : 1);
 const nextExclusive = () => ITEMS.filter(i => i.album && i.album > (S.albums || 0)).sort((a, b) => a.album - b.album)[0];
@@ -11270,6 +11285,11 @@ const EV_ART2 = {
 // make one of the next rarity. Eggs and Pet Food come from the Pet Box and, now and then, from Style Boxes. All of it lives in S.pet.
 const PET_RAR = ['common', 'rare', 'epic', 'legendary', 'ultimate', 'mythic'];
 const PET_PCT = { common: 0.03, rare: 0.09, epic: 0.27, legendary: 0.81, ultimate: 2.43, mythic: 3.65 };
+// Build 359: pet levels, like Eatventure. Feed Pet Food to raise a pet to Lv 50; each level multiplies its All Profit by 1.05 (x10.9 at Lv 50).
+// Food per level starts at the base and grows by a third of it each level (Ultimate: 103 at Lv 1, about 790 at Lv 21, about 45,000 food from 1 to 50)
+const PET_LV_MAX = 50, PET_LV_X = 1.05, PET_LV_BASE = { common: 4, rare: 10, epic: 20, legendary: 45, ultimate: 103 };
+const petLvOk = r => r in PET_LV_BASE;   // Bassline Jr. (Mythic) grows through his album colours instead
+const petLvCost = (r, L) => Math.round(PET_LV_BASE[r] * (1 + (L - 1) / 3));
 const PET_HATCH = { common: 100, rare: 300, epic: 900, legendary: 2700, ultimate: 8100, mythic: 24300 };   // Eatventure's Feed to hatch
 const pcx = x => Math.round(x * 100) + '%';
 // each animal hatches from one rarity's eggs (like Eatventure); merging 3 pets of a rarity lifts the one you pick to the next rarity
@@ -11302,6 +11322,7 @@ const PET_BOXLOOT = { small: { eggs: [['common', 1], ['rare', 0.25]], food: [23.
 function petS() { let p = S.pet; if (!p || typeof p !== 'object') p = S.pet = {};
   if (!p.eggs || typeof p.eggs !== 'object') p.eggs = {}; if (!p.have || typeof p.have !== 'object') p.have = {};
   if (!Array.isArray(p.eq)) p.eq = [null, null]; if (!p.fed || typeof p.fed !== 'object') p.fed = {}; if (!(p.food >= 0)) p.food = 0;
+  ['lv', 'lvFed', 'lvSpent'].forEach(f => { if (!p[f] || typeof p[f] !== 'object') p[f] = {}; });
   if (p.v == null) { p.v = 343; if (p.start && (S.albums || 0) >= 10) p.p2 = 1; }   // players who already had Pet 2 keep it
   return p; }
 const petKey = (sp, r) => sp + ':' + r;
@@ -11313,7 +11334,10 @@ const petEq = i => { const p = petS(), q = petParse(p.eq[i]); return petOpen(i) 
 const petEggEq = i => { const p = S && S.pet, m = p && p.eq && /^egg:(\w+)$/.exec(p.eq[i] || ''); return petOpen(i) && m && (p.eggs[m[1]] || 0) > 0 ? m[1] : null; };
 const petEggSlot = r => [0, 1].find(i => petEggEq(i) === r);
 function petEqClean() { const p = petS(); p.eq = p.eq.map((k, i) => !k ? null : k.startsWith('egg:') ? ((p.eggs[k.slice(4)] || 0) > 0 ? k : null) : p.have[k] > 0 ? k : null); }
-const petIncome = () => { const q = S && S.pet && petEq(0); return q ? PET_PCT[q.r] : 0; };
+const petLv = k => { const p = S && S.pet, q = petParse(k); return q && petLvOk(q.r) ? Math.min(PET_LV_MAX, Math.max(1, (p && p.lv && p.lv[k]) || 1)) : 1; };
+const petPct = (q, L = petLv(q.k)) => PET_PCT[q.r] * Math.pow(PET_LV_X, L - 1);
+const petPctTxt = x => '+' + Math.round(x * 100).toLocaleString('en-US') + '%';
+const petIncome = () => { const q = S && S.pet && petEq(0); return q ? petPct(q) : 0; };
 const petPerk = t => { const q = S && S.pet && petEq(1); return q && PET_SP[q.sp].perk === t ? PET_PERKS[t].fx[PET_RAR.indexOf(q.r)] : 0; };
 const petName = q => `${RARITY[q.r][0]} ${PET_SP[q.sp].name}`;
 const petPerkTxt = q => { const P = PET_PERKS[PET_SP[q.sp].perk], r = PET_RAR.indexOf(q.r); return P.txt(P.fx[r], r); };
@@ -11497,7 +11521,7 @@ function petCard(q, n) {
   const [rn, rc] = RARITY[q.r], slot = [0, 1].find(i => { const e = petEq(i); return e && e.k === q.k; });
   const tier = ['epic', 'legendary'].includes(q.r) ? q.r : ['ultimate', 'mythic'].includes(q.r) ? 'ultimate' : '';
   return `<button class="item own pcard ${tier}" data-pet="${q.k}" style="--rc:${rc}" aria-label="${petName(q)}${n > 1 ? ', ' + n + ' of them' : ''}${slot != null ? ', in Pet ' + (slot + 1) : ''}">
-    ${slot != null ? `<span class="eq ${slot ? 'p2' : 'p1'}">Pet ${slot + 1}</span>` : ''}${n > 1 ? `<span class="pcnt">×${n}</span>` : ''}
+    ${petLvOk(q.r) ? `<span class="plv">${petLv(q.k)}</span>` : ''}${slot != null ? `<span class="eq ${slot ? 'p2' : 'p1'}">Pet ${slot + 1}</span>` : ''}${n > 1 ? `<span class="pcnt">×${n}</span>` : ''}
     <span class="art glow">${petArt(q.sp, 64)}</span>
     <span class="bar" style="background:${rc}">${rn}</span></button>`;
 }
@@ -11565,8 +11589,10 @@ function petMergeGo() { const p = petS(), all = petItems(), t = all.find(x => x.
   else { const slot = [0, 1].find(i => { const e = petEq(i); return e && e.k === t.pet.k; }), k2 = petKey(t.pet.sp, nx);
     p.have[t.pet.k]--; p.have[k2] = (p.have[k2] || 0) + 1; petMS.picks.forEach(id => { const k = id.split('|')[1]; p.have[k]--; });
     if (t.eq && slot != null) p.eq[slot] = k2;   // the pet you had on stays on, one rarity up
-    Object.keys(p.have).forEach(k => { if (!(p.have[k] > 0)) delete p.have[k]; }); petEqClean();
-    toast(`New ${petName(petParse(k2))}!`); }
+    let back = 0;   // Build 359: Pet Food spent leveling a pet that merged away comes back
+    Object.keys(p.have).forEach(k => { if (!(p.have[k] > 0)) { delete p.have[k]; back += (p.lvSpent[k] || 0) + (p.lvFed[k] || 0); delete p.lv[k]; delete p.lvSpent[k]; delete p.lvFed[k]; } }); petEqClean();
+    if (back) p.food += back;
+    toast(`New ${petName(petParse(k2))}!${back ? ` ${fmtN(back)} Pet Food back` : ''}`); }
   track('pet/merge/' + (t.egg ? 'egg' : 'pet')); sfx('bling'); save(); applyLook(); render(); petMS = { t: null, picks: [] }; petMergeDraw(); }
 function petPane() {
   const p = petS();
@@ -11579,7 +11605,7 @@ function petPane() {
   const m = petMerges().length;
   return `<div class="pet-top"><span>Pets &amp; Eggs <button class="hinfo pet-hi" data-pethelp aria-label="How pets work">i</button></span><span class="pfood-n">${petFoodImg(24)}<b>${fmtN(p.food)}</b></span></div>
     ${cards ? `<div class="items">${cards}</div>` : '<p class="pet-empty">No pets or eggs yet. Pet Boxes always have 3 eggs, and Style Boxes sometimes have one.</p>'}
-    <p class="bonusline"><small>Pet 1 adds its income. Pet 2 gives its perk. Tap a pet or egg to see what it does.</small></p>${bassSec()}
+    <p class="bonusline"><small>Pet 1 adds its All Profit. Pet 2 gives its perk. Tap a pet to level it up with Pet Food.</small></p>${bassSec()}
     <div class="pet-act"><button class="pact box" data-sbox-view="pet">Pet Box</button><button class="pact merge" data-petmerge>Merge Pets${m ? `<small>${m} ready</small>` : ''}</button></div>`;
 }
 
@@ -11601,17 +11627,24 @@ function petModalHtml() {
       : `<button class="pslotb lk" disabled><b>Pet ${i + 1}</b><small>${LOCK_S} Album ${PET_AT[i]}</small></button>`;
     return wrap(rc, 'Equip Egg', rn, `<div class="pet-hero">${petEgg(r, 90)}</div><p class="pet-txt">It sits in the slot until it hatches, then the pet takes its place.</p><div class="pslots">${btn(0)}${btn(1)}</div>`); }
   if (kind === 'pethelp') return wrap('#8E74E0', 'How pets work', '', `<div class="pethelp">
-      <p><b>Pet 1</b> adds its income. The rarer the pet, the more it adds.</p>
+      <p><b>Pet 1</b> adds its All Profit. The rarer the pet and the higher its level, the more it adds.</p>
       <p><b>Pet 2</b> gives its perk. Swap it any time, like a Pet Food pet before you open a stack of boxes.</p>
       <p><b>Eggs:</b> tap one and hold the Pet Food button to fill it, then hatch. You can also put an egg in a slot; it does nothing until it hatches.</p>
-      <p><b>Merging:</b> 3 pets of the same rarity make one of the next rarity, up to Ultimate. Merging raises both income and perk.</p>
+      <p><b>Levels:</b> tap a pet and hold the Pet Food button to fill its bar, then Level Up. Each level adds 5% to its All Profit, up to Lv 50.</p>
+      <p><b>Merging:</b> 3 pets of the same rarity make one of the next rarity, up to Ultimate. Merging raises both All Profit and perk. Pet Food spent leveling the merged pets comes back.</p>
       <p><b>Pet Food</b> comes from the Pet Box and from Small and Big Boxes.</p></div>`);
   if (kind === 'pet' || kind === 'petnew') { const q = petParse(arg); if (!q || !(p.have[q.k] > 0)) { styleModal = null; return ''; } const [rn, rc] = RARITY[q.r];
     const btn = i => { const e = petEq(i), here = e && e.k === q.k;
       if (!petOpen(i)) return `<button class="pslotb lk" disabled><b>Pet ${i + 1}</b><small>${LOCK_S} Album ${PET_AT[i]}</small></button>`;
-      return `<button class="pslotb ${i ? 'pk' : 'inc'} ${here ? 'here' : ''}" data-petequip="${i}|${q.k}"><b>${here ? 'In Pet ' + (i + 1) : 'Pet ' + (i + 1)}</b><small>${i ? petPerkTxt(q) : `+${Math.round(PET_PCT[q.r] * 100)}% income`}</small>${here ? '<i>Tap to take off</i>' : ''}</button>`; };
+      return `<button class="pslotb ${i ? 'pk' : 'inc'} ${here ? 'here' : ''}" data-petequip="${i}|${q.k}"><b>${here ? 'In Pet ' + (i + 1) : 'Pet ' + (i + 1)}</b><small>${i ? petPerkTxt(q) : `${petPctTxt(petPct(q))} All Profit`}</small>${here ? '<i>Tap to take off</i>' : ''}</button>`; };
+    const lvOk = petLvOk(q.r) && kind === 'pet', L = petLv(q.k), max = L >= PET_LV_MAX, c = max ? 0 : petLvCost(q.r, L), fed = Math.min(p.lvFed[q.k] || 0, c), full = !max && fed >= c;
+    const gain = max ? '' : `<em>+${Math.max(0, Math.round(petPct(q, L + 1) * 100) - Math.round(petPct(q, L) * 100))}%</em>`;
+    const lvUi = !lvOk ? '' : `<p class="plv-st">${petPctTxt(petPct(q, L))} All Profit ${gain}</p>
+      <div class="pf-lab">Feed to level up</div><div class="pf-bar" id="pfBar"><i style="width:${max ? 100 : fed / c * 100}%"></i><span>${max ? 'MAX' : fed.toLocaleString('en-US') + '/' + c.toLocaleString('en-US')}</span></div>
+      ${max ? '' : full ? `<button class="cta plv-up" data-petlvup="${q.k}">Level Up</button>`
+        : `<div class="pf-have">${petFoodImg(26, 'inl')}<b id="pfHave">${fmtN(p.food)}</b></div><div class="pf-btns plv-btns"><button class="pf-feed" data-petlvfeed="${q.k}" aria-label="Hold to feed">${petFoodImg(44)}</button></div>`}`;
     return wrap(rc, kind === 'petnew' ? 'You hatched a pet!' : PET_SP[q.sp].name, rn + (kind === 'petnew' ? ' ' + PET_SP[q.sp].name : '') + (p.have[q.k] > 1 ? ` · ×${p.have[q.k]}` : ''),
-      `<div class="pet-hero egg-hero ${kind === 'petnew' ? 'new' : ''}">${petArt(q.sp, 104)}<button class="pegg-i" data-pethelp aria-label="How pets work">i</button></div><p class="pet-txt">Choose a slot:</p><div class="pslots">${btn(0)}${btn(1)}</div>`); }
+      `${petLvOk(q.r) ? `<span class="plv-b">${L}</span>` : ''}<div class="pet-hero egg-hero ${kind === 'petnew' ? 'new' : ''}">${petArt(q.sp, 104)}<button class="pegg-i" data-pethelp aria-label="How pets work">i</button></div>${lvUi}<p class="pet-txt">Choose a slot:</p><div class="pslots">${btn(0)}${btn(1)}</div>`); }
   styleModal = null; return '';
 }
 function petHatch(r) { const p = petS(), c = PET_HATCH[r]; if (!(p.eggs[r] > 0) || (p.fed[r] || 0) < c) { sfx('denied'); return; }
@@ -11633,6 +11666,26 @@ function petFeed(r) { const p = petS(), c = PET_HATCH[r], fed = p.fed[r] || 0; i
   const bar = $('pfBar'), hv = $('pfHave');
   if (bar) { bar.firstElementChild.style.width = (now / c * 100) + '%'; bar.lastElementChild.textContent = now.toLocaleString('en-US') + '/' + c.toLocaleString('en-US'); bar.classList.remove('bump'); void bar.offsetWidth; bar.classList.add('bump'); }
   if (hv) hv.textContent = fmtN(p.food); return true; }
+// Build 359: feeding a pet's level bar works like feeding an egg (about 20 presses a level; hold to keep going)
+function petLvFeed(k) { const p = petS(), q = petParse(k); if (!q || !(p.have[k] > 0) || !petLvOk(q.r)) return false; const L = petLv(k); if (L >= PET_LV_MAX) return false;
+  const c = petLvCost(q.r, L), fed = p.lvFed[k] || 0; if (fed >= c) return false;
+  const g = Math.min(Math.max(1, Math.ceil(c / 20)), c - fed, Math.floor(p.food));
+  if (g <= 0) { petFeedStop(); sfx('denied'); toast('Not enough Pet Food. Get more from the Pet Box'); return false; }
+  p.food -= g; p.lvFed[k] = fed + g; sfx('tap'); const now = p.lvFed[k];
+  if (now >= c) { petFeedStop(); save(); render(); openTab('style'); return false; }
+  const bar = $('pfBar'), hv = $('pfHave');
+  if (bar) { bar.firstElementChild.style.width = (now / c * 100) + '%'; bar.lastElementChild.textContent = now.toLocaleString('en-US') + '/' + c.toLocaleString('en-US'); bar.classList.remove('bump'); void bar.offsetWidth; bar.classList.add('bump'); }
+  if (hv) hv.textContent = fmtN(p.food); return true; }
+function petLvUp(k) { const p = petS(), q = petParse(k); if (!q || !(p.have[k] > 0)) return; const L = petLv(k), c = petLvCost(q.r, L);
+  if (L >= PET_LV_MAX || (p.lvFed[k] || 0) < c) { sfx('denied'); return; }
+  p.lvFed[k] = 0; p.lv[k] = L + 1; p.lvSpent[k] = (p.lvSpent[k] || 0) + c;
+  sfx('bling'); toast(`${PET_SP[q.sp].name} reached Lv ${L + 1}`); track('pet/level/' + q.r); bumpRev(); save(); render(); openTab('style'); }
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-petlvup]'); if (b) petLvUp(b.dataset.petlvup); });
+document.addEventListener('pointerdown', e => { const f = e.target.closest && e.target.closest('[data-petlvfeed]'); if (!f) return; e.preventDefault(); petFeedStop();
+  const k = f.dataset.petlvfeed; if (!petLvFeed(k)) return; let d = 280;
+  const step = () => { if (!pfHold) return; if (!petLvFeed(k)) return petFeedStop(); d = Math.max(33, d * 0.76); pfHold.t = setTimeout(step, d); };
+  pfHold = { t: setTimeout(step, d) }; });
+document.addEventListener('pointerleave', e => { if (pfHold && e.target.closest && e.target.closest('[data-petlvfeed]')) petFeedStop(); }, true);
 function petFeedStop() { if (!pfHold) return; clearTimeout(pfHold.t); pfHold = null; save(); }
 document.addEventListener('pointerdown', e => { const f = e.target.closest && e.target.closest('[data-petfeed]'); if (!f) return; e.preventDefault(); petFeedStop();
   const r = f.dataset.petfeed; if (!petFeed(r)) return; let d = 280;   // like holding an upgrade, a bit quicker: 0.28 s, speeding up to 30 a second
