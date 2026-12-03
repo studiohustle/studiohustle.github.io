@@ -4778,7 +4778,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 375, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 376, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -6796,7 +6796,7 @@ const LB_XP_SOURCES = [['Drop an album', '+100 XP'], ['Finish a set of daily tas
 const TK_IC = (sz = 22) => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#B18CFF" stroke="#1B1830" stroke-width="2"/><circle cx="12" cy="12" r="6.2" fill="#8F66F5"/><path d="M12 7.6 l1.3 2.9 3.1.3 -2.4 2 .8 3 -2.8-1.6 -2.8 1.6 .8-3 -2.4-2 3.1-.3z" fill="#fff"/></svg>`;
 const LB_DON_RATE = 1;   // Style Tokens per Label XP
 // Build 265: the server keeps boxes and Style Tokens for everyone (tested live by Eli in Build 264). 'sh-srvbox' = '0' turns it off on one device for local tests.
-const SRV_BOX = !PREVIEW_LOCK && !PLAYTEST && (() => { try { return localStorage.getItem('sh-srvbox') !== '0'; } catch (e) { return true; } })();
+const SRV_BOX = !PREVIEW_LOCK && !PLAYTEST && !TEST && (() => { try { return localStorage.getItem('sh-srvbox') !== '0'; } catch (e) { return true; } })();
 const BOX_OFFLINE = "You're offline. Connect to the internet to open boxes";
 const lbNet = r => !r || !r.status;   // no answer from the server at all
 const LB_DAILY_CAP = 400;   // per member per day, so one very active player can't carry a whole label
@@ -7698,6 +7698,19 @@ $('scrim').addEventListener('click', e => {
   const tju = TEST && e.target.closest('[data-test-unlock]');
   if (tju) { const n = +tju.dataset.testUnlock; S.albums = Math.max(S.albums || 0, n); Object.assign(S, runState(0)); S.maxLoc = Math.max(S.maxLoc || 0, LOCATIONS.length - 1); S.mapPaid = LOCATIONS.length;
     S.oldAlbumGems = null; S.mg = null; applyAutoCrew(); petCheck(); save(); closeSheet(); render(); return toast(`Test: ${S.albums} albums dropped. Everything up to here is unlocked`); }
+  const twp = TEST && e.target.closest('[data-test-wipe]');
+  if (twp) { if (!twp.dataset.arm) { twp.dataset.arm = 1; twp.textContent = 'Tap again to reset'; twp.classList.add('warn'); setTimeout(() => { if (twp.isConnected) { delete twp.dataset.arm; twp.textContent = 'Reset test profile'; twp.classList.remove('warn'); } }, 3000); return; }
+    leaving = true; try { localStorage.removeItem(KEY); } catch (err) {} location.reload(); return; }
+  const tgv = TEST && e.target.closest('[data-test-give]');
+  if (tgv) { const k = tgv.dataset.testGive, st = sboxState(), p = petS();
+    if (k === 'gems') { S.gems += 10000; toast('+10,000 gems (test)'); }
+    else if (k === 'vault') { S.vault = Object.assign({}, S.vault); VAULT.forEach(v => { S.vault[v.id] = v.costs.length; }); toast('Vault maxed (test)'); }
+    else if (k === 'food') { p.food = (p.food || 0) + 5000; p.start = 1; toast('+5,000 Pet Food (test)'); }
+    else if (k === 'eggs') { p.start = 1; PET_RAR.filter(r => r !== 'mythic').forEach(r => { p.eggs[r] = (p.eggs[r] || 0) + 5; }); p.dot = 1; toast('+5 eggs of each rarity (test)'); }
+    else if (k === 'tokens') { st.tokens = (st.tokens || 0) + 2000; toast('+2,000 Style Tokens (test)'); }
+    else if (k === 'boxes') { st.inv = Object.assign({ small: 0, big: 0, event: 0, label: 0 }, st.inv); ['small', 'big', 'event', 'label'].forEach(b => { st.inv[b] += 10; }); toast('+10 of each box (test)'); }
+    else if (k === 'outfits') { S.owned = Object.assign({}, S.owned); ITEMS.forEach(it => { S.owned[it.id] = true; }); toast('Every outfit unlocked (test)'); }
+    sfx('gems'); upgCache = null; bumpRev(); save(); render(); return openTab('settings'); }
   if (e.target.closest('[data-test-gems]')) { S.gems += 1000; sfx('gems'); save(); render(); return openTab('settings'); }
   if (e.target.closest('[data-reset]')) { S = fresh(); setTour(); if (TEST) Object.assign(S, { test: { speed: 10, hype: true }, onboarded: true, name: 'Test Artist' }); S.tut = 0; S.tutBase = null; S.tipsOff = false; tutShownAt = 0; applyLook(); buildRoom(); save(); closeSheet(); render(); toast('New career started'); }
 });
@@ -9666,11 +9679,16 @@ function openTab(tab) {
         <p>${PREVIEW_LOCK ? 'Preview build: this test profile is the only save here. Nothing is sent to the cloud, The Charts or play tracking.' : 'Your real career is safe. Nothing here posts to The Charts or play tracking.'}</p>
         <div class="speeds">${[1, 10, 50, 200].map(n => `<button class="stab ${(S.test.speed || 1) === n ? 'on' : ''}" data-test-speed="${n}">${n}x</button>`).join('')}</div>
         <div class="row"><span class="rt"><b>Hype always on</b><span>${S.test.hype ? 'On' : 'Off'}</span></span><button class="hire" data-test-hype>${S.test.hype ? 'Turn off' : 'Turn on'}</button></div>
-        <div class="row"><span class="rt"><b>Free gems</b><span>For trying the shop</span></span><button class="hire" data-test-gems>+1,000</button></div>
+        <div class="row"><span class="rt"><b>Free gems</b><span>For trying the shop</span></span><span class="tjump"><button class="hire" data-test-gems>+1,000</button><button class="hire" data-test-give="gems">+10,000</button></span></div>
+        <div class="row"><span class="rt"><b>Vault</b><span>Every Vault item to its max level</span></span><button class="hire" data-test-give="vault">Max all</button></div>
+        <div class="row"><span class="rt"><b>Pets</b><span>Food, or 5 of every egg</span></span><span class="tjump"><button class="hire" data-test-give="food">+5,000</button><button class="hire" data-test-give="eggs">Eggs</button></span></div>
+        <div class="row"><span class="rt"><b>Style</b><span>Tokens, or 10 of each box</span></span><span class="tjump"><button class="hire" data-test-give="tokens">+2,000</button><button class="hire" data-test-give="boxes">Boxes</button></span></div>
+        <div class="row"><span class="rt"><b>Outfits</b><span>Own every outfit, Mythics included</span></span><button class="hire" data-test-give="outfits">Unlock all</button></div>
         <div class="row"><span class="rt"><b>Pacing check</b><span>Restart on Map 1 as if this many albums were dropped. Switches to 1x with Hype off so you can time a real run; your Vault and outfits stay${S.testRunAt ? ` · this run: ${Math.round(((S.stats.playSec || 0) - (S.testRunPlay || 0)) / 60)} min played` : ''}</span></span>
           <span class="tjump">${[8, 9, 10].map(n => `<button class="hire" data-test-albums="${n}">${n}</button>`).join('')}</span></div>
         <div class="row"><span class="rt"><b>Unlock everything</b><span>Set albums dropped to see what unlocks (Pet 1 at 1, Pet 2 at 20). Restarts the run on Map 1 at your current speed${S.albums ? ` · now ${S.albums}` : ''}</span></span>
           <span class="tjump">${[1, 20, 30, 100].map(n => `<button class="hire" data-test-unlock="${n}">${n}</button>`).join('')}</span></div>
+        <button class="ghost" data-test-wipe>Reset test profile</button>
         ${PREVIEW_LOCK ? '' : '<button class="ghost" data-test-exit>Back to my real career</button>'}</div>` : ''}
       ${NATIVE ? '<div class="sec ctr"><button class="ghost" data-native-restore>Restore purchases</button></div>' : ''}
       <div class="sec ctr"><h3>Start over</h3>
