@@ -4778,7 +4778,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 372, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 373, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -10385,6 +10385,58 @@ const EV_ST_ART = {
     p => evsP.backdrop(p, 10, 0, 130, 48, `<circle cx="75" cy="26" r="17" fill="none" stroke="${p.acc}" stroke-width="5"/><circle cx="75" cy="26" r="9" fill="${p.pop}" ${EVS_W}/>${[[30, 14], [120, 12], [44, 36], [108, 36]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.2" fill="#FFF6D6"/>`).join('')}`) + evsP.speaker(p, 0, 52, 24, 40) + evsP.speaker(p, 126, 52, 24, 40) + evsP.micStand(p, 100, 100, 40),   // Orbital Main Stage
   ],
 };
+const EVS2 = {
+  // shared parts, same outline weight, same corner radius (6), shadows straight down
+  plat: (p, kind) => kind === 'western' ? `<rect x="16" y="80" width="118" height="22" rx="6" fill="${p.woodD}" ${EVS_W}/><path d="M42 82 V100 M75 82 V100 M108 82 V100" stroke="${p.wood}" stroke-width="3"/>`
+    : kind === 'island' ? `<rect x="16" y="80" width="118" height="22" rx="11" fill="#E9D3A0" ${EVS_W}/><path d="M28 86 H122 M28 96 H122" stroke="#C9A15C" stroke-width="2.4" stroke-dasharray="6 4"/>`
+    : `<rect x="16" y="80" width="118" height="22" rx="6" fill="#3A2C7A" ${EVS_W}/><path d="M24 91 H126" stroke="${p.acc}" stroke-width="3" stroke-linecap="round" opacity=".85"/>`,
+  back: (p, kind, t = 44) => kind === 'western' ? `<rect x="24" y="${t}" width="102" height="${64 - t}" rx="6" fill="${p.wood}" ${EVS_W}/><path d="M50 ${t} V64 M75 ${t} V64 M100 ${t} V64" stroke="${p.woodD}" stroke-width="2"/>`
+    : kind === 'island' ? `<rect x="24" y="${t + 2}" width="102" height="${62 - t}" rx="6" fill="#C9A15C" ${EVS_W}/><path d="M40 ${t + 2} V64 M58 ${t + 2} V64 M75 ${t + 2} V64 M92 ${t + 2} V64 M110 ${t + 2} V64" stroke="#8C6A34" stroke-width="2"/><path transform="translate(0 ${t - 44})" d="M20 48 Q34 36 50 44 Q62 34 75 42 Q88 34 100 44 Q116 36 130 48 Z" fill="#6FBF73" ${EVS_W}/>`
+    : `<rect x="24" y="${t}" width="102" height="${64 - t}" rx="6" fill="${p.wood}" ${EVS_W}/>${[40, 58, 75, 92, 110].map((x, i) => `<circle cx="${x}" cy="${t + 10}" r="3.4" fill="${i % 2 ? p.acc : p.pop}" stroke="${EVS_N}" stroke-width="1.6"/>`).join('')}`,
+  guitar: (p, body, x = 30) => `<g transform="translate(${x} 0)">${evsP.shadow(0, 84, 12, 3)}<path d="M-9 84 L0 70 L9 84" fill="none" stroke="#3A3558" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>` + `<g transform="translate(0 60) rotate(-8) scale(.92)"><rect x="-2.5" y="-40" width="5" height="34" rx="2" fill="${p.woodD}" ${EVS_W}/><rect x="-4.5" y="-46" width="9" height="9" rx="2" fill="${p.woodD}" ${EVS_W}/><path d="M0 -8 C-12 -8 -14 2 -9 7 C-15 12 -12 24 0 24 C12 24 15 12 9 7 C14 2 12 -8 0 -8Z" fill="${body}" ${EVS_W}/><circle cx="0" cy="6" r="3.5" fill="#2A2840"/><path d="M-5 16 h10" stroke="${EVS_N}" stroke-width="2.2"/></g></g>`,
+  amp: (p, x = 104, y = 50) => `<g transform="translate(${x} ${y})">${evsP.shadow(13, 32, 15, 3)}<rect x="0" y="0" width="26" height="31" rx="6" fill="${p.woodD}" ${EVS_W}/><circle cx="13" cy="18" r="8" fill="#2A2840" stroke="${EVS_N}" stroke-width="2.2"/><circle cx="13" cy="18" r="3" fill="${p.metal}"/><rect x="5" y="4" width="16" height="4" rx="2" fill="${p.acc}"/></g>`,
+  fire: (x = 44) => `<g transform="translate(${x} 0)">${evsP.shadow(0, 84, 16, 3)}<ellipse cx="0" cy="78" rx="15" ry="6" fill="#8C8578" ${EVS_W}/>` + `<path d="M-11 78 L10 72 M-10 72 L11 78" stroke="${EVS_N}" stroke-width="7" stroke-linecap="round"/><path d="M-11 78 L10 72 M-10 72 L11 78" stroke="#8B5A2B" stroke-width="4" stroke-linecap="round"/><path d="M-8 72 Q-11 58 -3 50 Q-2 60 2 56 Q3 46 8 42 Q13 56 9 68 Q7 73 0 73 Q-7 73 -8 72Z" fill="#FF8A3D" ${EVS_W}/><path d="M-3 70 Q-4 62 1 58 Q3 64 5 62 Q7 68 3 71Z" fill="#FFD24D"/></g>`,
+  rock: (p) => `<g transform="translate(-72 2) scale(.9)" transform-origin="117 84">${evsP.shadow(117, 84, 18, 3)}<path d="M100 84 Q97 70 106 64 Q117 57 128 64 Q137 70 134 84Z" fill="#8C84A8" ${EVS_W}/><circle cx="110" cy="72" r="3.4" fill="#6E6690"/><circle cx="125" cy="76" r="2.6" fill="#6E6690"/>` + evsP.crystal(122, 64, '#FF9BC8', .62) + '</g>',
+};
+Object.assign(EVS2, {
+  // small shared props: every piece stands on the platform line (y 84) with a flat ground shadow
+  spk: (p, x) => `<g transform="translate(${x} 50)">${evsP.shadow(11, 34, 13, 3)}<rect width="22" height="34" rx="6" fill="#2E2A4A" ${EVS_W}/><circle cx="11" cy="11" r="4.5" fill="#4A4670" stroke="${EVS_N}" stroke-width="2"/><circle cx="11" cy="23" r="6.5" fill="#4A4670" stroke="${EVS_N}" stroke-width="2"/><circle cx="11" cy="23" r="2.4" fill="${p.acc}"/></g>`,
+  mic: (p, x) => evsP.micStand(p, x, 84, 38),
+  table: (p, x, y, w, top, front) => `${evsP.shadow(x + w / 2, 84, w / 2 + 2, 3)}<rect x="${x}" y="${y}" width="${w}" height="${84 - y}" rx="6" fill="${front}" ${EVS_W}/><rect x="${x - 3}" y="${y - 6}" width="${w + 6}" height="9" rx="4.5" fill="${top}" ${EVS_W}/>`,
+  hay: (x, w = 30) => evsP.hay(x, 62, w),
+  drum: (p, x) => `${evsP.shadow(x, 84, 16, 3)}<rect x="${x - 14}" y="60" width="28" height="22" rx="4" fill="${p.metal}" ${EVS_W}/><path d="M${x - 14} 71 H${x + 14}" stroke="${p.pop}" stroke-width="4"/><ellipse cx="${x}" cy="60" rx="14" ry="6" fill="#E9EEF0" ${EVS_W}/><ellipse cx="${x}" cy="60" rx="7" ry="2.6" fill="none" stroke="#9AA5AB" stroke-width="2"/>`,
+  cup: (p, x, y = 66) => `${evsP.shadow(x, 84, 9, 2.5)}<path d="M${x - 8} ${y} h16 l-3 ${82 - y} h-10z" fill="${p.pop}" ${EVS_W}/><ellipse cx="${x}" cy="${y}" rx="8" ry="3" fill="#F5E6C0" ${EVS_W}/>`,
+  torch: (x) => `<g transform="translate(${x} 84) scale(.85)">${evsP.torch(0, 0).replace(/^<g transform="translate\(0 0\)">/, '<g>')}</g>`,
+  counter: (p, top, front) => EVS2.table(p, 28, 52, 94, top, front),
+  bunting: (a, b, t = 44) => `<g transform="translate(0 ${t - 44})"><path d="M26 44 Q75 52 124 44" fill="none" stroke="${EVS_N}" stroke-width="1.6"/>` + [34, 50, 66, 84, 100, 116].map((x, i) => `<path d="M${x - 5} ${45 + (x > 50 && x < 100 ? 2.5 : 1)} l5 9 l5 -9z" fill="${i % 2 ? b : a}" stroke="${EVS_N}" stroke-width="1.4" stroke-linejoin="round"/>`).join('') + '</g>',
+});
+EV_ST_ART.western[1] = p => EVS2.back(p, 'western') + EVS2.plat(p, 'western')   // Harmonica Porch: bench + harmonica left, hay + mic right
+  + `${evsP.shadow(36, 84, 20, 3)}<path d="M22 70 V84 M50 70 V84" stroke="${p.woodD}" stroke-width="4" stroke-linecap="round"/><rect x="16" y="64" width="40" height="9" rx="4.5" fill="${p.woodL}" ${EVS_W}/><rect x="27" y="57" width="18" height="7" rx="2" fill="${p.metal}" ${EVS_W}/><path d="M31 60.5 h2 M35 60.5 h2 M39 60.5 h2" stroke="${EVS_N}" stroke-width="1.6"/>`
+  + EVS2.mic(p, 100) + EVS2.hay(110, 28);
+EV_ST_ART.western[2] = p => EVS2.back(p, 'western') + EVS2.plat(p, 'western')   // Saloon Piano: compact upright left, barrel right
+  + `${evsP.shadow(36, 84, 24, 3)}<rect x="14" y="36" width="44" height="48" rx="6" fill="${p.woodD}" ${EVS_W}/><rect x="19" y="41" width="34" height="13" rx="3" fill="${p.wood}" ${EVS_W}/><circle cx="25" cy="47.5" r="2.4" fill="${p.acc}"/><circle cx="47" cy="47.5" r="2.4" fill="${p.acc}"/><rect x="14" y="58" width="44" height="9" fill="#FBF7F0" ${EVS_W}/>${[20, 27, 34, 41, 48].map(x => `<rect x="${x}" y="58" width="3.4" height="5.5" fill="#2A2840"/>`).join('')}`
+  + `${evsP.shadow(116, 84, 13, 3)}<rect x="104" y="60" width="24" height="24" rx="6" fill="#7A5A36" ${EVS_W}/><path d="M104 67 H128 M104 77 H128" stroke="${EVS_N}" stroke-width="2"/>`;
+EV_ST_ART.western[3] = p => EVS2.back(p, 'western') + EVS2.bunting('#FFD93D', p.pop) + EVS2.plat(p, 'western')   // Fiddle Hoedown: hay + fiddle left, hay right
+  + EVS2.hay(14, 32) + `<g transform="translate(40 56) rotate(-22) scale(.85)"><path d="M0 -14 C-7 -14 -8 -7 -5 -3 C-9 0 -7 8 0 8 C7 8 9 0 5 -3 C8 -7 7 -14 0 -14Z" fill="#B5562F" ${EVS_W}/><rect x="-1.8" y="-34" width="3.6" height="20" fill="${p.woodD}" ${EVS_W}/></g>` + EVS2.hay(104, 32);
+EV_ST_ART.western[4] = p => EVS2.back(p, 'western', 24) + EVS2.bunting(p.pop, p.acc, 24) + EVS2.plat(p, 'western')   // Rodeo Stage: speakers both sides, mic left of crew
+  + EVS2.spk(p, 12) + EVS2.mic(p, 48) + EVS2.spk(p, 116);
+EV_ST_ART.island[1] = p => EVS2.back(p, 'island') + EVS2.plat(p, 'island') + EVS2.drum(p, 34) + EVS2.drum(p, 116);   // Steel Drums
+EV_ST_ART.island[2] = p => EVS2.back(p, 'island') + EVS2.plat(p, 'island') + EVS2.fire(34) + EVS2.cup(p, 108) + EVS2.cup(p, 124, 70);   // Beach Bonfire Jam
+EV_ST_ART.island[3] = p => EVS2.plat(p, 'island') + EVS2.torch(16) + EVS2.torch(134) + EVS2.counter(p, '#E3C48A', '#8C6A34') + evsP.decks(p, 43, 46)   // Tiki DJ Booth
+  + `<path d="M36 64 h14 M58 64 h14 M80 64 h14 M102 64 h10" stroke="${p.pop}" stroke-width="3" stroke-linecap="round"/>`;
+EV_ST_ART.island[4] = p => EVS2.back(p, 'island', 24) + EVS2.plat(p, 'island') + EVS2.spk(p, 12) + EVS2.mic(p, 48) + EVS2.spk(p, 116);   // Sunset Stage
+EV_ST_ART.galaxy[1] = p => EVS2.plat(p, 'galaxy') + EVS2.counter(p, p.woodL, p.wood) + evsP.decks(p, 43, 46)   // Zero-G DJ Booth
+  + `<path d="M36 64 h78" stroke="${p.acc}" stroke-width="3" stroke-linecap="round"/><path d="M36 72 h78" stroke="${p.pop}" stroke-width="3" stroke-linecap="round" stroke-dasharray="10 6"/>` + evsP.light(20, 40, p.acc) + evsP.light(130, 40, p.pop);
+EV_ST_ART.galaxy[2] = p => EVS2.back(p, 'galaxy') + EVS2.plat(p, 'galaxy')   // Alien Meet & Greet: alien standee left, merch table right
+  + `${evsP.shadow(32, 84, 14, 3)}<path d="M26 84 L32 76 L38 84" fill="none" stroke="#3A3558" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="16" y="34" width="32" height="42" rx="6" fill="#FBF7F0" ${EVS_W}/><circle cx="32" cy="51" r="9" fill="#7FE08A" ${EVS_W}/><circle cx="28.5" cy="49.5" r="2.2" fill="${EVS_N}"/><circle cx="35.5" cy="49.5" r="2.2" fill="${EVS_N}"/><path d="M27 43 l-2.5 -5 M37 43 l2.5 -5" stroke="${EVS_N}" stroke-width="2" stroke-linecap="round"/><rect x="22" y="64" width="20" height="6" rx="3" fill="${p.pop}"/>`
+  + EVS2.table(p, 100, 68, 34, p.woodL, p.wood) + `<rect x="104" y="52" width="12" height="11" rx="3" fill="${p.acc}" ${EVS_W}/><rect x="119" y="50" width="13" height="13" rx="3" fill="#FFD93D" ${EVS_W}/>`;
+EV_ST_ART.galaxy[3] = p => EVS2.back(p, 'galaxy') + EVS2.plat(p, 'galaxy')   // Satellite Radio: radio console left, dish right
+  + EVS2.table(p, 14, 66, 40, p.woodL, p.wood) + `<rect x="17" y="42" width="34" height="18" rx="5" fill="#2E2A4A" ${EVS_W}/><path d="M22 53 l5 -5 4 3 5 -6 4 4 6 -3" fill="none" stroke="${p.acc}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>`
+  + `<g transform="translate(8 0)">${evsP.shadow(118, 84, 11, 3)}<path d="M110 84 L118 76 L126 84 M118 76 V58" fill="none" stroke="${EVS_N}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M104 50 Q118 70 132 50Z" fill="${p.metal}" ${EVS_W}/><circle cx="118" cy="55" r="2.6" fill="${p.pop}"/></g>`;
+EV_ST_ART.galaxy[4] = p => EVS2.back(p, 'galaxy', 24) + EVS2.plat(p, 'galaxy') + EVS2.spk(p, 12) + EVS2.mic(p, 48) + EVS2.spk(p, 116);   // Orbital Main Stage
+EV_ST_ART.western[0] = p => EVS2.back(p, 'western') + EVS2.plat(p, 'western') + EVS2.guitar(p, p.woodL, 18) + EVS2.fire();   // Campfire Guitar
+EV_ST_ART.island[0] = p => EVS2.back(p, 'island') + EVS2.plat(p, 'island') + EVS2.guitar(p, '#FF9B5A', 18) + EVS2.amp(p, 32, 53);   // Ukulele Hut
+EV_ST_ART.galaxy[0] = p => EVS2.back(p, 'galaxy') + EVS2.plat(p, 'galaxy') + EVS2.guitar(p, p.acc, 18) + EVS2.rock(p);   // Asteroid Busker
 const evStArt = (key, i) => { const f = EV_ST_ART[key] && EV_ST_ART[key][i]; if (!f) return null;
   return `<svg class="abs" style="left:0;top:0;overflow:visible" width="150" height="112" viewBox="0 0 150 112" aria-hidden="true">${f(EVS_PAL[key])}</svg>`; };
 
