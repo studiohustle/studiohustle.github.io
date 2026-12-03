@@ -3170,6 +3170,14 @@ html .pet-mc .pf-have:has(+ .pf-btns), html .pet-mc .pf-have:has(+ .itc-btns.two
 .evnote b { color: #fff; font-weight: 900; }
 .itc-feed svg { filter: drop-shadow(0 1px 0 rgba(20,18,42,.25)); } #itBar.bump { animation: pfbump .18s ease-out; }
 html .pet-mc .itc-feed svg { width: 30px !important; height: 30px !important; }
+
+/* Build 377: Your multipliers, boosts first, then All Profit as its own section */
+.mh3 { display: flex; justify-content: space-between; align-items: baseline; margin: 6px 0 -6px; }
+.mh3 b { font-family: var(--display); color: #D98A00; font-size: 20px; }
+.msec { padding-top: 4px; } .msec + .msec, .mrow + .msec { margin-top: 10px; }
+.msub { display: block; margin-top: -4px; font-weight: 800; color: #8A84A8; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
+.mtot { margin-top: 4px; }
+.welcome.msec .amt { font-size: 28px !important; }
 </style>
 </head>
 <body>
@@ -4778,7 +4786,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 376, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 377, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -5725,6 +5733,7 @@ const hypeOn = () => Date.now() < S.hypeUntil;
 const hypeLeftToFill = () => Math.max(0, hypeCap() * 1000 - Math.max(0, S.hypeUntil - Date.now()));   // hypeCap is in seconds
 const frenzyOn = () => Date.now() < (S.frenzyUntil || 0);
 // everything that multiplies income, in one place
+const boostX = () => (Date.now() < S.hypeUntil ? hypeX() : 1) * boostMult();   // Build 377: what the top-left chip shows
 const totalMult = () => (Date.now() < S.hypeUntil ? hypeX() : 1) * boostMult() * (isEv() ? evFame() : careerProfit());   // career: Hype x Golden Mic x All Profit (Fame + wardrobe) x early-tester bonus
 const playTime = sec => { const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60); return h ? `${h}h ${m}m` : m ? `${m}m` : `${Math.floor(sec)}s`; };
 // sets text and shrinks the font until it fits its column (never cuts off with "...")
@@ -9348,22 +9357,22 @@ function openTab(tab) {
       <p>You also keep the <b style="color:var(--text)">Founding Tester Pin</b>, only for players from the alpha.</p></div>
       <button class="cta" data-close>Start my new career</button>`);
   } else if (tab === 'boosts') {
-    const h = hypeOn(), g = gearMult(), fb = fameBonus(), cp = careerProfit();
-    const row = (on, ic, name, x, how) => `<div class="row mrow ${on ? '' : 'off'}"><span class="ric">${ic}</span>
-      <span class="rt"><b>${name}</b><span>${how}</span></span><span class="xv">x${fmtX(x)}</span></div>`;
+    const h = hypeOn(), g = gearMult(), fb = fameBonus(), cp = careerProfit(), pi = petIncome(), lx = labelProfitX();
+    const row = (on, ic, name, how, v) => `<div class="row mrow ${on ? '' : 'off'}"><span class="ric">${ic}</span><span class="rt"><b>${name}</b><span>${how}</span></span><span class="xv">${v}</span></div>`;
+    const big = (x, lbl) => `<div class="welcome msec"><span class="amt mgold">x${fmtX(x)}</span><small class="msub">${lbl}</small></div>`;
+    const pc = x => '+' + Math.round(x * 100).toLocaleString('en-US') + '%';
     const bolt = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF6FAE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9z"></path></svg>';
     openSheet(`<div class="sheet-head"><h2>Your multipliers</h2>${closeBtn()}</div>
-      <div class="welcome"><span class="amt mgold">x${fmtX(totalMult())}</span>${perSec() > 0 ? `<p>Your crew earns <b class="mcash">+${fmt(perSec() * mult())} / sec</b> right now.</p>` : ''}</div>
-      ${row(h, bolt, hypeTxt() + ' Hype', h ? hypeX() : 1, h ? hms(S.hypeUntil - Date.now()) + ' left' : 'Off · tap the Hype button to start it')}
-            ${bLeft(2) > 0 ? row(true, svgIc('star', '#34C77B', 20), 'Income boost x2', 2, hms(bLeft(2)) + ' left') : ''}${bLeft(5) > 0 ? row(true, svgIc('star', '#F07A2E', 20), 'Income boost x5', 5, hms(bLeft(5)) + ' left') : ''}
-      ${row(micBought(), svgIc('mic', '#FFD93D', 20), 'Golden Mic', micX(), micBought() ? 'Owned · forever' : 'Available in the Shop')}
-      ${row(cp > 1.0001, svgIc('star', '#FFD93D', 20), 'All Profit', cp, labelProfitX() > 1 ? 'Fame, Wardrobe and Label' : 'Fame and Wardrobe')}
-      <p class="mathline">${[h ? hypeX() : 1, ...(bLeft(2) > 0 ? [2] : []), ...(bLeft(5) > 0 ? [5] : []), micX(), cp].map(fmtX).join(' × ')} = <b>x${fmtX(totalMult())}</b></p>
-      <h3 style="margin:6px 0 -6px">All Profit</h3>
-      <div class="row mrow ${fb > 0 ? '' : 'off'}"><span class="ric">${svgIc('note', '#FFD93D', 20)}</span><span class="rt"><b>Fame</b><span>${S.albums || 0} album${S.albums === 1 ? '' : 's'} dropped</span></span><span class="xv">+${pctTxt(fb)}</span></div>
-      <div class="row mrow ${g > 1 ? '' : 'off'}"><span class="ric">${svgIc('shirt', '#B18CFF', 20)}</span><span class="rt"><b>Wardrobe</b><span>${g > 1 ? `Your best item in each slot${S.owned.lucky ? ' · crates pay 2x' : ''}` : 'Collect items in Style for a bonus'}</span></span><span class="xv">+${Math.round((g - 1) * 100)}%</span></div>
-      <div class="row mrow ${labelProfitX() > 1 ? '' : 'off'}"><span class="ric">${LB_IC.members.replace('width="24" height="24"', 'width="20" height="20" style="color:#8BC8FF"')}</span><span class="rt"><b>Label</b><span>${labelProfitX() > 1 ? `${esc((lbL() || {}).name || 'Your label')} · Label All Profit` : 'Join a label to earn up to x2'}</span></span><span class="xv">x${fmtX(labelProfitX())}</span></div>
-      <p class="cnote mnote">All Profit = (1 + Fame + Wardrobe)${labelProfitX() > 1 ? ' × Label' : ''}</p>`);
+      ${big(boostX(), 'Boosts')}
+      ${row(h, bolt, hypeTxt() + ' Hype', h ? hms(S.hypeUntil - Date.now()) + ' left' : 'Tap Hype to start', 'x' + fmtX(h ? hypeX() : 1))}
+      ${bLeft(2) > 0 ? row(true, svgIc('star', '#34C77B', 20), 'Income boost', hms(bLeft(2)) + ' left', 'x2') : ''}${bLeft(5) > 0 ? row(true, svgIc('star', '#F07A2E', 20), 'Income boost', hms(bLeft(5)) + ' left', 'x5') : ''}
+      ${row(micBought(), svgIc('mic', '#FFD93D', 20), 'Golden Mic', micBought() ? 'Owned' : 'In the Shop', 'x' + fmtX(micX()))}
+      ${big(cp, 'All Profit')}
+      ${row(fb > 0, svgIc('note', '#FFD93D', 20), 'Fame', (S.albums || 0) + ' album' + (S.albums === 1 ? '' : 's'), pc(fb))}
+      ${row(g > 1, svgIc('shirt', '#B18CFF', 20), 'Wardrobe', 'Best item per slot', pc(g - 1))}
+      ${row(pi > 0, `<span style="color:#FF9BC8;display:grid">${PAW_IC(20)}</span>`, 'Pets', 'Both slots', pc(pi))}
+      ${row(lx > 1, LB_IC.members.replace('width="24" height="24"', 'width="20" height="20" style="color:#8BC8FF"'), 'Label', lx > 1 ? esc((lbL() || {}).name || 'Your label') : 'Join one for up to x2', 'x' + fmtX(lx))}
+      <p class="mathline mtot">${fmtX(boostX())} × ${fmtX(cp)} = <b>x${fmtX(totalMult())}</b> on everything you earn${perSec() > 0 ? `<br>Your crew earns <b class="mcash">+${fmt(perSec() * mult())} / sec</b> right now` : ''}</p>`);
   } else if (tab === 'move-confirm') {
     const firstTime = (S.mapPaid || 0) <= S.loc, gemsNext = MAP_GEMS[S.loc] || 0;
     openSheet(`<div class="sheet-head"><h2>Your next chapter</h2>${closeBtn()}</div>
@@ -9560,7 +9569,7 @@ function openTab(tab) {
 `);
   } else if (tab === 'style') {
     S.newItems = [];
-    const g = Math.round((gearMult() - 1) * 100);
+    const g = Math.round((gearMult() - 1 + petIncome()) * 100).toLocaleString('en-US');
     const dressSparks = stageSparks();
     const slotIc = { top: 'shirt', hat: 'beanie', neck: 'chain', face: 'shades', colors: 'palette' };
     const SIC = {
@@ -9827,7 +9836,7 @@ function render() {
   $('vaultDot').hidden = !(!S.vaultSeen && vaultAffordable());
   $('crewBang').hidden = !(LOC().stations.some(x => lvl(x.id) && !S.crew[x.id] && S.cash >= crewCostOf(x)) || upgNewAffordable());
   $('styleBang').hidden = !(S.newItems && S.newItems.length);
-  const m = totalMult();
+  const m = boostX();
   $('mult').hidden = m <= 1.001; $('multVal').textContent = 'x' + fmtX(m);
 
   const now = Date.now();
