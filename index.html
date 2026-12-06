@@ -3300,6 +3300,10 @@ html .pet-mc .itc-feed svg { width: 30px !important; height: 30px !important; }
 .sheet.mvpop .cta[data-move] { width: 62% !important; }
 .sheet.mvpop .mv-rh { color: #A29DB8 !important; }
 .sheet.mvpop { padding-bottom: 24px !important; }
+
+.mv-fame > span { display: grid; place-items: center; width: 50px; height: 44px; border-radius: 12px; background: #EAF7EE; color: #2F9E5A; font: 400 13px var(--display); border: 2px solid #9EDDB5; }
+.sheet.mvpop .cta[data-album] { width: 62% !important; margin: 0 auto; display: block; height: 48px; }
+.sheet.mvpop .mv-head { padding-left: 50px; padding-right: 50px; } .sheet.mvpop .mv-head h2 { white-space: nowrap; font-size: 19px; }
 </style>
 </head>
 <body>
@@ -4908,7 +4912,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 383, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 384, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -7484,7 +7488,7 @@ function openSheet(html) {
   $('sheet').classList.toggle('tall', nextSheetKey === 'charts' || nextSheetKey === 'ranks');
   $('sheet').classList.toggle('pinned', nextSheetKey === 'crew' || nextSheetKey === 'upgrades');
   $('sheet').classList.toggle('light', !!nextSheetKey && !DARK_SHEETS.includes(nextSheetKey));
-  $('sheet').classList.toggle('mvpop', nextSheetKey === 'move-confirm');   // Build 381: floats in the middle like a card
+  $('sheet').classList.toggle('mvpop', nextSheetKey === 'move-confirm' || nextSheetKey === 'album-confirm');   // Build 381: floats in the middle like a card
   $('sheet').classList.toggle('std', MAIN_SHEETS.includes(nextSheetKey));   // main panels share one size, so headers sit in the same place   // light panels everywhere except the Shop and Style screens
   $('sheet').classList.toggle('shopmode', ['shop', 'inv'].includes(nextSheetKey));
   $('sheet').classList.toggle('albumfull', nextSheetKey === 'albumpop'); $('sheet').classList.toggle('lbfull', nextSheetKey === 'labels'); $('sheet').classList.toggle('stylefull', nextSheetKey === 'style'); $('sheet').classList.toggle('shopfull', ['shop', 'inv'].includes(nextSheetKey)); $('app').classList.toggle('lbopen', ['labels', 'shop', 'inv', 'style'].includes(nextSheetKey));   // full-screen screens close from the red X on the top bar
@@ -9524,13 +9528,15 @@ function openTab(tab) {
       <div class="mv-rew"><span class="mv-c">${boxArt('small', 44)}<b>${nb}</b></span>${firstTime && gemsNext ? `<span class="mv-c">${GEM_MINI.replace(/width="\d+" height="\d+"/, 'width="38" height="38"')}<b>${gemsNext}</b></span><span class="mv-c">${plaqueArt(S.loc, 1, 40)}<b>1</b></span>` : ''}</div>
       <button class="cta" data-move>Move Up</button>`);
   } else if (tab === 'album-confirm') {
-    openSheet(`<div class="sheet-head"><h2>Drop album #${(S.albums || 0) + 1}?</h2>${closeBtn()}</div>
-      <div class="adrop">${fameBonusAt((S.albums || 0) + 1) > fameBonus() + 1e-9 ? `<div class="adrop-fame"><small>Fame bonus</small><b>+${pctTxt(fameBonus())}<i>→</i>+${pctTxt(fameBonusAt((S.albums || 0) + 1))}</b><span>All Profit, forever</span></div>`
-          : `<div class="adrop-fame"><small>Fame bonus · maxed</small><b>+${pctTxt(fameBonus())}</b><span>All Profit, forever</span></div>`}
-        ${(S.albums || 0) + 1 >= 10 ? `<p class="adrop-next">Next run: the <b>${TOUR_NAME[nextTour((S.albums || 0) + 1)]}</b></p>` : ''}
-        <div class="adrop-rew">${S.oldAlbumGems === (S.albums || 0) ? `<span class="adc">${GEM_MINI}<b>+${GEMS_PER_ALBUM}</b></span>` : ''}<span class="adc" aria-label="${ALBUM_BOXES} Small Style Boxes">${boxArt('small', 26)}<b>×${ALBUM_BOXES}</b></span>${albumBigAt((S.albums || 0) + 1) ? `<span class="adc" aria-label="1 Big Style Box">${boxArt('big', 26)}<b>×1</b></span>` : ''}${nextExclusive() && nextExclusive().album === (S.albums || 0) + 1 ? `<span class="adc" aria-label="Exclusive outfit">${itemArt(nextExclusive(), 28)}<b>New look</b></span>` : ''}</div>
-        <p class="adrop-l"><b>Keep</b>gems, items, outfits, plaques, perks &amp; Pass</p><p class="adrop-l lose"><b>Reset</b>cash, levels, crew &amp; upgrades</p></div>
-      <button class="cta pink" data-album>Drop album #${(S.albums || 0) + 1}</button><button class="ghost" data-close>Not yet</button>`);
+    const na = (S.albums || 0) + 1, nt = na >= 10 ? nextTour(na) : 'usa', nLoc = (nt === 'eu' ? EU_LOCS : USA_LOCS)[0], fameUp = fameBonusAt(na) > fameBonus() + 1e-9, ex = nextExclusive() && nextExclusive().album === na ? nextExclusive() : null;
+    openSheet(`<div class="mv-head"><h2>Drop Album #${na}</h2><button class="lb-x gx pp-x" data-close aria-label="Close">${GAME_X}</button></div>
+      <p class="mv-tag">Release your next album!</p>
+      <div class="chapter mv"><div class="ch-card"><small>Now</small><span class="ch-art">${plaqueArt(S.loc, 1, 64)}</span><b>${LOC().name}</b></div>
+        <span class="ch-arrow" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M8 5l9 7-9 7z" fill="currentColor"></path></svg></span>
+        <div class="ch-card next"><small>Next run</small><span class="ch-art">${plaqueArt(0, 1, 64)}</span><b>${TOUR_NAME[nt]}</b></div></div>
+      <p class="mv-rh">Rewards</p>
+      <div class="mv-rew"><span class="mv-c">${boxArt('small', 44)}<b>${ALBUM_BOXES}</b></span>${S.oldAlbumGems === (S.albums || 0) ? `<span class="mv-c">${GEM_MINI.replace(/width="\d+" height="\d+"/, 'width="38" height="38"')}<b>${GEMS_PER_ALBUM}</b></span>` : ''}${albumBigAt(na) ? `<span class="mv-c">${boxArt('big', 44)}<b>1</b></span>` : ''}${ex ? `<span class="mv-c">${itemArt(ex, 42)}<b>New</b></span>` : ''}${fameUp ? `<span class="mv-c mv-fame"><span>+${pctTxt(fameBonusAt(na) - fameBonus())}</span><b>Fame</b></span>` : ''}</div>
+      <button class="cta" data-album>Drop Album</button>`);
   } else if (tab === 'shopinfo') { const T = SHOP_INFO[shopInfoKey] || SHOP_INFO.skips;
     openSheet(`<div class="sheet-head"><h2>${T[0]}</h2>${closeBtn()}</div><p class="shopinfo-t">${T[1]}</p>`);
   } else if (tab === 'sbox-odds') { openSheet(sboxOddsSheet());
