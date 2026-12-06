@@ -3185,6 +3185,25 @@ html .pet-mc .itc-feed svg { width: 30px !important; height: 30px !important; }
 /* Build 379: your own row: a clear green fill (no "(you)") on the label list and The Charts */
 .lb-m.me, .crow.me { background: #CDF3DA !important; box-shadow: 0 1px 3px rgba(30,26,51,.08) !important; }
 .arew-h { margin-top: 4px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+
+/* Build 380: the Hype button previews one ad: multiplier on top, minutes added underneath */
+.tab-hype .hcol { display: flex; flex-direction: column; align-items: center; text-align: center; line-height: 1.02; gap: 1px; }
+.tab-hype .hsub { position: relative; z-index: 1; font-family: var(--body, 'Outfit', sans-serif); font-weight: 800; font-size: 11.5px; letter-spacing: 0; text-transform: none; opacity: .95; white-space: nowrap; }
+
+/* Build 381 (mockup): Move Up as a floating card */
+.sheet.mvpop { top: 50% !important; bottom: auto !important; left: 16px !important; right: 16px !important; width: auto !important; max-width: 380px; margin: 0 auto; transform: translateY(-50%); border-radius: 22px !important; padding: 0 16px 18px !important; height: auto !important; max-height: none !important; }
+.sheet.mvpop .mv-head { display: flex; align-items: center; justify-content: center; position: relative; margin: 0 -16px 10px; padding: 14px 56px; border-bottom: 1px solid rgba(20,18,42,.08); }
+.sheet.mvpop .mv-head h2 { margin: 0; font-size: 24px; text-align: center; }
+.sheet.mvpop .mv-head > button { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); }
+.sheet.mvpop .chapter.mv .ch-card { background: #fff; box-shadow: 0 1px 4px rgba(20,18,42,.1); padding: 10px 6px 12px; }
+.sheet.mvpop .chapter.mv .ch-card small { font-weight: 800; font-size: 13px; color: #14122A; }
+.sheet.mvpop .chapter.mv .ch-arrow { align-self: center; color: #6CBCF8; }
+.mv-rh { text-align: center; font-weight: 800; color: #8A84A8; margin: 6px 0 4px; }
+.mv-rew { display: flex; justify-content: center; gap: 18px; margin-bottom: 14px; }
+.mv-c { position: relative; display: grid; place-items: center; width: 56px; height: 56px; }
+.mv-c > b { position: absolute; bottom: -6px; left: 50%; transform: translateX(-50%); background: #14122A; color: #fff; font-family: var(--display); font-size: 13px; border-radius: 999px; padding: 1px 9px; }
+#stage.land { animation: mvland .9s cubic-bezier(.16,.9,.24,1) both; }
+@keyframes mvland { 0% { scale: .72; filter: blur(1.5px); } 60% { filter: blur(0); } 100% { scale: 1; } }
 </style>
 </head>
 <body>
@@ -3341,7 +3360,7 @@ html .pet-mc .itc-feed svg { width: 30px !important; height: 30px !important; }
     <button class="tab" data-tab="vault" id="vaultTab">
       <span class="ticon wt"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="16" rx="2.5"></rect><circle cx="10.5" cy="11" r="3.6"></circle><path d="M10.5 7.4v1.3M10.5 13.3v1.3M6.9 11h1.3M12.8 11h1.3"></path><path d="M17.6 8.5v5"></path><path d="M6 19v2.2M18 19v2.2"></path></svg></span><span class="tcap">Vault</span><span class="bang" id="vaultDot" hidden>!</span></button>
     <button class="tab-hype" id="hypeBtn" aria-label="Hype">
-      <span class="orb"><i class="spk"></i><i class="spk"></i><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9z"></path></svg><span class="hl" id="hypeLbl">Hype</span></span>
+      <span class="orb"><i class="spk"></i><i class="spk"></i><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9z"></path></svg><span class="hcol"><span class="hl" id="hypeLbl">Hype</span><span class="hsub" id="hypeSub"></span></span></span>
     </button>
     <button class="tab" data-tab="style">
       <span class="ticon wt"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 6.6 15 4a3 3 0 0 1-6 0L3.6 6.6 2 12l4 1v8h12v-8l4-1z"></path></svg></span><span class="tcap">Style</span><span class="bang" id="styleBang" hidden>!</span></button>
@@ -4793,7 +4812,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 379, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 380, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -5759,9 +5778,10 @@ const movePct = () => isEv() ? evProgPct() : tourMet() ? 100 : Math.min(100, Mat
 
 const CUR = () => isEv() ? '' : '$';   // events use the game's regular money, shown with the event's own coin instead of a $ (never named)
 let EV_COIN = { western: 'tan', island: 'aqua', galaxy: 'lilac' };   // own light colors, so the coin stands out on the blue price buttons   // coin art per event: art/evcoin-<event>-<style>.svg
+const SUFS = ['K', 'M', 'B', 'T', ...Array.from({ length: 26 * 26 }, (_, i) => String.fromCharCode(97 + Math.floor(i / 26), 97 + i % 26))];   // Build 380: aa, ab ... zz
 function fmt(n) {
   if (n < 1000) return CUR() + (n < 10 && n % 1 ? n.toFixed(1).replace(/\.0$/, '') : Math.floor(n));
-  const u = ['K', 'M', 'B', 'T', 'Qa', 'Qi', 'Sx', 'Sp', 'Oc', 'No', 'Dc', 'Ud', 'Dd'];
+  const u = SUFS;
   let i = -1; while (n >= 1000 && i < u.length - 1) { n /= 1000; i++; }
   const t = n >= 100 ? n.toFixed(0) : n >= 10 ? n.toFixed(1) : n.toFixed(2);
   return CUR() + (t.includes('.') ? t.replace(/\.?0+$/, '') : t) + u[i];   // 14.0B -> 14B, 1.50K -> 1.5K
@@ -6379,19 +6399,24 @@ $('upBtn').addEventListener('pointerdown', e => {
   if (e.button > 0) return;
   e.preventDefault();
   stopHold();
-  if (!buyOnce()) return;
-  let delay = 300;   // 'Faster' from the demo: 0.3 s, speeding up to 25 buys a second; runs straight through milestones
-  const step = () => { if (!buyOnce(true)) return stopHold(); delay = Math.max(40, delay * 0.78); holdT = setTimeout(step, delay); };
-  holdT = setTimeout(step, delay);
+  const t0 = Date.now(), st0 = S.selected;
+  buyOnce();
+  // Build 380: hold keeps going until you let go. Slow -> fast -> ultra across ~2.5 s (300 ms down to 16 ms a level); out of cash it waits
+  // and picks up again the moment you can afford the next level. It stops only at the level cap or if you switch stations.
+  const pace = () => { const t = (Date.now() - t0) / 1000; return t < .35 ? 300 : t >= 2.5 ? 16 : Math.round(300 * Math.pow(16 / 300, (t - .35) / 2.15)); };
+  const step = () => { if (S.selected !== st0 || !buyPlan(def(S.selected)).n) return stopHold();
+    holdT = setTimeout(step, buyOnce(true) ? pace() : 120); };
+  holdT = setTimeout(step, 300);
 });
 ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => $('upBtn').addEventListener(ev, stopHold));
 window.addEventListener('blur', stopHold);
 $('upBtn').addEventListener('click', e => { if (e.detail === 0) buyOnce(); });   // keyboard Enter/Space
 $('upBtn').addEventListener('contextmenu', e => e.preventDefault());
 $('hypeBtn').addEventListener('click', () => openTab('hype'));
+const hypeAdAdd = () => { const now = Date.now(), base = Math.max(now, S.hypeUntil); return Math.min(hypePerAd() * 1000 * (ev() === 'hype' ? 2 : 1) * (1 + petPerk('hype')), now + hypeCap() * 1000 - base); };   // Build 380: what one ad adds, shown on the button
 function addHype() {
   const now = Date.now(), base = Math.max(now, S.hypeUntil);
-  const add = Math.min(hypePerAd() * 1000 * (ev() === 'hype' ? 2 : 1) * (1 + petPerk('hype')), now + hypeCap() * 1000 - base);
+  const add = hypeAdAdd();
   if (add <= 0) { toast('Hype is maxed at ' + capText()); return; }
   S.hypeUntil = base + add; S.stats.hypes++; sfx('hype'); save(); render();
   toast('+' + Math.round(add / 60000) + ' min of Hype');
@@ -6469,6 +6494,7 @@ function applyAutoCrew() {
   const first = LOC().stations[0];
   if (lvl(first.id) && !S.crew[first.id]) { S.crew[first.id] = true; S.running[first.id] = true; }
 }
+const MOVE_BOXES = [1, 1, 2, 2, 3], ALBUM_BOXES = 5;   // Build 380: Small Boxes for clearing maps 1-5; the album (map 6) gives 5
 let moving = false;
 function moveUp() {
   const next = S.loc + 1;
@@ -6481,10 +6507,10 @@ function moveUp() {
   S.stats.lifetime = Math.max(S.stats.lifetime, 0);
   let gems = 0;
   if (firstTime) { gems = MAP_GEMS[cleared] || 0; S.gems += gems; if (gems) owe('gems'); S[PK] = next; track(`reach/${LOC().eu ? 'eu-' : ''}${LOC().id}/${hrs(S.stats.playSec)}`); }
-  boxGive('small', 2);   // Build 292: 2 Small Style Boxes with every move (was 1)
+  const mvBox = MOVE_BOXES[cleared] || 1; boxGive('small', mvBox);   // Build 380: 1-1-2-2-3 by map (was 2 every move)
   applyAutoCrew();
   // the move itself is done and saved here, once; what follows is only presentation and resumes safely after a reload
-  S.arrival = { loc: next, from: cleared, first: firstTime, gems, clears: S[CK][cleared], box: 'small', boxN: 2 };
+  S.arrival = { loc: next, from: cleared, first: firstTime, gems, clears: S[CK][cleared], box: 'small', boxN: mvBox };
   closeSheet();
   buildRoom(); save(); render(); sfx('move'); syncChart(true);
   travelTo(LOC().name, () => { moving = false; showArrival(); });
@@ -6667,7 +6693,7 @@ function dropAlbum() {
   const it = ITEMS.find(i => i.album === S.albums);
   const albumGems = S.oldAlbumGems === S.albums - 1 ? GEMS_PER_ALBUM * (ev() === 'gems' ? 2 : 1) : 0; S.oldAlbumGems = null; if (albumGems) { S.gems += albumGems; owe('gems'); }
   if (it) { S.owned[it.id] = true; S.newItems = [...(S.newItems || []), it.id]; }
-  const bigNow = albumBigAt(S.albums); boxGive('small', 2); if (bigNow) boxGive('big');   // Build 292: 2 Small every album, a Big every third
+  const bigNow = albumBigAt(S.albums); boxGive('small', ALBUM_BOXES); if (bigNow) boxGive('big');   // Build 292: 2 Small every album, a Big every third
   buildRoom(); save(); render(); sfx('move'); syncChart(true);
   // the big moment: your artist on the glowing stage with gold rays and sparkles (wearing the new exclusive if there is one)
   const prev = `<div class="dresser album-stage" style="width:100%"><span class="arays"></span><span class="spot"></span>${stageSparks(14)}${bigArtist(it ? Object.assign({}, S.equip, { [it.slot]: it.id }) : S.equip)}</div>`;
@@ -7437,6 +7463,7 @@ function grant(id) {
   sfx(o.gemsOut ? 'gems' : 'bling'); save(); render();
 }
 function closeSheet() {
+  if (sheetKey === 'labels') LB.tab = 'home';   // Build 380: the label screen always reopens on Members
   const albumDone = !!document.querySelector('#sheet .album-pop');   // Build 308: starting the next run after an album gets confetti, like opening a new map
   styleModal = null; floatClose();
   $('app').classList.remove('lbopen');
@@ -9169,7 +9196,7 @@ function openTab(tab) {
         <div class="tour" role="list" aria-label="Tour progress">${tourStops}</div>
         <details class="more chev"><summary>All stops</summary><div style="display:flex;flex-direction:column;gap:8px">${allLocs.map((l, i) => `<div class="loc ${i === S.loc ? 'now' : i < S.loc ? 'done' : ''}"><span class="dot"></span>${l}${i === S.loc ? ' · you are here' : ''}</div>`).join('')}</div></details>
       </div>
-        <div class="hinfo-txt" ${hinfoOpen.albums ? '' : 'hidden'}><p>Finish every map to drop an album. It restarts you at the first stop of the next tour with +${pctTxt(fameBonusAt((S.albums || 0) + 1) - fameBonus())} more All Profit, forever. Fame grows with every album and levels off at +${pctTxt(fameBonusAt(1e9))}. It adds to the same All Profit pool as your outfits. Every station pays 2 gems at Lv 25, 50, 75 and 100, again on every album. Each map move gives 2 Small Style Boxes, and each album 2 more. Exclusive outfits unlock at albums ${ITEMS.filter(i => i.album).map(i => i.album).sort((a, b) => a - b).join(', ')}. ${canAlbum ? '<b style="color:var(--cash)">Ready to drop.</b>' : S.loc < lastLoc() ? `Reach the ${last.name} and max every station there.` : `Max every station in the ${last.name} first.`}</p></div>
+        <div class="hinfo-txt" ${hinfoOpen.albums ? '' : 'hidden'}><p>Finish every map to drop an album. It restarts you at the first stop of the next tour with +${pctTxt(fameBonusAt((S.albums || 0) + 1) - fameBonus())} more All Profit, forever. Fame grows with every album and levels off at +${pctTxt(fameBonusAt(1e9))}. It adds to the same All Profit pool as your outfits. Every station pays 2 gems at Lv 25, 50, 75 and 100, again on every album. Clearing maps 1 to 5 gives 1, 1, 2, 2 and 3 Small Style Boxes, and each album gives 5. Exclusive outfits unlock at albums ${ITEMS.filter(i => i.album).map(i => i.album).sort((a, b) => a - b).join(', ')}. ${canAlbum ? '<b style="color:var(--cash)">Ready to drop.</b>' : S.loc < lastLoc() ? `Reach the ${last.name} and max every station there.` : `Max every station in the ${last.name} first.`}</p></div>
       </div>
       <div class="sec"><h3>Plaques <button class="hinfo" data-hinfo="plaques" aria-label="About plaques" aria-expanded="${!!hinfoOpen.plaques}">i</button> <small class="h3note">${clearsOf().filter(Boolean).length + (euOn ? clearsOf('eu').filter(Boolean).length : 0)} of ${allLocs.length * (euOn ? 2 : 1)} maps cleared</small></h3>
         ${euOn ? '<p class="plq-tour">USA Tour</p>' : ''}${plaqueRow(clearsOf())}
@@ -9395,7 +9422,7 @@ function openTab(tab) {
       <div class="adrop">${fameBonusAt((S.albums || 0) + 1) > fameBonus() + 1e-9 ? `<div class="adrop-fame"><small>Fame bonus</small><b>+${pctTxt(fameBonus())}<i>→</i>+${pctTxt(fameBonusAt((S.albums || 0) + 1))}</b><span>All Profit, forever</span></div>`
           : `<div class="adrop-fame"><small>Fame bonus · maxed</small><b>+${pctTxt(fameBonus())}</b><span>All Profit, forever</span></div>`}
         ${(S.albums || 0) + 1 >= 10 ? `<p class="adrop-next">Next run: the <b>${TOUR_NAME[nextTour((S.albums || 0) + 1)]}</b></p>` : ''}
-        <div class="adrop-rew">${S.oldAlbumGems === (S.albums || 0) ? `<span class="adc">${GEM_MINI}<b>+${GEMS_PER_ALBUM}</b></span>` : ''}<span class="adc" aria-label="2 Small Style Boxes">${boxArt('small', 26)}<b>×2</b></span>${albumBigAt((S.albums || 0) + 1) ? `<span class="adc" aria-label="1 Big Style Box">${boxArt('big', 26)}<b>×1</b></span>` : ''}${nextExclusive() && nextExclusive().album === (S.albums || 0) + 1 ? `<span class="adc" aria-label="Exclusive outfit">${itemArt(nextExclusive(), 28)}<b>New look</b></span>` : ''}</div>
+        <div class="adrop-rew">${S.oldAlbumGems === (S.albums || 0) ? `<span class="adc">${GEM_MINI}<b>+${GEMS_PER_ALBUM}</b></span>` : ''}<span class="adc" aria-label="${ALBUM_BOXES} Small Style Boxes">${boxArt('small', 26)}<b>×${ALBUM_BOXES}</b></span>${albumBigAt((S.albums || 0) + 1) ? `<span class="adc" aria-label="1 Big Style Box">${boxArt('big', 26)}<b>×1</b></span>` : ''}${nextExclusive() && nextExclusive().album === (S.albums || 0) + 1 ? `<span class="adc" aria-label="Exclusive outfit">${itemArt(nextExclusive(), 28)}<b>New look</b></span>` : ''}</div>
         <p class="adrop-l"><b>Keep</b>gems, items, outfits, plaques, perks &amp; Pass</p><p class="adrop-l lose"><b>Reset</b>cash, levels, crew &amp; upgrades</p></div>
       <button class="cta pink" data-album>Drop album #${(S.albums || 0) + 1}</button><button class="ghost" data-close>Not yet</button>`);
   } else if (tab === 'shopinfo') { const T = SHOP_INFO[shopInfoKey] || SHOP_INFO.skips;
@@ -9848,7 +9875,8 @@ function render() {
 
   const now = Date.now();
   const hb = $('hypeBtn');
-  $('hypeLbl').textContent = hypeOn() ? hms(S.hypeUntil - now) : hypeTxt() + ' Hype';
+  { const add = hypeAdAdd(), txt = hypeOn() ? hms(S.hypeUntil - now) : 'x' + fmtX(hypeX()) + ' Hype', sub = add > 0 ? '+' + (Math.round(add / 6000) / 10).toString().replace(/\.0$/, '') + ' min' : 'Full';
+    if ($('hypeLbl').textContent !== txt) $('hypeLbl').textContent = txt; const hs = $('hypeSub'); if (hs && hs.textContent !== sub) hs.textContent = sub; }
 
   { const e = ev(), b = $('eventsBtn'), w = null, enc = encore();
     b.hidden = !S.onboarded; b.style.setProperty('--evc', e ? EVENTS[e].color : 'transparent'); b.classList.toggle('live', !!e);
