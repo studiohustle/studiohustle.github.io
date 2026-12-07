@@ -3332,6 +3332,29 @@ html .pet-mc .itc-feed svg { width: 30px !important; height: 30px !important; }
 .upload .ld-tip { bottom: calc(env(safe-area-inset-bottom, 0px) + 14vh) !important; font-size: 15px !important; color: rgba(255,255,255,.86) !important; left: 32px !important; right: 32px !important; }
 /* Build 386: flat text on purple buttons (no drop shadow) */
 .cta, .hire, .lb-big, .tab-hype, .tab-hype *, #upBtn, #upBtn *, [data-buy] *, .cta *, .hire *, .lb-big * { text-shadow: none !important; }
+/* Build 387: Studio Times sign (main maps) + newsletter */
+.stsign { position: absolute; left: 262px; top: 56px; width: 68px; height: 88px; padding: 0; border: 0; background: none; z-index: 5; cursor: pointer; filter: drop-shadow(0 3px 0 rgba(20,18,42,.25)); -webkit-tap-highlight-color: transparent; }
+.stsign svg { display: block; overflow: visible; } .stsign:active { transform: translateY(1px); }
+.stsign .st-bang { display: none; } .stsign.unread .st-bang { display: inline; }
+#evbp .evbp.pp.sttimes { padding: 0 !important; height: min(480px, 58vh, calc(100vh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 120px)); display: flex !important; flex-direction: column; overflow: hidden; }
+.sttimes .st-top { flex: none; padding-bottom: 8px; border-bottom: 1.5px solid #ECE7F8; } .sttimes .st-date { margin: -4px 0 0; text-align: center; font: 800 13px var(--body); color: #7B54D6; }
+.sttimes .st-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 12px 0 16px; }
+.sttimes .st-hero { margin: 0 16px 10px; padding: 12px 14px; border-radius: 14px; background: #F3EEFF; display: flex; flex-direction: column; gap: 4px; }
+.sttimes .st-hero b { font: 400 17px var(--display); color: #14122A; } .sttimes .st-hero span { font: 600 14px/1.4 var(--body); color: #3B3558; }
+.sttimes .st-list { list-style: none; margin: 0 16px; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+.sttimes .st-list li { display: grid; grid-template-columns: 52px 1fr; gap: 8px; align-items: baseline; font: 600 14px/1.4 var(--body); color: #2A2448; text-align: left; }
+.sttimes .st-list i { justify-self: start; font: 400 10px/1 var(--display); font-style: normal; color: #fff; padding: 4px 6px; border-radius: 6px; }
+.sttimes .st-foot { flex: none; padding: 12px 0 20px; border-top: 1.5px solid #ECE7F8; } .sttimes .st-dc { margin: 0 16px; }
+/* Build 387: Studio Times row at the top of Settings, gear "!" while unread, compact cloud-save Retry */
+#settings { position: relative; } #settings #stDot { top: 6px; right: 1px; }
+.st-row { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; background: #F3EEFF; border: 2px solid #E2D6FF; }
+.st-row .st-ic { flex: none; width: 46px; height: 46px; border-radius: 11px; background: #3B2A6E; border: 2px solid #14122A; display: grid; place-items: center; }
+.st-row .st-t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; text-align: left; }
+.st-row .st-t b { font: 400 15px var(--display); color: #14122A; } .st-row .st-t > span { font: 700 12.5px var(--body); color: #7B54D6; }
+.st-row .st-t em { font: 600 12.5px/1.3 var(--body); font-style: normal; color: #5A5478; }
+.st-row .hire { position: relative; flex: none; }
+.cs-err { display: flex; align-items: center; gap: 10px; } .cs-err .cs-t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; text-align: left; }
+.cs-err .hire { flex: none; min-width: 0; padding: 0 14px; }
 </style>
 </head>
 <body>
@@ -3400,7 +3423,7 @@ html .pet-mc .itc-feed svg { width: 30px !important; height: 30px !important; }
       </button>
     </div>
     </div>
-    <button class="icon-btn" id="settings" aria-label="Settings">
+    <button class="icon-btn" id="settings" aria-label="Settings"><span class="bang" id="stDot" hidden>!</span>
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg>
     </button>
   </header>
@@ -4940,7 +4963,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 386, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 387, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -5531,7 +5554,7 @@ function migrateEcon() {
   S.econV = 2; S.upgV = UPG_V;   // converted straight onto the current lists
 }
 function fresh() {
-  return Object.assign(runState(0), { resetV: 1, econV: 2, upgV: UPG_V, mgV: 1, hypeV: 1, vaultV: 2, vault: {}, gems: 25, albums: 0, maxLoc: 0, tour: 'usa', clearsEU: [], mapPaidEU: 0, hypeUntil: 0, crateReady: 0, stats: { upgrades: 0, unlocks: 0, hires: 0, crates: 0, hypes: 0, maxLevel: 1, lifetime: 0, payouts: 0, playSec: 0, ads: 0 }, goalsDone: {}, owned: { basic: true }, equip: { top: 'basic', hat: null, neck: null, face: null }, perks: {}, skin: SKINS[3], phones: PHONES[0],
+  return Object.assign(runState(0), { resetV: 1, econV: 2, upgV: UPG_V, mgV: 1, hypeV: 1, vaultV: 2, vault: {}, gems: 25, albums: 0, maxLoc: 0, tour: 'usa', clearsEU: [], mapPaidEU: 0, stRead: ST.id, hypeUntil: 0, crateReady: 0, stats: { upgrades: 0, unlocks: 0, hires: 0, crates: 0, hypes: 0, maxLevel: 1, lifetime: 0, payouts: 0, playSec: 0, ads: 0 }, goalsDone: {}, owned: { basic: true }, equip: { top: 'basic', hat: null, neck: null, face: null }, perks: {}, skin: SKINS[3], phones: PHONES[0],
     buyMode: 1, vol: { master: 80, music: 20, sfx: 80 }, volV: 3, daily: { last: '', streak: 0 }, last: Date.now() });
 }
 
@@ -5781,7 +5804,7 @@ const KEY = TEST ? 'artist-tycoon-test' : PLAYTEST ? 'studio-hustle-playtest' : 
 function load() {
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) { const s = Object.assign(fresh(), { econV: 1, upgV: 1, mgV: null, hypeV: null, vaultV: null, resetV: null }, JSON.parse(raw)); if (!LOCATIONS[s.loc]) s.loc = 0; return s; }   // a save without a version predates Model B
+    if (raw) { const s = Object.assign(fresh(), { econV: 1, upgV: 1, mgV: null, hypeV: null, vaultV: null, resetV: null, stRead: 0 }, JSON.parse(raw)); if (!LOCATIONS[s.loc]) s.loc = 0; return s; }   // a save without a version predates Model B
   } catch (e) {}
   return null;
 }
@@ -5971,6 +5994,7 @@ function buildRoom() {
     return `<div class="crew${st.slot < 2 || st.slot === 5 ? ' rt' : ''}" id="crew-${st.id}" style="left:${l + w / 2 - 31 + (st.slot % 2 && st.slot < 4 ? 16 * ART_SC : 0)}px;top:${t + h - 58}px" hidden>${crewFigure(loc.id + st.id)}</div>`;
   }).join('') + (loc.event ? evBirds(loc.event, rows().H) : '');
   if (loc.event) evCullDecor();
+  stSign(loc);
   // decor follows the layout: the middle rug sits between the rows, the couch area stays at the bottom, walls stretch
   const Rw = rows();
   $('roomArt').querySelectorAll(':scope > .abs:not(.outside)').forEach(el => {
@@ -6770,8 +6794,7 @@ function finishArrival() {
   if (!S.arrival) return;
   delete S.arrival; save();
   closeSheet(); sfx('pop'); confetti();
-  if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { const t0 = performance.now(), D = 900;   // Build 385: zoom straight in from 75%
-    const f = now => { const k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 3); landF = .75 + .25 * e; applyPan(); if (k < 1) requestAnimationFrame(f); else { landF = 1; applyPan(); } }; landF = .75; applyPan(); requestAnimationFrame(f); }
+
 }
 function confetti() {
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -9084,7 +9107,7 @@ function mergeCareer(keep, other) {
 }
 async function cloudLoad() {
   const p = Cloud.pend; if (!p || !p.row) return;
-  const c = cloud(), n = Object.assign(fresh(), { econV: 1, upgV: 1, mgV: null, hypeV: null, vaultV: null, resetV: null }, p.row.data), keepCode = (p.row.data.cloud || {}).code;
+  const c = cloud(), n = Object.assign(fresh(), { econV: 1, upgV: 1, mgV: null, hypeV: null, vaultV: null, resetV: null, stRead: 0 }, p.row.data), keepCode = (p.row.data.cloud || {}).code;
   if (p.sameUser) n.cloud = Object.assign({}, c, { code: keepCode || c.code, friends: (p.row.data.cloud || {}).friends || c.friends, backedAt: Date.now(), lastUp: Date.parse(p.row.updated_at), created: false, synced: -1 });
   else { await dropGuest(p.old);
     n.cloud = { uid: p.d.user.id, at: p.d.access_token, rt: p.d.refresh_token, exp: Date.now() + (p.d.expires_in || 3600) * 1000, email: p.email, code: keepCode || null, friends: (p.row.data.cloud || {}).friends || [], created: false, synced: -1, backedAt: Date.now(), lastUp: Date.parse(p.row.updated_at) }; }
@@ -9118,7 +9141,7 @@ function csStatus() {
   const c = cloud();
   const when = c.backedAt ? 'Backed up ' + agoTxt(c.backedAt) : Cloud.err ? 'Backup paused' : 'Backing up now…';
   const status = c.email ? `<b>Protected</b><span>${maskEmail(c.email)} · ${when.charAt(0).toLowerCase() + when.slice(1)}</span>`
-    : `<b>${c.backedAt ? when : Cloud.err ? 'Backup paused' : 'Backing up now…'}</b><span>${!c.backedAt && Cloud.err ? Cloud.err + ' Your progress is safe on this phone.' : 'Saved to this device\'s guest account'}</span>${Cloud.err ? '<button class="hire" data-backup-retry>Try again</button>' : ''}`;
+    : `${Cloud.err ? `<div class="cs-err"><div class="cs-t"><b>Backup paused</b><span>Your progress is safe on this phone.</span></div><button class="hire" data-backup-retry>Retry</button></div>` : `<b>${c.backedAt ? when : 'Backing up now…'}</b><span>Saved to this device\'s guest account</span>`}`;
   return status;
 }
 function cloudSec() {
@@ -9845,7 +9868,7 @@ function openTab(tab) {
       <div class="days">${cells}</div>
       <button class="cta" ${ready ? 'data-claim' : 'disabled'}>${ready ? 'Claim day ' + today : 'Come back tomorrow'}</button>`); dailyJust = 0;
   } else if (tab === 'settings') {
-    openSheet(`<div class="sheet-head"><h2>Settings</h2>${closeBtn()}</div>
+    openSheet(`<div class="sheet-head"><h2>Settings</h2>${closeBtn()}</div>${stRow()}
       <div class="vols">${[['master', 'Master'], ['music', 'Music'], ['sfx', 'Sound effects']].map(([k, l]) => `
         <div class="vol"><label for="vol-${k}">${l}</label><input type="range" id="vol-${k}" data-vol="${k}" min="0" max="100" step="1" value="${Math.round(volOf(k) * 100)}" style="--p:${Math.round(volOf(k) * 100)}%"><output id="out-${k}">${Math.round(volOf(k) * 100)}</output></div>`).join('')}
       </div>
@@ -10518,6 +10541,55 @@ function profStage(p, me) {
   const skin = me ? S.skin : p.skin, ph = me ? S.phones : p.ph;
   return `<div class="pp-stage" style="--skin:${skin || '#C68B5E'};--phones:${ph === 'none' || !ph ? PHONES[0] : ph};--phtrim:${phTrim(ph)}"><div class="pp-col">${slot('top')}${slot('hat')}${pslot(0)}</div>
     <div class="dresser pp-art"><span class="spot"></span>${bigArtist(eq, bt, lk)}${onStage}</div><div class="pp-col">${slot('neck')}${slot('face')}${pslot(1)}</div></div>`;
+}
+// Build 387: Studio Times. One issue at a time; a new issue only when at least ~10 changes players will notice
+// have piled up, or for one big feature. The sign stands on main maps only (never event maps). Opening the issue marks it read
+// (S.stRead travels with the cloud save); new players start with the current issue already read.
+const ST = { id: 1, build: 387, date: 'Dec 6, 2026',
+  hero: ['Player cards with pets', 'Tap anyone on your label, an event leaderboard or The Charts to see their artist, outfit and both pets, with item levels. Cards stay up to date as players change their look.'],
+  items: [['NEW', 'A fresh purple look for buttons across the game.'],
+    ['NEW', 'A Legendary egg is guaranteed within 20 Pet Boxes.'],
+    ['NEW', 'Hold the Style Tokens button to fill an outfit\u2019s level bar.'],
+    ['NEW', 'Holding an upgrade button keeps going, speeds up, and resumes when you have the cash.'],
+    ['NEW', 'Albums earn label XP on their own daily allowance.'],
+    ['NEW', 'Label Boxes x5 at label level 33 and x6 at level 40.'],
+    ['NEW', 'Add a friend or invite a player straight from their Charts card.'],
+    ['NEW', 'Label owners can invite anyone, even below the album requirement.'],
+    ['NEW', 'Long-term goal: make 1,000,000 tracks for 2,000 gems.'],
+    ['TWEAK', 'Map clears give 1, 1, 2, 2, then 3 Small Boxes; albums give 5. The Big Box every third album is retired.'],
+    ['FIX', 'Your rank on The Charts no longer gets stuck after you sign in again.']] };
+const stUnread = () => S && (S.stRead || 0) < ST.id;
+const stSignSvg = () => `<svg viewBox="0 0 68 88" width="68" height="88" overflow="visible" aria-hidden="true">
+  <ellipse cx="17.5" cy="86" rx="7" ry="2.2" fill="#14122A" opacity=".28"/><ellipse cx="50.5" cy="86" rx="7" ry="2.2" fill="#14122A" opacity=".28"/>
+  <rect x="15" y="62" width="5" height="24" rx="1.5" fill="#3A2E5C" stroke="#14122A" stroke-width="2"/><rect x="48" y="62" width="5" height="24" rx="1.5" fill="#3A2E5C" stroke="#14122A" stroke-width="2"/>
+  <rect x="2" y="2" width="64" height="62" rx="6" fill="#3B2A6E" stroke="#14122A" stroke-width="2.5"/>
+  <rect x="7" y="7" width="54" height="11" rx="3" fill="#14122A"/><text x="34" y="15.4" text-anchor="middle" font-family="Bungee, sans-serif" font-size="6.2" fill="#FFFFFF" textLength="46" lengthAdjust="spacingAndGlyphs">STUDIO TIMES</text>
+  <g transform="rotate(-3 34 40)"><rect x="10" y="22" width="48" height="37" rx="2" fill="#F3EEFF" stroke="#14122A" stroke-width="1.6"/>
+  <rect x="14" y="27" width="40" height="4.2" rx="2" fill="#14122A"/><rect x="14" y="34" width="28" height="3.4" rx="1.7" fill="#A77BFF"/>
+  <rect x="14" y="41" width="38" height="2.6" rx="1.3" fill="#8A84A8"/><rect x="14" y="46" width="32" height="2.6" rx="1.3" fill="#8A84A8"/><rect x="14" y="51" width="35" height="2.6" rx="1.3" fill="#8A84A8"/>
+  <circle cx="34" cy="23" r="2.6" fill="#E5533D" stroke="#14122A" stroke-width="1.2"/></g>
+  <g class="st-bang"><circle cx="63" cy="4" r="6.5" fill="#E5533D" stroke="#14122A" stroke-width="2"/><text x="63" y="7.4" text-anchor="middle" font-family="Bungee, sans-serif" font-size="8.5" fill="#fff">!</text></g></svg>`;
+// Build 387: no sign on the map (it fought the art); the issue lives at the top of Settings, a "!" on the gear while it's unread,
+// and a new issue opens once by itself the next time the game starts
+function stBang() { const u = stUnread(), g = $('stDot'); if (g) g.hidden = !u; }
+function stSign() { const old = $('stSign'); if (old) old.remove(); stBang(); }
+const stRow = () => `<div class="sec st-sec"><h3>What\u2019s new</h3><div class="st-row"><span class="st-ic"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="1.5" fill="#F3EEFF" stroke="#14122A" stroke-width="1.5" transform="rotate(-3 12 12)"/><rect x="6.5" y="7" width="11" height="2.2" rx="1.1" fill="#14122A"/><rect x="6.5" y="10.8" width="7.5" height="1.7" rx=".85" fill="#A77BFF"/><rect x="6.5" y="14" width="10" height="1.3" rx=".65" fill="#8A84A8"/><rect x="6.5" y="16.6" width="8.5" height="1.3" rx=".65" fill="#8A84A8"/></svg></span>
+  <span class="st-t"><b>Studio Times</b><span>Build ${ST.build} \u00b7 ${ST.date}</span><em>${ST.hero[0]} + ${ST.items.length} more</em></span><button class="hire" data-st-open>Read${stUnread() ? '<span class="bang">!</span>' : ''}</button></div></div>`;
+document.addEventListener('click', e => { if (e.target.closest('[data-st-open]')) { sfx('tap'); stOpen(); } });
+setTimeout(function stAuto(n = 0) { if (n > 90 || (S && !stUnread())) return;   // wait (up to ~3 min) for a quiet moment: no tutorial, sheet, box or arrival
+  const free = S && S.onboarded && !tutActive() && !isEv() && !S.arrival && $('scrim').hidden && $('boxPop').hidden && !$('evbp') && !document.querySelector('.loading, .ld-scr');
+  if (free) return stOpen(); setTimeout(() => stAuto(n + 1), 2000); }, 4000);
+function stOpen() {
+  const old = $('evbp'); if (old) old.remove();
+  const C = { NEW: '#2F9E5A', FIX: '#E5533D', TWEAK: '#7B54D6' };
+  const d = document.createElement('div'); d.id = 'evbp'; d.className = 'evbp-scrim';
+  d.innerHTML = `<div class="evbp pp sttimes" role="dialog" aria-label="Studio Times"><div class="st-top"><div class="evbp-h"><b>Studio Times</b>${ppX('data-evbpx')}</div><p class="st-date">Build ${ST.build} \u00b7 ${ST.date}</p></div>
+    <div class="st-body"><div class="st-hero"><b>${ST.hero[0]}</b><span>${ST.hero[1]}</span></div>
+    <ul class="st-list">${ST.items.map(([t, x]) => `<li><i style="background:${C[t]}">${t}</i><span>${x}</span></li>`).join('')}</ul></div>
+    ${typeof DISCORD === 'string' && DISCORD ? `<div class="st-foot"><a class="cta discord st-dc" href="${DISCORD}" target="_blank" rel="noopener" data-discord><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5z" fill="#fff" stroke="#14122A" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="9.6" r="1.4" fill="#14122A"/><circle cx="15" cy="9.6" r="1.4" fill="#14122A"/></svg>Join our Discord</a></div>` : ''}</div>`;
+  document.body.appendChild(d);
+  if (stUnread()) { S.stRead = ST.id; save(); track('studio-times-open'); }
+  stBang(); if (sheetKey === 'settings') openTab('settings');
 }
 const ppX = attr => `<button class="lb-x gx pp-x" ${attr} aria-label="Close">${GAME_X}</button>`;
 // a standalone floating card (event leaderboard, The Charts); the label draws the same pieces inside its own modal
@@ -12370,7 +12442,7 @@ const petHaveSp = sp => !!(S && S.pet && Object.keys(S.pet.have || {}).some(k =>
 function start(data) {
   setTimeout(onAudioState, 0);   // a tap on the loading screen may already have woken the audio: start the music as soon as the game is up
   syncShine(document);
-  S = (data && data.state) ? Object.assign(fresh(), { econV: 1, upgV: 1, mgV: null, hypeV: null, vaultV: null, resetV: null }, data.state) : (load() || fresh());
+  S = (data && data.state) ? Object.assign(fresh(), { econV: 1, upgV: 1, mgV: null, hypeV: null, vaultV: null, resetV: null, stRead: 0 }, data.state) : (load() || fresh());
   if (S.resetV == null && !TEST) alphaReset();   // Build 163: one-time alpha reset, before any other migration
   if (S.owned && S.owned.founder && !S.owned.trailblazer) { S.owned.trailblazer = true; S.newItems = [...(S.newItems || []), 'trailblazer']; }   // Build 334: every founder gets the Trailblazer Jacket
   S.tour = S.tour === 'eu' ? 'eu' : 'usa'; delete S.flight; if (!Array.isArray(S.clearsEU)) S.clearsEU = []; if (S.mapPaidEU == null) S.mapPaidEU = 0; setTour();   // Build 317: saves from before the European Tour stay on the USA Tour
