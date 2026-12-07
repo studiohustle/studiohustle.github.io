@@ -3379,6 +3379,29 @@ html .pethelp-mc .lb-mc-h b { font-size: 17px; max-height: none; white-space: no
 @keyframes fameShine { 0% { background-position-x: 120%; } 55%, 100% { background-position-x: -20%; } }
 @keyframes fameGlint { from { background-position-y: 0, 0, 0, 0, 0, 0; } to { background-position-y: 0, -37px, -94px, -62px, -86px, 0; } }
 @media (prefers-reduced-motion: reduce) { .album-pop .amt.fame-fire { animation: none; } }
+/* Build 389: no drop shadow on the Hype button's bolt */
+html .tab-hype .htop svg { filter: none !important; }
+/* Build 389: the Donate tile carries the "!" (top right) when 10+ tokens are waiting */
+.lb-act.don { position: relative; } .lb-act.don > .bang { top: -7px; right: -7px; }
+/* Build 389: event-over floating card */
+.evres { width: min(78vw, 314px); padding: 12px 14px 16px !important; gap: 8px !important; text-align: center; }
+.evres .evres-n { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 10px; border-radius: 14px; background: #F3EEFF; }
+.evres .evres-n b { font: 400 30px/1 var(--display); color: #14122A; } .evres .evres-n span { font: 800 12px var(--body); letter-spacing: .06em; text-transform: uppercase; color: #7B54D6; }
+.evres .evres-p { margin: 4px 4px 0; font: 600 14.5px/1.4 var(--body); color: #3B3558; } .evres .evres-next { margin: 0; font: 700 13px var(--body); color: #8A84A8; }
+.evres .lb-big { width: 100%; margin-top: 4px; } .evres .evres-b { background: #fff !important; color: #7B54D6 !important; box-shadow: inset 0 0 0 2px #CBB8FF, 0 4px 0 #CBB8FF !important; }
+.evres .evres-n { margin: 2px 2px 0; } .evres .evres-go { width: 100%; margin-top: 6px; height: 48px; font-size: 16px; }
+#evbp .evbp.pp.evres { padding: 12px 16px 18px !important; }
+.evres .evres-n { margin: 2px 0 0; } .evres .evres-n span:first-child { color: #A29DB8; }
+#evbp .evbp.pp.evres { box-sizing: border-box; width: min(82vw, 330px); }
+#evbp .evres .evbp-h b { font-size: 18px; }
+/* Build 389: every round "i" uses the same flat lowercase i as the shop (Outfit, bold, upright); no serif/italic versions */
+html .pinfo, html .bp-i, html .lb-i span, html .hinfo, html .rk-i, html .pegg-i, html .evi, html .ban-i, html .sb-i { font-family: var(--body, 'Outfit', sans-serif) !important; font-style: normal !important; font-weight: 800 !important; }
+/* Build 389: event-over card: same X spot as every floating card (card has no padding; the content gets the side margins), more air */
+#evbp .evbp.pp.evres { padding: 0 0 20px !important; gap: 0 !important; }
+.evres > :not(.evbp-h) { margin-left: 18px !important; margin-right: 18px !important; width: auto !important; }
+.evres .evres-n { margin-top: 6px !important; padding: 14px 10px; }
+.evres .evres-p { margin-top: 14px !important; } .evres .evres-next { margin-top: 6px !important; }
+.evres .evres-b { margin-top: 20px !important; } .evres .evres-go { margin-top: 12px !important; } .evres .evres-p + .evres-next + .evres-go { margin-top: 20px !important; }
 </style>
 </head>
 <body>
@@ -4987,7 +5010,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 388, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 389, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -7083,7 +7106,7 @@ const lbHypesLeft = () => Math.max(0, LB_HYPES - lbSent().length);
 // or (once a day, until Labels is opened) Hype left to send to labelmates / Label Tuesday
 const lbAlert = () => { if (!S.onboarded || PREVIEW_LOCK || PLAYTEST || !LB.st) return false; const inL = !!lbL(), seen = S.lbSeen === dayKey();
   if (!inL) return !!(LB.invites || []).length;
-  return !!LB.st.claim || sboxState().tokens >= 10 || (!seen && ((lbHypesLeft() > 0 && (LB.st.members || []).length >= 2) || ev() === 'tuesday')); };
+  return !!LB.st.claim || (!seen && ((lbHypesLeft() > 0 && (LB.st.members || []).length >= 2) || ev() === 'tuesday')); };
 const lbSeason = () => { const d = new Date(); return d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0'); };
 const lbSeasonEnd = () => { const d = new Date(); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1); };
 const lbTwo = ms => { const t = Math.max(0, ms), d = Math.floor(t / 864e5), h = Math.floor(t % 864e5 / 36e5), m = Math.floor(t % 36e5 / 6e4); return d ? d + 'd ' + h + 'h' : h + 'h ' + m + 'm'; };   // two units only
@@ -7214,7 +7237,7 @@ function lbMembers() {
   return `<div class="lb-lhead"><b>Members ${ms.length}/10</b><span>Season XP</span></div>
     ${(() => {   // Build 263: Donate and Hype sit side by side in one row above the list (either one alone takes the full row)
       const tiles = [];
-      if (SRV_BOX) { const tk = sboxState().tokens; tiles.push(`<button class="lb-act don ${tk ? 'on' : 'spent'}" data-lbmodal="donate">${TK_IC(30)}<span><b>Donate</b><span>${tk ? `<em>${fmtN(tk)}</em> token${tk === 1 ? '' : 's'} ready` : '0 tokens'}</span></span></button>`); }
+      if (SRV_BOX) { const tk = sboxState().tokens; tiles.push(`<button class="lb-act don ${tk ? 'on' : 'spent'}" data-lbmodal="donate">${tk >= 10 ? '<span class="bang">!</span>' : ''}${TK_IC(30)}<span><b>Donate</b><span>${tk ? `<em>${fmtN(tk)}</em> token${tk === 1 ? '' : 's'} ready` : '0 tokens'}</span></span></button>`); }
       const solo = ms.length < 2;   // Build 265: the Hype tile is always there; alone it waits for labelmates
       tiles.push(`<button class="lb-act hype ${left && !solo ? 'on' : 'spent'}" data-lbhypehint><span class="lb-act-ic">${LB_IC.bolt}</span><span><b>Send Hype</b><span>${solo ? 'No labelmates yet' : left ? `<em>${left}/${LB_HYPES}</em> left today` : `Back in ${lbHypeLeft()}`}</span></span></button>`);
       return tiles.length ? `<div class="lb-acts">${tiles.join('')}</div>` : ''; })()}
@@ -11300,7 +11323,7 @@ function evTick() {
     if (isEv()) { const t = Math.round(rows().bk) + 'px'; if (bs.top !== t) { bs.left = ''; bs.top = t; } }
     else if (bs.top) { bs.left = ''; bs.top = ''; } }
   if (sheetKey === 'evhub' && !$('scrim').hidden) { if (!S.ev) closeSheet(); else { const e = $('evHubEnds'); if (e) { e.textContent = evLeft(S.ev.end).replace(' left', ''); e.parentNode.classList.toggle('warn', S.ev.end - Date.now() < 12 * 3600e3); } } }
-  if (S.evResult && $('scrim').hidden && !evResultShown) { evResultShown = true; openTab('evresult'); }
+  if (S.evResult && $('scrim').hidden && !$('evbp') && !evResultShown) { evResultShown = true; evResultPop(); }
   if (S.ev && !S.ev.diff && !evRunFresh()) { S.ev.diff = 'normal'; save(); }   // Build 281: runs started before Build 280 (or already under way) are Normal and join the leaderboard
   if (S.ev && S.ev.diff && !S.ev.done && evProgPct() >= 100) { S.ev.done = true; const b = evBestOf(S.ev.id);   // Build 280: a finish opens the next difficulty for this event
     if (EV_DIFF_IDS.indexOf(S.ev.diff) > EV_DIFF_IDS.indexOf(b)) S.evBest = Object.assign({}, S.evBest, { [S.ev.id]: S.ev.diff }); evSrvNext = 0;
@@ -11530,6 +11553,17 @@ function evHub() {
     <div class="evh-list evq">${pass}${evQuests()}</div>
     <div class="evh-foot">${foot}<div class="evh-ends ${left < 12 * 3600e3 ? 'warn' : ''}">Event ends in: <b id="evHubEnds">${evLeft(S.ev.end).replace(' left', '')}</b></div></div>`;
 }
+function evResultPop() { const r = S.evResult; if (!r) return; S.evResult = null; save();
+  const parts = [r.got.gems ? r.got.gems + ' gems' : '', r.got.skips ? r.got.skips + ' Time Skip' + (r.got.skips > 1 ? 's' : '') : '', r.got.frenzy ? r.got.frenzy + ' Fan Frenz' + (r.got.frenzy > 1 ? 'ies' : 'y') : '', r.got.bk ? Object.entries(r.got.bk).map(([k, n]) => boxCountTxt(k, n)).join(', ') : r.got.boxes ? r.got.boxes + ' Event Box' + (r.got.boxes > 1 ? 'es' : '') : '', ...r.got.items.map(i => itemById(i).name), r.got.badge ? r.got.badge + ' badge' : ''].filter(Boolean);
+  const old = $('evbp'); if (old) old.remove();
+  const d = document.createElement('div'); d.id = 'evbp'; d.className = 'evbp-scrim';
+  d.innerHTML = `<div class="evbp pp evres" role="dialog" aria-label="${r.title} is over"><div class="evbp-h"><b>${r.title}</b>${ppX('data-evbpx')}</div>
+    <div class="evres-n"><span>Event over</span><b>${r.tier} of ${EV_TIERS}</b><span>tasks done</span></div>
+    <p class="evres-p">${r.pass ? 'Mini Pass. ' : ''}${parts.length ? 'Delivered now: ' + parts.join(', ') + '.' : 'Every reward was already claimed.'}</p>
+    <p class="evres-next">Next long event: Thursday</p>
+    ${r.got.badge ? '<button class="lb-big evres-b" data-evbadges="events">See my badges</button>' : ''}<button class="cta evres-go" data-evbpx>Back to my career</button></div>`;
+  document.body.appendChild(d); }
+document.addEventListener('click', e => { if (e.target.closest('#evbp [data-evbadges]')) { const o = $('evbp'); if (o) o.remove(); } }, true);
 function evSheet(tab) {
   const d = evDef();
   if (tab === 'evhub') return evHub();
