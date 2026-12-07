@@ -3355,6 +3355,30 @@ html .pet-mc .itc-feed svg { width: 30px !important; height: 30px !important; }
 .st-row .hire { position: relative; flex: none; }
 .cs-err { display: flex; align-items: center; gap: 10px; } .cs-err .cs-t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; text-align: left; }
 .cs-err .hire { flex: none; min-width: 0; padding: 0 14px; }
+/* Build 388: "How pets work" is a fixed-height card like Studio Times: title and X stay put, the text scrolls */
+.lb-mc.pet-mc.pethelp-mc { height: min(480px, 58vh, calc(100vh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 120px)); display: flex; flex-direction: column; overflow: hidden; }
+.pethelp-mc .lb-mc-h { flex: none; padding-bottom: 10px; border-bottom: 1.5px solid #ECE7F8; }
+.pethelp-mc .pethelp { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 12px 2px 16px; }
+/* Build 388: flat icons on the shop tab and the gem + (no drop shadow) */
+html .shopb svg, html #buyGems svg { filter: none !important; }
+html .lb-modal.pethelp-mc-bg { align-items: center; padding-top: 16px; }
+html .lb-modal .lb-mc.pet-mc.pethelp-mc { width: min(78vw, 314px); }
+html .pethelp-mc .lb-mc-h { height: auto; min-height: 52px; margin: -8px 0 0; }
+html .pethelp-mc .lb-mc-h b { font-size: 17px; max-height: none; white-space: nowrap; padding: 0 48px; }
+/* Build 388: the Fame line shines like the rank emblems: a lit-gold gradient (light top-left, deep gold bottom-right), a shine that sweeps
+   across, and small glints drifting up, all inside the letters only */
+.album-pop .amt.fame-fire { color: transparent !important; -webkit-text-fill-color: transparent; text-shadow: none !important;
+  background-image: linear-gradient(105deg, transparent 42%, rgba(255,255,255,.9) 50%, transparent 58%),
+    radial-gradient(1.3px 1.3px at 27% 61%, #FFFFFF 60%, transparent 100%), radial-gradient(1px 1px at 71% 18%, #FFFFFF 60%, transparent 100%),
+    radial-gradient(1.1px 1.1px at 46% 83%, #FFFBE0 60%, transparent 100%), radial-gradient(1.2px 1.2px at 62% 44%, #FFFFFF 60%, transparent 100%),
+    linear-gradient(160deg, #FFF0A9 0%, #FFD93D 46%, #B89C2C 100%);
+  background-size: 300% 100%, 29px 37px, 23px 47px, 33px 31px, 19px 43px, 100% 100%; background-repeat: no-repeat, repeat, repeat, repeat, repeat, no-repeat;
+  -webkit-background-clip: text; background-clip: text;
+  filter: drop-shadow(0 2px 0 #6B4E00);
+  animation: fameShine 2.6s ease-in-out infinite, fameGlint 3.2s linear infinite; }
+@keyframes fameShine { 0% { background-position-x: 120%; } 55%, 100% { background-position-x: -20%; } }
+@keyframes fameGlint { from { background-position-y: 0, 0, 0, 0, 0, 0; } to { background-position-y: 0, -37px, -94px, -62px, -86px, 0; } }
+@media (prefers-reduced-motion: reduce) { .album-pop .amt.fame-fire { animation: none; } }
 </style>
 </head>
 <body>
@@ -4963,7 +4987,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 387, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 388, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -6832,6 +6856,35 @@ function albumUpload(n, done) {
 const MAYA_ALBUM = ['Your first album is out! We started with a desk and a dream. Now let’s take that sound even further.',
   'Another album, another step forward. You’re building a catalogue—and a name for yourself.',
   'From apartment recordings to stadium lights. Look how far you’ve come! Let’s make the next record count.'];
+const MAYA_MILE = { 5: 'Five albums. Most artists never make it past their second. You’re not most artists.',
+  10: 'Album ten. I remember when you asked me if anyone would ever listen. Look around.',
+  fame: 'Your name opens every door now. From here on, it’s not about getting famous. It’s about what you do with it.',
+  25: 'Twenty-five records. Somewhere, a kid is learning to produce from your old stuff.',
+  50: 'Fifty albums. I stopped counting plaques a long time ago. I count the people you’ve inspired now.',
+  100: 'One hundred. I don’t have a speech for this one. Just… thank you for letting me be part of it.' };
+const MAYA_POOL = ['Some critics called the last one a risk. Good. The safe records are the ones nobody remembers.',
+  'Take the win tonight. Tomorrow we chase the next one.',
+  'I read every comment. Okay, most of them. The good ones make my whole week.',
+  'The numbers are nice, but the music is the point. Don’t let anyone tell you different.',
+  'You sounded different on this one. Braver. Keep that.',
+  'A fan sent us a video of her singing your hook at her graduation. I may have cried a little.',
+  'Rest is part of the work. Drink some water before you start the next one.',
+  'Every artist you looked up to had an album like this. The one where they found their sound.',
+  'I’ve managed a lot of artists. You’re the one who still shows up early.',
+  'Not every record has to be a hit. Some just have to be honest.',
+  'The label wants more of the same. I told them you don’t do ‘the same.’',
+  'Funny how the late-night sessions always turn into the best tracks.',
+  'Somebody out there just found you for the first time. Imagine hearing your whole catalogue in one go.',
+  'Okay, I’ll admit it. I’ve had this one on repeat all week.',
+  'Your old landlord asked for free tickets. I said we’d think about it.',
+  'Big crowds are great. But don’t forget the five people at your first show. They’re still here.'];
+function mayaAlbumLine(a) {
+  if (a <= 3) return MAYA_ALBUM[a - 1];
+  if (fameBonusAt(a - 1) < FAME_BONUS_MAX - 1e-9 && fameBonusAt(a) >= FAME_BONUS_MAX - 1e-9) return MAYA_MILE.fame;
+  if (MAYA_MILE[a]) return MAYA_MILE[a];
+  if (!Array.isArray(S.mayaBag) || !S.mayaBag.length) { const b = MAYA_POOL.map((_, i) => i); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; }
+    if (b[0] === S.mayaLast && b.length > 1) b.push(b.shift()); S.mayaBag = b; }   // a fresh shuffle never opens with the line she just said
+  const i = S.mayaBag.shift(); S.mayaLast = i; return MAYA_POOL[i]; }
 const MAYA_ALBUM_LATER = ['Another album out in the world. Let’s keep building your legacy!', 'The catalogue keeps growing. Ready for the next chapter?', 'New album, new momentum. Let’s put that boost to work!'];
 const ALBUM_BIG_EVERY = 3;   // Build 292: a free Big Style Box on albums 3, 6, 9... (was every album)
 const albumBigAt = n => false;   // Build 379: retired (was a Big Box every third album)
@@ -6863,11 +6916,11 @@ function dropAlbum() {
   // the big moment: your artist on the glowing stage with gold rays and sparkles (wearing the new exclusive if there is one)
   const prev = `<div class="dresser album-stage" style="width:100%"><span class="arays"></span><span class="spot"></span>${stageSparks(14)}${bigArtist(it ? Object.assign({}, S.equip, { [it.slot]: it.id }) : S.equip)}</div>`;
   dexAlbum();   // Build 288: the album 5 letter / album 10 reveal play when this panel closes
-  const mayaLine = S.albums > (S.mayaAlbum || 0) ? (S.albums <= 3 ? MAYA_ALBUM[S.albums - 1] : MAYA_ALBUM_LATER[(S.albums - 4) % MAYA_ALBUM_LATER.length]) : '';
+  const mayaLine = S.albums > (S.mayaAlbum || 0) ? mayaAlbumLine(S.albums) : '';
   if (mayaLine) { S.mayaAlbum = S.albums; save(); }
   const mayaNoteH = mayaLine ? mayaNote('celebrating', mayaLine) : '';
-  albumUpload(S.albums, () => (nextSheetKey = 'albumpop', setTimeout(albumTop, 0), setTimeout(albumTop, 60), setTimeout(moreBelow, 700), openSheet(`<div class="welcome album-pop"><h2>Album #${S.albums} is out!</h2>${prev}<span class="amt" style="color:var(--gem)">Fame +${pctTxt(fameBonus())}</span><small class="acap">Permanent All Profit bonus</small>
-    <div class="arew acmp">${it ? `<span class="rchip notxt"><b>${it.name}</b><em>+${Math.round(it.bonus * 100)}%</em></span>` : ''}${albumGems + plaqueGems ? `<span class="rchip">${GEM_MINI}<b>+${albumGems + plaqueGems}</b></span>` : ''}<span class="rchip sbchip" aria-label="2 Small Style Boxes">${boxArt('small', 26)}<b>×2</b></span>${bigNow ? `<span class="rchip sbchip" aria-label="1 Big Style Box">${boxArt('big', 26)}<b>×1</b></span>` : ''}</div></div>
+  albumUpload(S.albums, () => (nextSheetKey = 'albumpop', setTimeout(albumTop, 0), setTimeout(albumTop, 60), setTimeout(moreBelow, 700), openSheet(`<div class="welcome album-pop"><h2>Album #${S.albums} is out!</h2>${prev}${fameBonusAt(S.albums - 1) < fameBonus() - 1e-9 ? (fameBonus() >= FAME_BONUS_MAX - 1e-9 ? `<span class="amt fame-fire" style="color:var(--gem)">Fame maxed! +${pctTxt(fameBonus())}</span><small class="acap">Your Fame bonus is now at its peak, forever</small>` : `<span class="amt fame-fire" style="color:var(--gem)">Fame +${pctTxt(fameBonus())}</span><small class="acap">Permanent All Profit bonus</small>`) : '<small class="acap arew-h">Your rewards</small>'}
+    <div class="arew acmp">${it ? `<span class="rchip notxt"><b>${it.name}</b><em>+${Math.round(it.bonus * 100)}%</em></span>` : ''}${albumGems + plaqueGems ? `<span class="rchip">${GEM_MINI}<b>+${albumGems + plaqueGems}</b></span>` : ''}<span class="rchip sbchip" aria-label="${ALBUM_BOXES} Small Style Boxes">${boxArt('small', 26)}<b>×${ALBUM_BOXES}</b></span>${bigNow ? `<span class="rchip sbchip" aria-label="1 Big Style Box">${boxArt('big', 26)}<b>×1</b></span>` : ''}</div></div>
     ${mayaNoteH}
     ${it ? `<button class="cta" data-equip="${it.id}" data-then="close">Wear it</button>` : ''}
     <button class="ghost" data-close>Start the next run</button>`)));
@@ -9791,7 +9844,7 @@ function openTab(tab) {
     const slotCard = sl => { const it = itemById(S.equip[sl]);
       return `<button class="slot ${it ? '' : 'empty'} ${styleSlot === sl ? 'on' : ''}" data-stab="${sl}" aria-label="${SLOTS.find(x => x[0] === sl)[1]}">${it ? itemArt(it, 50) : ic(slotIc[sl])}</button>`; };
     let grid;
-    if (styleSlot === 'pets') { grid = petPane(); petS().dot = 0; }
+    if (styleSlot === 'pets') { grid = petPane(); petS().dot = 0; petS().dotSig = petDotSig(); }
     else if (styleSlot === 'colors') {
       // Build 258: Hair, Face and Body in one vertical scroll; each picker row swipes sideways
       grid = `<div class="sec"><h3>Look</h3>${lookPick()}</div>
@@ -11944,7 +11997,9 @@ function petCheck() { if (!S || !S.onboarded || !petsOn()) return; const p = pet
   p.start = 1; p.eggs.common = (p.eggs.common || 0) + 1; p.food += PET_START_FOOD; p.dot = 1; save();
   toast('Pets unlocked! Your first egg is waiting in Style'); }
 const petDot = () => { if (!S || !S.pet || !petsOn()) return false; const p = petS();
-  return !!p.dot || PET_RAR.some(r => (p.eggs[r] || 0) > 0 && p.food + (p.fed[r] || 0) >= PET_HATCH[r]) || petMerges().length > 0; };
+  const sig = petDotSig(); return !!p.dot || (!!sig && sig !== p.dotSig); };
+// Build 388: "you can hatch / merge" only lights the dot when it's newly possible; opening the Pets tab clears it until something changes
+const petDotSig = () => { const p = petS(); return [...PET_RAR.filter(r => (p.eggs[r] || 0) > 0 && p.food + (p.fed[r] || 0) >= PET_HATCH[r]).map(r => 'h' + r), ...petMerges().map(m => m.egg ? 'e' + m.egg : 'p' + m.rar)].join(','); };
 
 // ---------- art: bold outlines like Bassline, no headphones ----------
 const PO = '#14122A';
@@ -12171,6 +12226,13 @@ function petMergeTap(id) { const all = petItems(), x = all.find(y => y.id === id
   else if (petMS.picks.includes(id)) petMS.picks = petMS.picks.filter(y => y !== id);
   else { const t = all.find(y => y.id === petMS.t); if (t && pmFits(t, x) && petMS.picks.length < pmNeed(t)) petMS.picks.push(id); }
   sfx('tap'); petMergeDraw(); }
+// put Pet Food into a pet's levels at its own rarity's prices (full levels apply at once, the rest sits in its bar); returns what didn't fit
+function petInvest(k, food) { const p = petS(), q = petParse(k); if (!q || !petLvOk(q.r)) return food;
+  let L = Math.max(1, p.lv[k] || 1);
+  while (food > 0 && L < PET_LV_MAX) { const c = petLvCost(q.r, L), need = c - (p.lvFed[k] || 0);
+    if (food >= need) { food -= need; p.lvFed[k] = 0; L++; p.lv[k] = L; p.lvSpent[k] = (p.lvSpent[k] || 0) + c; }
+    else { p.lvFed[k] = (p.lvFed[k] || 0) + food; food = 0; } }
+  return food; }
 function petMergeGo() { const p = petS(), all = petItems(), t = all.find(x => x.id === petMS.t); if (!t || petMS.picks.length !== pmNeed(t)) return;
   const nx = PET_RAR[PET_RAR.indexOf(t.r) + 1];
   if (t.egg) { p.eggs[t.r] -= pmNeed(t) + 1; petEqClean(); if (!(p.eggs[t.r] > 0) && p.fed[t.r]) { p.food += p.fed[t.r]; p.fed[t.r] = 0; }   // food in a merged-away egg comes back
@@ -12180,8 +12242,8 @@ function petMergeGo() { const p = petS(), all = petItems(), t = all.find(x => x.
     if (t.eq && slot != null) p.eq[slot] = k2;   // the pet you had on stays on, one rarity up
     let back = 0;   // Build 359: Pet Food spent leveling a pet that merged away comes back
     Object.keys(p.have).forEach(k => { if (!(p.have[k] > 0)) { delete p.have[k]; back += (p.lvSpent[k] || 0) + (p.lvFed[k] || 0); delete p.lv[k]; delete p.lvSpent[k]; delete p.lvFed[k]; } }); petEqClean();
-    if (back) p.food += back;
-    toast(`New ${petName(petParse(k2))}!${back ? ` ${fmtN(back)} Pet Food back` : ''}`); }
+    if (back) p.food += petInvest(k2, back);   // Build 388: that food levels the new pet instead; only what's past Lv 50 goes to the balance
+    toast(`New ${petName(petParse(k2))}!`); }
   track('pet/merge/' + (t.egg ? 'egg' : 'pet')); sfx('bling'); save(); applyLook(); render(); petMS = { t: null, picks: [] }; petMergeDraw(); }
 function petPane() {
   const p = petS();
@@ -12200,7 +12262,7 @@ function petPane() {
 // ---------- pet windows (inside the Style screen) ----------
 function petModalHtml() {
   const p = petS(), X = `<button class="lb-x gx" data-stymx aria-label="Close">${GAME_X}</button>`, [kind, arg] = styleModal.split('|');
-  const wrap = (rc, title, sub, body) => `<div class="lb-modal" data-stymodalbg><div class="lb-mc bp-mc pet-mc" role="dialog" aria-label="${title}" style="--rc:${rc}"><div class="lb-mc-h"><b>${title}</b>${sub ? `<small>${sub}</small>` : ''}${X}</div>${body}</div></div>`;
+  const wrap = (rc, title, sub, body, cls = '') => `<div class="lb-modal ${cls ? cls + '-bg' : ''}" data-stymodalbg><div class="lb-mc bp-mc pet-mc ${cls}" role="dialog" aria-label="${title}" style="--rc:${rc}"><div class="lb-mc-h"><b>${title}</b>${sub ? `<small>${sub}</small>` : ''}${X}</div>${body}</div></div>`;
   if (kind === 'petegg') { const r = arg, n = p.eggs[r] || 0; if (!n) { styleModal = null; return ''; } const [rn, rc] = RARITY[r], c = PET_HATCH[r], fed = Math.min(p.fed[r] || 0, c), full = fed >= c;
     // like Eatventure: feed Pet Food into the egg until the bar is full, then Hatch
     return wrap(rc, 'Egg', rn, `<div class="pet-hero egg-hero">${petEgg(r, 110)}<button class="pegg-i" data-peginfo aria-label="Pets in this egg">i</button></div>
@@ -12219,8 +12281,8 @@ function petModalHtml() {
       <p><b>Pet 2</b> gives its perk. Swap it any time, like a Pet Food pet before you open a stack of boxes.</p>
       <p><b>Eggs:</b> tap one and hold the Pet Food button to fill it, then hatch. You can also put an egg in a slot; it does nothing until it hatches.</p>
       <p><b>Levels:</b> tap a pet and hold the Pet Food button to fill its bar, then Level Up. Each level adds 5% to its All Profit, up to Lv 50.</p>
-      <p><b>Merging:</b> 3 pets of the same rarity make one of the next rarity, up to Ultimate. Merging raises both All Profit and perk. Pet Food spent leveling the merged pets comes back.</p>
-      <p><b>Pet Food</b> comes from the Pet Box and from Small and Big Boxes.</p></div>`);
+      <p><b>Merging:</b> 3 pets of the same rarity make one of the next rarity, up to Ultimate. Merging raises both All Profit and perk. Pet Food spent leveling the merged pets goes into the new pet's level.</p>
+      <p><b>Pet Food</b> comes from the Pet Box and from Small and Big Boxes.</p></div>`, 'pethelp-mc');
   if (kind === 'pet' || kind === 'petnew') { const q = petParse(arg); if (!q || !(p.have[q.k] > 0)) { styleModal = null; return ''; } const [rn, rc] = RARITY[q.r];
     const btn = i => { const e = petEq(i), here = e && e.k === q.k;
       if (!petOpen(i)) return `<button class="pslotb lk" disabled><b>Pet ${i + 1}</b><small>${LOCK_S} Album ${PET_AT[i]}</small></button>`;
