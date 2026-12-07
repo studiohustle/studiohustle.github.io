@@ -3469,6 +3469,12 @@ html .shop-float > .shopflt .buyart:not(.art-clock) .buy-pw > svg { width: 210px
 html .shop-float > .shopflt .buyart .buy-pw { transform: translateY(-11px); }
 html .shop-float > .shopflt .buyart.art-clock .buy-pw { transform: translateY(-7px); }
 html .shop-float > .shopflt .buyart.art-frenzy .buy-pw { transform: translateY(-7px); }
+/* Build 391: Pet Box Offer card: the Pet Box card's tan and drifting paws, its browns on the bar */
+.boxoff.bo-pet { --a: #A97C44; --d: #86602F; }
+.boxoff.bo-pet .bof-in { background: #D3B77C !important; } .boxoff.bo-pet .bof-in::after { display: none; }
+.boxoff.bo-pet .pet-wall { position: absolute; inset: 0; z-index: -1; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='%23E2CC97'%3E%3Cg transform='translate%2815 15%29 scale%28.75%29'%3E%3Cellipse cx='-13.8' cy='-4.5' rx='4.3' ry='5'/%3E%3Cellipse cx='-5.2' cy='-11.5' rx='4.6' ry='5.4'/%3E%3Cellipse cx='5.2' cy='-11.5' rx='4.6' ry='5.4'/%3E%3Cellipse cx='13.8' cy='-4.5' rx='4.3' ry='5'/%3E%3Cpath transform='translate%280 -3.5%29' d='M0 1C-6.5 1 -11 7.5 -11 12C-11 15.5 -8 17 -5 17C-2.6 17 -1.4 15.8 0 15.8C1.4 15.8 2.6 17 5 17C8 17 11 15.5 11 12C11 7.5 6.5 1 0 1Z'/%3E%3C/g%3E%3Cg transform='translate%2845 45%29 scale%28.75%29'%3E%3Cellipse cx='-13.8' cy='-4.5' rx='4.3' ry='5'/%3E%3Cellipse cx='-5.2' cy='-11.5' rx='4.6' ry='5.4'/%3E%3Cellipse cx='5.2' cy='-11.5' rx='4.6' ry='5.4'/%3E%3Cellipse cx='13.8' cy='-4.5' rx='4.3' ry='5'/%3E%3Cpath transform='translate%280 -3.5%29' d='M0 1C-6.5 1 -11 7.5 -11 12C-11 15.5 -8 17 -5 17C-2.6 17 -1.4 15.8 0 15.8C1.4 15.8 2.6 17 5 17C8 17 11 15.5 11 12C11 7.5 6.5 1 0 1Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); background-size: 76px 76px; background-repeat: repeat; animation: petdrift 10.5s linear infinite; }
+.boxoff.bo-pet .bof-foot { background: #B39158 !important; } .boxoff.bo-pet .bof-price { background: #A2804B !important; } .boxoff.bo-pet .bof-left { background: #9A7842 !important; }
+@media (prefers-reduced-motion: reduce) { .boxoff.bo-pet .pet-wall { animation: none; } }
 </style>
 </head>
 <body>
@@ -5077,7 +5083,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 390, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 391, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -5567,17 +5573,18 @@ const BOX_OFFERS = [
   { id: 'boxOffer', name: 'Box Offer', money: '$1.99', price: 1.99, boxes: [['small', 12]], gems: 600, once: 'r1' },   // one-time; bring it back later by changing 'r1'
   { id: 'bigBoxOffer', name: 'Big Box Offer', money: '$13.99', price: 13.99, boxes: [['big', 12], ['small', 30]], gems: 3600 },
   { id: 'evBoxOffer', name: 'Event Box Offer', money: '$4.99', price: 4.99, boxes: [['event', 6]], gems: 1000, ev: true },
+  { id: 'petBoxOffer', name: 'Pet Box Offer', money: '$24.99', price: 24.99, boxes: [['pet', 20], ['small', 60]], gems: 0, food: 1800, pet: true },
   { id: 'bigEvBoxOffer', name: 'Big Event Box Offer', money: '$24.99', price: 24.99, boxes: [['event', 30]], gems: 7000, ev: true },
 ];
-const BOXOFF_MAX = 3, BOX_GEMS = { small: 40, big: 200, event: 250 };
-const boxOffWorth = b => b.gems + b.boxes.reduce((a, [k, n]) => a + BOX_GEMS[k] * n, 0);
+const BOXOFF_MAX = 3, BOX_GEMS = { small: 40, big: 200, event: 250, pet: 500 };
+const boxOffWorth = b => b.gems + (b.food || 0) + b.boxes.reduce((a, [k, n]) => a + BOX_GEMS[k] * n, 0);   // Pet Food counts about 1 gem each
 // the window a buy counts against: the live event, or the week (Monday to Monday, local time)
 const boxOffMax = b => b.once ? 1 : BOXOFF_MAX;
 const boxOffWin = b => { if (b.once) return { key: 'once:' + b.once, end: Infinity }; if (b.ev) { const L = evLive(); return L ? { key: 'ev:' + L.id + ':' + L.start, end: L.end } : null; }
   const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() + 6) % 7); const st = d.getTime();
   return { key: 'wk:' + st, end: st + 7 * 864e5 }; };
 const boxOffLeft = b => { const w = boxOffWin(b); return w ? Math.max(0, boxOffMax(b) - ((S.boxOff || {})[b.id + '@' + w.key] || 0)) : 0; };
-const boxOffSub = b => [...b.boxes.map(([k, n]) => `${n} ${BOXES[k].name.replace(' Style', '')}${n === 1 ? '' : 'es'}`), b.gems.toLocaleString('en-US') + ' gems'].join(', ');
+const boxOffSub = b => [...b.boxes.map(([k, n]) => `${n} ${(k === 'pet' ? 'Pet Box' : BOXES[k].name).replace(' Style', '')}${n === 1 ? '' : 'es'}`), b.food ? b.food.toLocaleString('en-US') + ' Pet Food' : '', b.gems ? b.gems.toLocaleString('en-US') + ' gems' : ''].filter(Boolean).join(', ');
 BOX_OFFERS.forEach(b => { OFFERS[b.id] = { name: b.name, get sub() { return boxOffSub(b); }, money: b.money, boxOff: b }; });
 // the one-time packs, exactly as grant() pays them for this player: [label, worth in gems]
 const tvPart = () => { const L = vLv('tv'), n = Math.min(2, 24 - L), c = VAULT.find(v => v.id === 'tv').costs.slice(L, L + n).reduce((a, b) => a + b, 0);
@@ -7733,7 +7740,7 @@ function grant(id) {
   bumpRev();
   if (o.boxOff) { const b = o.boxOff, w = boxOffWin(b), k = b.id + '@' + w.key, keep = new Set(BOX_OFFERS.map(x => { const v = boxOffWin(x); return v && x.id + '@' + v.key; }));
     S.boxOff = Object.fromEntries(Object.entries(S.boxOff || {}).filter(([x]) => keep.has(x)));   // old weeks and events drop off
-    S.boxOff[k] = (S.boxOff[k] || 0) + 1; b.boxes.forEach(([bk, n]) => boxGive(bk, n, 'purchase')); S.gems += b.gems; owe('gems');
+    S.boxOff[k] = (S.boxOff[k] || 0) + 1; b.boxes.forEach(([bk, n]) => bk === 'pet' ? (petS().boxes = (petS().boxes || 0) + n, petS().dot = 1) : boxGive(bk, n, 'purchase')); if (b.food) petS().food += b.food; S.gems += b.gems; if (b.gems) owe('gems');
     track('buy/' + id); toast(o.name + ': boxes are waiting on your studio screen'); sfx('gems'); save(); render(); return; }
   if (o.once) S.perks[id] = true;
   if (o.gemsOut) { S.gems += o.gemsOut; owe('gems'); }
@@ -9817,14 +9824,14 @@ function openTab(tab) {
         const cards = live.map(({ h, ends: t }) => ['m', 's'].map(tier => holCard(h, tier, t)).join('')).join('');
         return `<div class="banner seasonal">Holiday Box Offers</div>${g}${cards ? `<div class="boxoffs">${cards}</div>` : ''}`; })()}
       <!-- Build 248: Limited-time deals retired; Box Offers lead the shop -->
-      ${(() => { const list = BOX_OFFERS.filter(b => (!b.ev || boxBuyable('event')) && boxOffLeft(b) > 0); if (!list.length) return '';   // a sold-out offer leaves the shop until it resets
+      ${(() => { const list = BOX_OFFERS.filter(b => (!b.ev || boxBuyable('event')) && (!b.pet || (typeof petsOn === 'function' && petsOn())) && boxOffLeft(b) > 0); if (!list.length) return '';   // a sold-out offer leaves the shop until it resets
         const ends = t => { const left = Math.max(0, t - Date.now()), dd = Math.floor(left / 864e5), hh = Math.floor(left % 864e5 / 36e5), mm = Math.floor(left % 36e5 / 6e4);
           return dd ? `${dd}d ${hh}h` : `${hh}h ${mm}m`; };
         const card = b => { const left = boxOffLeft(b), w = boxOffWin(b), [main, mn] = b.boxes[0], extra = b.boxes[1] || (mn >= 30 ? b.boxes[0] : null);   // a big single-box offer shows a stack
           return `<button class="boxoff ${b.ev ? 'ev th-' + boxTheme('event') : 'bo-' + main}" data-buy="${b.id}" aria-label="${b.name}: ${boxOffSub(b)}, ${b.money}, ${left} of ${boxOffMax(b)} left"><span class="rib">${valueX(boxOffWorth(b), b.price)}x value</span>
-            <span class="bof-in"><span class="wall bubbles"></span><span class="bof-top">${b.ev ? `<span class="bof-time">${ends(w.end)}</span>` : ''}<span class="bof-left">${left}/${boxOffMax(b)}</span></span>
+            <span class="bof-in">${b.pet ? '<span class="pet-wall"></span>' : '<span class="wall bubbles"></span>'}<span class="bof-top">${b.ev ? `<span class="bof-time">${ends(w.end)}</span>` : ''}<span class="bof-left">${left}/${boxOffMax(b)}</span></span>
             <span class="bof-art">${extra ? `<span class="bof-back">${boxArt(extra[0], 58)}</span>` : ''}<span class="bof-main">${boxArt(main, extra ? 90 : 98)}</span>${boxSparks(4, b.id.length)}</span>
-            <span class="bof-items ${b.boxes.length > 1 ? 'n3' : ''}">${b.boxes.map(([k, n]) => `<span class="bof-it"><span class="bof-ic">${boxArt(k, 50)}</span><i>${n}</i></span>`).join('')}<span class="bof-it gem"><span class="bof-ic">${GEM_ICON}</span><i>${b.gems.toLocaleString('en-US')}</i></span></span>
+            <span class="bof-items ${b.boxes.length > 1 ? 'n3' : ''}">${b.boxes.map(([k, n]) => `<span class="bof-it"><span class="bof-ic">${boxArt(k, 50)}</span><i>${n}</i></span>`).join('')}${b.food ? `<span class="bof-it food"><span class="bof-ic"><img src="art/petfood-ol.webp?v=3" width="59" height="58" alt=""></span><i>${b.food.toLocaleString('en-US')}</i></span>` : ''}${b.gems ? `<span class="bof-it gem"><span class="bof-ic">${GEM_ICON}</span><i>${b.gems.toLocaleString('en-US')}</i></span>` : ''}</span>
             <span class="bof-foot"><b>${b.name}</b><span class="bof-price">${b.money}</span></span></span></button>`; };
         return `<div class="banner">Box Offers</div><div class="boxoffs">${list.map(card).join('')}</div>`; })()}
       <div class="banner">Special offers</div>
@@ -10284,8 +10291,8 @@ function sboxState() {
   if (!S.sbox || !S.sbox.inv) S.sbox = { inv: { small: 0, big: 0, event: 0 }, pity: { big: 0, event: 0 }, opened: { small: 0, big: 0, event: 0 }, tokens: (S.sbox && S.sbox.tokens) || 0 };
   return S.sbox;
 }
-const boxOwned = k => sboxState().inv[k] || 0;
-const boxesOwned = () => BOX_KINDS.reduce((a, k) => a + boxOwned(k), 0);
+const boxOwned = k => k === 'pet' ? ((S && S.pet && S.pet.boxes) || 0) : sboxState().inv[k] || 0;
+const boxesOwned = () => BOX_KINDS.reduce((a, k) => a + boxOwned(k), 0) + boxOwned('pet');
 function boxGive(k, n = 1, src = 'play') { const st = sboxState(); st.inv[k] = (st.inv[k] || 0) + n;
   // not synced yet: the first sync carries this box with the rest of your saved boxes; otherwise tell the server about the new box
   if (SRV_BOX && src !== 'label') (st.synced ? sboxGrantSrv(k, n, src) : sboxSyncing ? sboxSyncing.then(() => st.synced ? sboxGrantSrv(k, n, src) : sboxQueue(k, n, src)) : sboxSync().then(() => { if (!st.synced) sboxQueue(k, n, src); })); if (k === 'event') { const L = evLive(); st.evId = (L && L.id) || (S.ev && S.ev.id) || st.evId; } bumpRev(); }
@@ -10448,7 +10455,7 @@ const XSVG = '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"
 // Boxes bought in the shop are never stored: they open straight away in the same full-screen reveal.
 try { document.body.append($('boxPop'), $('boxOpen')); } catch (e) {}   // own layer above the HUD and sheets
 const BOXO = { res: [], i: -1, kind: 'small', src: 'stack' };   // the reveal in progress; i = -1 closed box, 0..n-1 showing outfit i, n = all of them
-const boxTopKind = () => ['event', 'label', 'big', 'small'].find(k => boxOwned(k)) || null;
+const boxTopKind = () => ['event', 'label', 'pet', 'big', 'small'].find(k => boxOwned(k)) || null;
 function boxStackUpd() {
   const b = $('boxStack'); if (!b) return; const k = boxTopKind(), n = boxesOwned();
   b.hidden = !k || !S.onboarded; if (!k) return;
@@ -10463,7 +10470,7 @@ const boxSorted = res => [...res].sort((a, b) => sboxRank(b.rar) - sboxRank(a.ra
 const tokenLine = (res, short) => { const t = res.reduce((a, x) => a + x.tk, 0); return t ? `+<b>${fmtN(t)} Style Token${t === 1 ? '' : 's'}</b>${short ? '' : ' from duplicates'}<i hidden><b>${fmtN(sboxState().tokens)}</b>` : ''; };   // short: the narrow Received Items window (Build 266)   // Build 261: every box kind
 // the "Open Boxes" popup: one row per kind you hold
 // the "Open Boxes" popup (Build 235, like Eatventure): every box you hold in one grid, Open all of them, or Open 1 of the best one
-const BOX_ORDER = ['event', 'label', 'big', 'small'];
+const BOX_ORDER = ['event', 'label', 'pet', 'big', 'small'];
 function boxPop() {
   const kinds = BOX_ORDER.filter(k => boxOwned(k)), n = boxesOwned();
   if (!kinds.length) return boxPopClose();
@@ -10511,14 +10518,18 @@ function boxOpenStep() { if (BOXO.i >= BOXO.res.length) return; BOXO.i++; const 
   sfx(x && sboxRank(x.rar) >= 3 ? 'bling' : 'pop'); boxOpenDraw(); }
 function boxOpenClose() { $('boxOpen').hidden = true; $('boxOpen').innerHTML = ''; render(); if (BOXO.src === 'stack' && boxesOwned()) boxPop(); }
 // opening boxes from the stack
+function petBoxTake(n) { const p = petS(); n = Math.min(n, p.boxes || 0); if (!n) return []; p.boxes -= n; track('petbox/open' + n); return petBoxOpen(n); }
 function boxOpenOwned(k, all) {
-  if (k === 'all') { const kinds = BOX_ORDER.filter(x => boxOwned(x)); if (!kinds.length) return; bumpRev(); let res = [];
+  if (k === 'pet') { const n = all ? boxOwned('pet') : Math.min(1, boxOwned('pet')); if (!n) return; bumpRev(); const res = petBoxTake(n); sboxKind = 'pet';
+    save(); render(); sfx('bling'); return all && n > 1 ? boxReceived(res, 'pet') : boxReveal(res, 'pet', 'stack'); }
+  if (k === 'all') { const kinds = BOX_ORDER.filter(x => x !== 'pet' && boxOwned(x)), petRes = petBoxTake(boxOwned('pet')); if (!kinds.length && !petRes.length) return; bumpRev(); let res = petRes;
+    if (!kinds.length) { save(); render(); sfx('bling'); return petRes.length > 3 ? boxReceived(res, 'pet') : boxReveal(res, 'pet', 'stack'); }
     if (SRV_BOX) { (async () => { for (const x of kinds) { const n = boxOwned(x); sboxState().inv[x] -= n; const r = await sboxOpenSrv(x, n, 'stack'); if (r) res = res.concat(r); else sboxState().inv[x] += n; }
       save(); render(); sfx('bling'); if (res.length) (res.length > BOXES[kinds[0]].rolls ? boxReceived(res, kinds[0]) : boxReveal(res, kinds[0], 'stack')); })(); return; }
     kinds.forEach(x => { const n = boxOwned(x); sboxState().inv[x] -= n; res = res.concat(sboxOpen(x, n)); }); track('sbox/openall');
     save(); render(); sfx('bling'); return res.length > BOXES[kinds[0]].rolls ? boxReceived(res, kinds[0]) : boxReveal(res, kinds[0], 'stack'); }
   const n = all ? boxOwned(k) : Math.min(1, boxOwned(k)); if (!n) return;
-  bumpRev(); sboxState().inv[k] -= n; track('sbox/' + k + '/open' + (all ? 'all' : '1'));
+  bumpRev(); sboxState().inv[k] -= n;   // (Pet Boxes are handled above) track('sbox/' + k + '/open' + (all ? 'all' : '1'));
   const show = res => { if (!res) { sboxState().inv[k] += n; return render(); } save(); render(); sfx('bling'); if (all && n > 1) boxReceived(res, k); else boxReveal(res, k, 'stack'); };
   if (SRV_BOX) return sboxOpenSrv(k, n, 'stack').then(show);
   show(sboxOpen(k, n));
