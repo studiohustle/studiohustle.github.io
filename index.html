@@ -3620,6 +3620,8 @@ html .lb-modal { padding-top: calc(env(safe-area-inset-top, 0px) + 96px) !import
 /* Build 403: Label Settings is a shorter window like Label Info; the inside scrolls */
 .lb-mc.lbsetw { max-height: min(100%, 560px); }
 .lbsetw .lb-mc-scroll { padding-bottom: 14px; border-bottom: 0; }
+/* Build 405: Donate "i" sits on the left of the title row again (the window, not the header, anchors it now), level with the red X */
+html .lb-don .lb-mc-h .lb-don-i { position: absolute !important; left: 16px !important; top: 32px !important; transform: translateY(-50%) !important; margin: 0 !important; }
 </style>
 </head>
 <body>
@@ -5228,7 +5230,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 404, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 405, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -10271,7 +10273,7 @@ function openTab(tab) {
       <div class="sec ctr"><h3>Start over</h3>
         <p>${cloud().email ? 'Erases everything here and in your cloud save.' : 'Erases everything, including albums and fame.'}</p>
         <button class="ghost danger" data-reset-ask>Start a new career</button></div>
-      <p class="sfoot" data-build-tap>Studio Hustle · Build ${BUILD} · Music by Elijah Gray</p>
+      <p class="sfoot" data-build-tap>Studio Hustle · v${buildTxt(BUILD)} · Music by Elijah Gray</p>
       ${TEST ? `<p class="vpinfo sfoot">${window.__vp || ''}</p>` : ''}`);
   } else if (tab === 'feedback') {
     const d = fbDraft();
@@ -10922,6 +10924,7 @@ const ST = { id: 2, build: 404, date: 'Dec 8, 2026',
     ['TWEAK', 'Label Tuesday doubles all label XP. Event stars no longer give label XP.'],
     ['TWEAK', 'Starting in January, label Level 40 takes 77,000 XP. Labels get a daily goal in Label Rewards.'],
     ['TWEAK', 'Cleaner shop pop-ups, label screens and Open Labels list.']] };
+const buildTxt = b => Math.floor(b / 100) + '.' + String(b % 100).padStart(2, '0');
 const stUnread = () => S && (S.stRead || 0) < ST.id;
 const stSignSvg = () => `<svg viewBox="0 0 68 88" width="68" height="88" overflow="visible" aria-hidden="true">
   <ellipse cx="17.5" cy="86" rx="7" ry="2.2" fill="#14122A" opacity=".28"/><ellipse cx="50.5" cy="86" rx="7" ry="2.2" fill="#14122A" opacity=".28"/>
@@ -10938,7 +10941,7 @@ const stSignSvg = () => `<svg viewBox="0 0 68 88" width="68" height="88" overflo
 function stBang() { const u = stUnread(), g = $('stDot'); if (g) g.hidden = !u; }
 function stSign() { const old = $('stSign'); if (old) old.remove(); stBang(); }
 const stRow = () => `<div class="sec st-sec"><h3>What\u2019s new</h3><div class="st-row"><span class="st-ic"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="1.5" fill="#F3EEFF" stroke="#14122A" stroke-width="1.5" transform="rotate(-3 12 12)"/><rect x="6.5" y="7" width="11" height="2.2" rx="1.1" fill="#14122A"/><rect x="6.5" y="10.8" width="7.5" height="1.7" rx=".85" fill="#A77BFF"/><rect x="6.5" y="14" width="10" height="1.3" rx=".65" fill="#8A84A8"/><rect x="6.5" y="16.6" width="8.5" height="1.3" rx=".65" fill="#8A84A8"/></svg></span>
-  <span class="st-t"><b>Studio Times</b><span>Build ${ST.build} \u00b7 ${ST.date}</span><em>${ST.hero[0]} + ${ST.items.length} more</em></span><button class="hire" data-st-open>Read${stUnread() ? '<span class="bang">!</span>' : ''}</button></div></div>`;
+  <span class="st-t"><b>Studio Times</b><span>v${buildTxt(ST.build)} \u00b7 ${ST.date}</span><em>${ST.hero[0]} + ${ST.items.length} more</em></span><button class="hire" data-st-open>Read${stUnread() ? '<span class="bang">!</span>' : ''}</button></div></div>`;
 document.addEventListener('click', e => { if (e.target.closest('[data-st-open]')) { sfx('tap'); stOpen(); } });
 setTimeout(function stAuto(n = 0) { if (n > 90 || (S && !stUnread())) return;   // wait (up to ~3 min) for a quiet moment: no tutorial, sheet, box or arrival
   const free = S && S.onboarded && !tutActive() && !isEv() && !S.arrival && $('scrim').hidden && $('boxPop').hidden && !$('evbp') && !document.querySelector('.loading, .ld-scr');
@@ -10947,7 +10950,7 @@ function stOpen() {
   const old = $('evbp'); if (old) old.remove();
   const C = { NEW: '#2F9E5A', FIX: '#E5533D', TWEAK: '#7B54D6' };
   const d = document.createElement('div'); d.id = 'evbp'; d.className = 'evbp-scrim';
-  d.innerHTML = `<div class="evbp pp sttimes" role="dialog" aria-label="Studio Times"><div class="st-top"><div class="evbp-h"><b>Studio Times</b>${ppX('data-evbpx')}</div><p class="st-date">Build ${ST.build} \u00b7 ${ST.date}</p></div>
+  d.innerHTML = `<div class="evbp pp sttimes" role="dialog" aria-label="Studio Times"><div class="st-top"><div class="evbp-h"><b>Studio Times</b>${ppX('data-evbpx')}</div><p class="st-date">v${buildTxt(ST.build)} \u00b7 ${ST.date}</p></div>
     <div class="st-body"><div class="st-hero"><b>${ST.hero[0]}</b><span>${ST.hero[1]}</span></div>
     <ul class="st-list">${ST.items.map(([t, x]) => `<li><i style="background:${C[t]}">${t}</i><span>${x}</span></li>`).join('')}</ul></div>
     ${typeof DISCORD === 'string' && DISCORD ? `<div class="st-foot"><a class="cta discord st-dc" href="${DISCORD}" target="_blank" rel="noopener" data-discord><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5z" fill="#fff" stroke="#14122A" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="9.6" r="1.4" fill="#14122A"/><circle cx="15" cy="9.6" r="1.4" fill="#14122A"/></svg>Join our Discord</a></div>` : ''}</div>`;
