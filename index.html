@@ -3650,6 +3650,31 @@ html .phero2 .pseas { justify-content: flex-start; gap: 10px; }
 /* v4.06: every red ribbon, big or small, uses the same gradient, glow and shadow */
 html .rib.small, html .gemcard .rib.small { background: linear-gradient(135deg, #FF6B57, #F0303A) !important; animation: ribglow 2s ease-in-out infinite !important; }
 html .pvrib { box-shadow: 0 2px 0 rgba(0,0,0,.25); }
+/* v4.07: Backstage Pass shop card laid out like the box offers: lanyard on the left, perk line, then a row of rewards */
+.spec.pvspec .spec-in { grid-template-columns: 118px minmax(0, 1fr); }
+.spec.pvspec .spec-art { height: 112px; margin: 18px 0 6px 6px; align-self: center; }
+.spec.pvspec .spec-art > svg { width: 82px; height: 82px; }
+.spec.pvspec .spec-body { padding: 22px 10px 10px 0; gap: 4px; align-items: stretch; }
+.spec.pvspec .spec-body em { align-self: flex-start; }
+.pv-perk { font: 700 13.5px/1.3 var(--body); color: #E9E2FF; } .pv-perk b { color: #F2C94C; font-weight: 800; }
+.pv-row.bof-items { padding: 6px 0 0 !important; justify-content: space-between; gap: 4px !important; }
+.pv-row .bof-ic { width: 46px !important; height: 46px !important; }
+html .spec.pvspec .pv-row .bof-it.gem .bof-ic img { width: 36px !important; height: 30px !important; }
+.pv-eggs { position: relative; width: 62px; height: 50px; display: block; } .pv-eggs .e1 { position: absolute; left: 2px; bottom: 6px; transform: rotate(-14deg); } .pv-eggs .e3 { position: absolute; right: 2px; bottom: 6px; transform: rotate(14deg); } .pv-eggs .e2 { position: absolute; left: 50%; bottom: -4px; margin-left: -22px; z-index: 2; }
+.pv-row .bof-it.eggs .bof-ic { width: 62px !important; height: 56px !important; } .pv-row .bof-it.eggs { margin-bottom: 0; align-self: flex-end; transform: translateY(-2px); }
+/* v4.07: the pass card's reward row always fits; narrower phones get a slimmer lanyard column and smaller icons */
+.spec.pvspec .spec-in { grid-template-columns: 108px minmax(0, 1fr); }
+.pv-row.bof-items { min-width: 0; }
+@media (max-width: 380px) {
+  .spec.pvspec .spec-in { grid-template-columns: 82px minmax(0, 1fr); }
+  .spec.pvspec .spec-art > svg { width: 64px; height: 64px; }
+  .pv-perk { font-size: 12.5px; }
+  .pv-row .bof-ic { width: 38px !important; height: 38px !important; } .pv-row .bof-ic img { width: 36px !important; height: 36px !important; }
+  html .spec.pvspec .pv-row .bof-it.gem .bof-ic img { width: 30px !important; height: 25px !important; }
+  .pv-row .bof-it i { font-size: 12px; padding: 0 7px; }
+  .pv-row .bof-it.eggs .bof-ic { width: 52px !important; height: 50px !important; }
+  .pv-eggs { transform: scale(.84); transform-origin: bottom center; }
+}
 </style>
 </head>
 <body>
@@ -5258,7 +5283,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 406, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 407, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -10084,7 +10109,8 @@ function openTab(tab) {
           return `<span class="spec-items">${boxes.map(([k, n]) => `<span class="bof-it"><span class="bof-ic">${boxArt(k, 36)}</span><i>${n}</i></span>`).join('')}<span class="bof-it gem"><span class="bof-ic">${GEM_ICON}</span><i>${gems.toLocaleString('en-US')}</i></span>${other.map(x => `<span class="spec-chip">${x}</span>`).join('')}</span>`; };
         const p = currentPack();
         return `<div class="specs">
-          ${pass().owned ? '' : spec('goldPass', PASS_SVG, ['#F2C94C', '#B8891A', '#3A1F4E', '#241330', 'dark'], seasonName() + ' Season', `Up to x2 income and +40% Pet Food, plus ${passTotals('gold').big} Big Boxes, ${fmtN(passTotals('gold').gems)} gems and ${[...Array(PASS_TIERS)].reduce((n, _, i) => n + ((passGold(i + 1).en) || 0), 0)} eggs`, '', (() => { const o = passTotals('gold'); return valueTag((o.gems || 0) + (o.small || 0) * BOX_GEMS.small + (o.big || 0) * BOX_GEMS.big + (o.skips || 0) * 30 + (o.frenzy || 0) * 20 + 400, 5.99); })())}
+          ${pass().owned ? '' : spec('goldPass', PASS_SVG, ['#F2C94C', '#B8891A', '#3A1F4E', '#241330', 'dark pvspec'], seasonName() + ' Season', (() => { const o = passTotals('gold'), it = (ic, n, c = '') => `<span class="bof-it ${c}"><span class="bof-ic">${ic}</span>${n ? `<i>${n}</i>` : ''}</span>`;
+    return `<span class="pv-perk">Up to <b>x2 income</b> + <b>+40% Pet Food</b></span><span class="bof-items n3 pv-row">${it(boxArt('big', 50), o.big)}${it(boxArt('small', 50), o.small)}${it(GEM_ICON, fmtN(o.gems), 'gem')}${it(`<span class="pv-eggs"><span class="e1">${petEgg('epic', 34)}</span><span class="e3">${petEgg('rare', 34)}</span><span class="e2">${petEgg('legendary', 44)}</span></span>`, '', 'eggs')}</span>`; })(), '', (() => { const o = passTotals('gold'); return valueTag((o.gems || 0) + (o.small || 0) * BOX_GEMS.small + (o.big || 0) * BOX_GEMS.big + (o.skips || 0) * 30 + (o.frenzy || 0) * 20 + 400, 5.99); })())}
 
           <!-- Build 248: packs removed; Special offers are one-and-done forever offers only -->
           ${spec('adFree', ART.noAds(), ['#3D9BD6', '#2C78B0', '#A9DEF7', '#FFFFFF'], 'Forever', 'Skip every ad: Hype, the Backer, crates and Welcome Back 2x')}
