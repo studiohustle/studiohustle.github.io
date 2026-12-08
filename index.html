@@ -3519,6 +3519,19 @@ html .ptile .hire { box-shadow: inset 0 0 0 1.5px rgba(70,40,150,.35), 0 6px 0 #
 .pprize2.waist { padding: 0 12px 0 6px !important; }
 .pprize2.waist .pdress2 { width: 76px; height: 76px; overflow: hidden; flex: none; position: relative; display: block; }
 .pprize2.waist .pdress2 > svg { position: absolute; left: 50%; top: -4px; transform: translateX(-50%); zoom: 2.3; }
+/* Build 396: Bonus Boxes card after tier 30 (VIP), joined to the tier line */
+.pbonus { position: relative; margin: 26px 0 6px; background: #fff; border: 2px solid #E2D6FF; border-radius: 16px; box-shadow: 0 6px 0 #CBB8FF; padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 8px; }
+.pbonus .bline { position: absolute; left: 50%; margin-left: -3px; bottom: 100%; width: 6px; height: 52px; background: #6343CC; }
+.pbonus .grib { position: absolute; z-index: 4; top: -10px; right: -4px; background: linear-gradient(135deg, #FFE27A, #F2B81C); color: #3A2A00; font: 400 12px var(--display); padding: 4px 11px; border-radius: 8px 8px 2px 8px; transform: rotate(4deg); box-shadow: 0 3px 0 #B8891A; }
+.pbonus .bt b { font: 400 15px/1.1 var(--display); color: #14122A; }
+.pbonus .brow { display: flex; align-items: center; gap: 10px; }
+.pbonus .bx { flex: none; width: 40px; height: 40px; position: relative; display: grid; place-items: center; }
+.pbonus .bx i { position: absolute; right: -6px; bottom: -4px; background: #14122A; color: #fff; font: 400 11px/1 var(--display); font-style: normal; padding: 3px 6px; border-radius: 999px; }
+.pbonus .bbar { flex: 1; position: relative; height: 22px; border-radius: 999px; background: #E4E0EE; overflow: hidden; }
+.pbonus .bbar i { position: absolute; inset: 0 auto 0 0; background: #A77BFF; border-radius: 999px; }
+.pbonus .bbar span { position: relative; display: block; text-align: center; font: 800 12px/22px var(--body); color: #3B2A6E; }
+.pbonus .hire { flex: none; padding: 0 14px; }
+.ptrack.hasbonus .prow:last-child .pnode::before { bottom: -6px !important; }
 </style>
 </head>
 <body>
@@ -5127,7 +5140,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 395, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 396, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -5571,6 +5584,7 @@ function pass() {   // the current season's progress; a new month delivers anyth
     if (S.pass && S.pass.season) { const old = S.pass, T = Math.min(PASS_TIERS, Math.floor(old.stars / PASS_STEP)), sum = { gems: 0, skips: 0, frenzy: 0, bx: {} }; let item = null;
       for (let n = 1; n <= T; n++) for (const side of ['free', 'gold']) if (!old[side][n] && (side === 'free' || old.owned)) { const r = side === 'free' ? passFree(n) : passGold(n); payReward(r, `pass:${old.season}:${side}:${n}`);
         sum.gems += r.gems || 0; sum.skips += r.skips || 0; sum.frenzy += r.frenzy || 0; if (r.item) item = r.item; if (r.box) sum.bx[r.box] = (sum.bx[r.box] || 0) + (r.n || 1); }
+      if (old.owned) { const nb = passBonusOf(old) - (old.bonus || 0); if (nb > 0) { boxGive('small', nb); sum.bx.small = (sum.bx.small || 0) + nb; } }   // unclaimed Bonus Boxes arrive too
       if (sum.gems || sum.skips || sum.frenzy || item || Object.keys(sum.bx).length) S.passRecap = { gems: sum.gems, skips: sum.skips, frenzy: sum.frenzy, item, bx: sum.bx }; }
     S.pass = { season: seasonId(), stars: 0, free: {}, gold: {}, owned: false, step: passStepFor() };
   }
@@ -5581,7 +5595,11 @@ function pass() {   // the current season's progress; a new month delivers anyth
 const passTier = () => Math.min(PASS_TIERS, Math.floor(pass().stars / PASS_STEP));
 function passStars(kind) { const before = passTier(); pass().stars += PASS_STARS[kind] || 0;
   if (passTier() > before) setTimeout(() => toast('Backstage Pass tier ' + passTier() + ' reached'), 900); }
-const passClaimable = () => { const p = pass(), t = passTier(); for (let i = 1; i <= t; i++) if (!p.free[i] || (p.owned && !p.gold[i])) return true; return false; };
+const passBonusOf = p => Math.max(0, Math.floor((p.stars - PASS_TIERS * (p.step || PASS_STEP)) / (p.step || PASS_STEP)));
+const passBonusLeft = () => { const p = pass(); return p.owned ? Math.max(0, passBonusOf(p) - (p.bonus || 0)) : 0; };
+const passClaimable = () => { const p = pass(), t = passTier(); for (let i = 1; i <= t; i++) if (!p.free[i] || (p.owned && !p.gold[i])) return true; return passBonusLeft() > 0; };
+document.addEventListener('click', e => { if (!e.target.closest('[data-pbonus]')) return; const n = passBonusLeft(); if (!n) return;
+  bumpRev(); pass().bonus = (pass().bonus || 0) + n; boxGive('small', n); sfx('bling'); toast(`+${n} Small Box${n > 1 ? 'es' : ''}`); save(); render(); openTab('pass'); });
 const rewardLine = r => [r.item ? itemById(r.item).name : '', r.gems ? r.gems + ' gems' : '', r.skips ? r.skips + (r.skips === 1 ? ' skip' : ' skips') : '', r.frenzy ? r.frenzy + 'x Fan Frenzy' : '', r.box ? boxCountTxt(r.box, r.n || 1) : '', r.egg ? ((r.en || 1) > 1 ? r.en + ' ' + RARITY[r.egg][0] + ' eggs' : RARITY[r.egg][0] + ' egg') : '', ...Object.entries(r.bx || {}).map(([k, n]) => boxCountTxt(k, n))].filter(Boolean).join(' + ');
 // ---------- inventory: stored time skips and Fan Frenzies. Whole numbers, never below zero, saved with the career ----------
 const INV = { skips: { name: 'Time Skip', icon: () => '<img src="art/shop/boost-60.svg" width="44" height="45" alt="">', time: '1 hour', what: () => `Instantly earn 1 hour of cash: ${fmt(skipValue(3600))} at your current income.` },
@@ -9703,7 +9721,8 @@ function openTab(tab) {
         <div class="pprog"><b class="ptier2">Tier ${T}<span>/${PASS_TIERS}</span></b><span class="pbar pbar2"><i style="width:${maxed ? 100 : Math.round(into / PASS_STEP * 100)}%"></i><span>${maxed ? 'Max' : `${into} / ${PASS_STEP} ★`}</span></span><button class="pinfo" data-pass-info aria-label="Season end date and how to earn stars" aria-expanded="${passInfo}">i</button></div>
         ${passInfo ? `<div class="pinfobox"><p class="pend">Season ends <b>${seasonRollover()}</b></p><b>Earn stars</b><ul><li>Daily task <span>+${PASS_STARS.task}</span></li><li>All three daily tasks <span>+${PASS_STARS.taskSet}</span></li><li>Career goal <span>+${PASS_STARS.goal}</span></li><li>Studio Sprint (25 stars) <span>+${PASS_STARS.wed}</span></li><li>Weekend Encore <span>+${PASS_STARS.encore}</span></li><li>Drop an album <span>+${PASS_STARS.album}</span></li></ul><p>Unclaimed rewards arrive when the season ends.</p></div>` : ''}
         ${p.owned ? `<span class="pown">VIP active · x${vipX()} income · +${Math.round(vipFood() * 100)}% Pet Food${vipStep() < 4 ? ` <small>up to x2 and +40%</small>` : ''}</span>` : `<div class="vperks"><div class="vp"><span>Income</span><b>Up to x2</b></div><div class="vp"><span>Pet Food</span><b>Up to +40%</b></div></div>`}</div>
-      <div class="ptrack"><div class="phead"><span><span class="pvlab">Free</span></span><span></span><span class="g">${p.owned ? '<span class="pvlab on">VIP active</span>' : '<button class="evp-act pvact" data-buy="goldPass">Activate VIP</button>'}</span></div>${rows}</div>`);
+      ${''}<div class="ptrack ${p.owned ? 'hasbonus' : ''}"><div class="phead"><span><span class="pvlab">Free</span></span><span></span><span class="g">${p.owned ? '<span class="pvlab on">VIP active</span>' : '<button class="evp-act pvact" data-buy="goldPass">Activate VIP</button>'}</span></div>${rows}</div>${p.owned ? (() => { const into = Math.max(0, p.stars - PASS_TIERS * PASS_STEP) % PASS_STEP, mx = T >= PASS_TIERS, left = passBonusLeft();
+        return `<div class="pbonus"><span class="bline"></span><span class="grib">All month</span><div class="bt"><b>Bonus Boxes</b></div><div class="brow"><span class="bx">${boxArt('small', 38)}${left > 0 ? `<i>×${left}</i>` : ''}</span><span class="bbar"><i style="width:${mx ? Math.round(into / PASS_STEP * 100) : 0}%"></i><span>${mx ? `${into} / ${PASS_STEP} ★` : 'After tier 30'}</span></span>${left > 0 ? '<button class="hire" data-pbonus>Claim</button>' : ''}</div></div>`; })() : ''}`);
     if (freshOpen) { passInfo = false; const r = $('sheet').querySelector('[data-pnow]'); if (passTop) $('sheet').scrollTop = 0; else if (r && T > 2) $('sheet').scrollTop = r.offsetTop - 160; }
     passTop = false;
   } else if (tab === 'events') {
