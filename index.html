@@ -3692,6 +3692,9 @@ html .side .sbtn { box-shadow: none !important; } html .side .sbtn:active { box-
 /* v4.10: side buttons spaced like Eatventure: 48px tall, 18px apart, first row 17px under the shop button */
 html .side { gap: 18px !important; }
 html body .side .sbtn:not([hidden]) { height: 48px !important; min-height: 0 !important; }
+/* v4.11: compact reaction picker that sits snugly under the message */
+html .qc-menu { padding: 5px; border-radius: 14px; box-shadow: 0 6px 18px rgba(10,9,22,.3); }
+html .qc-mr { gap: 4px; } html .qc-mr button { width: 34px; height: 34px; border-radius: 9px; font-size: 18px; padding: 0; line-height: 34px; }
 </style>
 </head>
 <body>
@@ -5301,7 +5304,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 410, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 411, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -7592,9 +7595,10 @@ const QC_PHRASES = ['GG!', 'Thanks for the Hype! ⚡', 'Let’s push this week! 
   'Sending Hype now ⚡', 'Anyone have Hype left?', 'Almost the next level! 📈', 'Claim your label reward! 🎁', 'How’s everyone doing?', 'Good night 🌙',
   'I’m close! 💿', 'Just started a new album', 'Congrats! 🎉', 'Which tour are you on?', 'On the European Tour ✈️', 'On the USA Tour 🇺🇸',
   'I’m in! 💪', 'I’m out of Hype today', 'Going hard on the Sprint 🏆', 'Doing great, thanks! 😄', 'Thanks for having me! 😊', 'Yes! 👍', 'Not yet', 'Thank you! 🙏',
-  'What are we working toward?', 'The next label level 📈', 'Event rewards 🎯', 'The Studio Sprint 🏆', 'You too! 😊'];
+  'What are we working toward?', 'The next label level 📈', 'Event rewards 🎯', 'The Studio Sprint 🏆', 'You too! 😊',
+  'Donate your tokens! 🎟️', 'Just donated! 💜'];
 // each question sits right above its answers
-const QC_GROUPS = [['Albums', '💿', [10, 19, 20, 8, 9, 21, 22, 23, 24, 12]], ['Label', '🏷️', [2, 25, 33, 34, 35, 36, 15, 16, 1, 5]], ['Friendly', '👋', [7, 37, 17, 28, 3, 32, 30, 31, 0, 18]]];
+const QC_GROUPS = [['Play', '🎮', [14, 13, 26, 38, 39, 21, 22, 23, 24, 12]], ['Label', '🏷️', [2, 25, 33, 34, 35, 36, 15, 16, 1, 5]], ['Friendly', '👋', [7, 37, 17, 28, 3, 32, 30, 31, 0, 18]]];
 const QC_EMOJI = ['🔥', '👏', '💪', '🙌', '😂', '❤️'];
 const QC_COLS = ['#FF6FAE', '#A77BFF', '#3FD98A', '#FFA53D', '#B18CFF', '#FFD93D', '#2FB5A5', '#E24B4B'];
 LB.chat = { msgs: [], unread: 0, muted: false, last_read: 0, waitUntil: 0, newFrom: 0, menu: null };
@@ -7616,8 +7620,13 @@ function lbFeed() {
     ${C.muted ? '<p class="qc-mnote">Muted: no red dot or preview. New messages still count as unread until you open Chat.</p>' : ''}
     <div class="qc-feed">${all.length ? all.map(x => x.h).join('') : '<p class="cnote">Say hi to your label with a quick message below.</p>'}</div>${C.menu ? qcMenu() : ''}`;
 }
+function qcPlace() { const mn = document.querySelector('.qc-menu'), b = document.querySelector('.qc-m.sel .qc-b'); if (!mn || !b) return;
+  const r = b.getBoundingClientRect(), h = mn.offsetHeight, w = mn.offsetWidth, vw = innerWidth, room = innerHeight - 150;
+  let top = r.bottom + 6; if (top + h > room) top = Math.max(70, r.top - h - 8);
+  let left = b.closest('.qc-m.me') ? r.right - w : r.left; left = Math.max(10, Math.min(vw - w - 10, left));
+  Object.assign(mn.style, { top: top + 'px', left: left + 'px', bottom: 'auto', transform: 'none' }); }
 function qcMenu() { const m = LB.chat.msgs.find(x => x.id === LB.chat.menu); if (!m) return '';
-  return `<div class="qc-dim" data-qcclose></div><div class="qc-menu" role="dialog" aria-label="React"><div class="qc-mr">${QC_EMOJI.map((e, i) => `<button class="${m.mine === i ? 'on' : ''}" data-qcreact="${i}" aria-label="React ${e}">${e}</button>`).join('')}</div></div>`; }
+  return `<div class="qc-dim" data-qcclose></div><div class="qc-menu" role="dialog" aria-label="React"><div class="qc-mr">${QC_EMOJI.map((e, i) => i === 3 ? '' : `<button class="${m.mine === i ? 'on' : ''}" data-qcreact="${i}" aria-label="React ${e}">${e}</button>`).join('')}</div></div>`; }
 function qcBar() { const w = Math.max(0, Math.ceil((LB.chat.waitUntil - Date.now()) / 1000));
   const g = LB.chat.cat != null ? QC_GROUPS[LB.chat.cat] : null;
   const pick = g ? `<div class="qc-dim" data-qccat="x"></div><div class="qc-pick" role="dialog" aria-label="${g[0]} messages"><div class="qc-ph"><button class="qc-back" data-qccat="x" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><b>${g[1]} ${g[0]}</b><span></span></div>
@@ -7764,7 +7773,7 @@ function lbOpen(tab) {
     if (!LB.st) body = plain('Labels', LB.status === 'error' ? `<div class="welcome"><p>Couldn't reach Labels: ${esc(LB.err)}.</p></div><button class="cta" data-lbretry>Try again</button>` : '<p class="cnote">Loading your label…</p>');
     else body = lbL() ? `<div class="lb-fix">${lbHead()}${lbIconTabs()}</div><div class="lb-pane" data-tab="${LB.tab}">${LB.tab === 'feed' ? lbFeed() : LB.tab === 'charts' ? lbCharts() : lbMembers()}</div>${LB.tab === 'feed' ? qcBar() : ''}` + lbModal() : plain('Labels', lbDiscover(), 'Team up with up to 10 artists. Everything you do levels up your label, and every level pays every member.');
     const mkeep = ['.lb-mc-scroll', '.lb-rl', '.lb-mc'].map(q => { const el = $('sheet').querySelector(q); return el ? [q, el.scrollTop, LB.modal] : null; }), xkeep = [...$('sheet').querySelectorAll('.lb-pick')].map(r => r.scrollLeft);
-    openSheet(body); $('sheet').querySelectorAll('.lb-pick').forEach((r, i) => { if (xkeep[i]) r.scrollLeft = xkeep[i]; }); mkeep.forEach(k => { if (!k || k[2] !== LB.modal || !k[1]) return; const el = $('sheet').querySelector(k[0]); if (el) el.scrollTop = k[1]; }); const pn = $('sheet').querySelector('.lb-pane'); if (pn && LB.tab === 'feed' && lbL() && atEnd) { pn.scrollTop = pn.scrollHeight; requestAnimationFrame(() => { pn.scrollTop = pn.scrollHeight; }); } else if (pn && keep) pn.scrollTop = keep; if (LB.tab === 'feed' && LB.chat.waitUntil > Date.now()) qcCooldown(); return;
+    openSheet(body); requestAnimationFrame(qcPlace); $('sheet').querySelectorAll('.lb-pick').forEach((r, i) => { if (xkeep[i]) r.scrollLeft = xkeep[i]; }); mkeep.forEach(k => { if (!k || k[2] !== LB.modal || !k[1]) return; const el = $('sheet').querySelector(k[0]); if (el) el.scrollTop = k[1]; }); const pn = $('sheet').querySelector('.lb-pane'); if (pn && LB.tab === 'feed' && lbL() && atEnd) { pn.scrollTop = pn.scrollHeight; requestAnimationFrame(() => { pn.scrollTop = pn.scrollHeight; }); } else if (pn && keep) pn.scrollTop = keep; if (LB.tab === 'feed' && LB.chat.waitUntil > Date.now()) qcCooldown(); return;
   }
   if (tab === 'label-view') return lbPage();
   if (tab === 'label-create') {
