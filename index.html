@@ -1274,7 +1274,7 @@ html body .sheet .lb-hype.sent, html body .lb-hype.sent:disabled { background: #
 .upload.travel .car .wheel { animation: carspin .45s linear infinite; }
 .upload.travel .car .lines { animation: carlines .4s linear infinite; }
 @keyframes carbob { to { transform: translateY(-2px); } } @keyframes carspin { to { transform: rotate(360deg); } } @keyframes carlines { 0% { transform: translateX(6px); opacity: .9; } 100% { transform: translateX(-10px); opacity: 0; } }
-.upload.travel .ustep { color: #CFEDE6; } .upload.travel .upbar i { background: linear-gradient(90deg, #8BF0A0, #FFD93D); animation-duration: 3.5s; }
+.upload.travel .ustep { color: #CFEDE6; } .upload.travel .upbar i { background: linear-gradient(90deg, #8BF0A0, #FFD93D); animation-duration: 5s; }
 .upload.travel .plats span { background: #1C4A42; }
 .welcome.arrive .ar-title { display: flex; flex-direction: column; align-items: center; gap: 2px; } .ar-title small { font: inherit; font-size: .62em; opacity: .75; }
 .travel p { margin: 14px 0 0; font: 700 15px/1 var(--body, inherit); opacity: .8; } .travel b { font: 400 22px/1.15 var(--display); text-align: center; padding: 0 16px; }
@@ -1392,7 +1392,7 @@ html body .sheet .lb-hype.sent, html body .lb-hype.sent:disabled { background: #
 .upload h2 { margin: 6px 0 0; font: 400 26px var(--display); }
 .upload .ustep { margin: 0; min-height: 22px; font: 600 15px var(--body); color: #DAD4F2; }
 .upload .upbar { width: 230px; height: 14px; border-radius: 999px; background: rgba(255,255,255,.12); border: 3px solid #0B0B10; overflow: hidden; position: relative; }
-.upload .upbar i { position: absolute; inset: 0; width: 0; background: linear-gradient(90deg, #FF6FAE, #6FD3FF); animation: barfill 4s ease-in-out forwards; }
+.upload .upbar i { position: absolute; inset: 0; width: 0; background: linear-gradient(90deg, #FF6FAE, #6FD3FF); animation: barfill 4.7s ease-in-out forwards; }
 .upload .plats { display: flex; gap: 10px; margin-top: 4px; }
 .upload .plats span { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: #2E2A4A; border: 3px solid #0B0B10; opacity: .35; transition: opacity .3s, transform .3s; }
 .upload .plats span.on { opacity: 1; transform: translateY(-3px); }
@@ -3559,8 +3559,8 @@ html .ptile .hire { box-shadow: inset 0 0 0 1.5px rgba(70,40,150,.35), 0 6px 0 #
 .lbgoal span { font: 700 12px var(--body); color: #5B5873; }
 .lb-ibtn { box-shadow: inset 0 0 0 1.5px rgba(70,40,150,.35), 0 4px 0 #7B54D6; } .lb-ibtn:active { box-shadow: 0 1px 0 #7B54D6; }
 .v2row { padding: 14px 14px 14px 12px !important; gap: 12px !important; align-items: center; } .v2row > svg { flex: none; }
-.v2 { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
-.v2 > b { font: 800 17px var(--body); color: #14122A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.v2row .v2 { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.v2row .v2 > b { font: 800 17px var(--body); color: #14122A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .v2m { font: 700 14px var(--body); color: #6B6787; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .v2r { display: flex; align-items: center; gap: 2px; height: 24px; } .v2r .crk { width: auto !important; margin-left: -3px; }
 .v2r em { font: 800 14px var(--body); font-style: normal; color: #3B3856; margin-left: 2px; white-space: nowrap; } .v2r em.any { color: #6B6787; font-weight: 700; }
@@ -3598,6 +3598,10 @@ html .lb-disc .lb-actions.two { margin-bottom: 10px !important; } html .lb-disc 
 html .lb-vhead { background: #F3EEFF !important; color: #14122A !important; box-shadow: inset 0 0 0 2px #E2D6FF !important; }
 html .lb-vhead .rt span { color: #7B54D6 !important; } html .lb-vhead em { color: #5B3FC4 !important; }
 html .lb-disc .lb-actions.two .ghost { box-shadow: inset 0 0 0 1.5px rgba(70,40,150,.18), 0 7px 0 #CFC8E8 !important; font-family: var(--display) !important; font-size: 15px !important; letter-spacing: normal; text-transform: uppercase; color: #7B54D6 !important; }
+/* Build 401: start-up bar matches the map and album bars (size, flat fill end, no shine, outline); keeps its own colors */
+html .splash .splash-bar { width: 190px; height: 14px; border: 3px solid #0B0B10; border-radius: 999px; background: #A659A8 !important; }
+html .splash .splash-bar i { border-radius: 0 !important; }
+html .splash .splash-bar i::after { display: none !important; }
 </style>
 </head>
 <body>
@@ -5206,7 +5210,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 400, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 401, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -6949,7 +6953,7 @@ function travelTo(name, done) {
     <img class="body" src="art/cars/car2.webp?v=1" width="172" height="129" alt="" draggable="false"><span class="shadow"></span></div><h2>${name}</h2><p class="ustep">Packing up the gear\u2026</p><div class="upbar"><i></i></div><div class="plats">${ic.map(i => `<span>${i}</span>`).join('')}</div>`;
   el.insertAdjacentHTML('beforeend', `<p class="ld-tip">${nextTip()}</p>`);
   document.body.appendChild(el);
-  const steps = ['Packing up the gear\u2026', 'Hitting the road\u2026', 'Pulling up outside\u2026', 'Moving in!'], T = 3500, t0 = performance.now();
+  const steps = ['Packing up the gear\u2026', 'Hitting the road\u2026', 'Pulling up outside\u2026', 'Moving in!'], T = 5000, t0 = performance.now();
   steps.forEach((t, i) => setTimeout(() => { el.querySelector('.ustep').textContent = t; el.querySelectorAll('.plats span').forEach((p, k) => p.classList.toggle('on', k <= i)); }, i * T / 4));
   const finish = () => { el.classList.add('off'); setTimeout(() => el.remove(), 280); done(); };
   // 3.5 s; if the new room's art is still decoding, wait for it (capped)
@@ -7015,15 +7019,15 @@ function flightPlay(f, done) {
   fitStage(); addEventListener('resize', fitStage);
   const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2, cl = x => Math.max(0, Math.min(1, x));
   const pop = x => { x = cl(x); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
-  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, T0 = performance.now(), END = reduce ? 1.6 : 3.9;
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, T0 = performance.now(), END = reduce ? 1.6 : 5;
   let over = false;
   const finish = () => { if (over) return; over = true; flightOn = false; removeEventListener('resize', fitStage); el.classList.add('off'); setTimeout(() => el.remove(), 260); done(); };
   sfx('move');
   const frame = now => { if (over) return; const t = (now - T0) / 1000;
     q('.fl-from').style.transform = `scale(${pop(t / .45)})`;
-    q('.fl-to').style.transform = `scale(${t > 3.1 ? 1 + .12 * Math.sin(cl((t - 3.1) / .4) * Math.PI) : pop((t - .15) / .45)})`;
+    q('.fl-to').style.transform = `scale(${t > 4.2 ? 1 + .12 * Math.sin(cl((t - 4.2) / .4) * Math.PI) : pop((t - .15) / .45)})`;
     q('.fl-path').style.opacity = cl(t / .4);
-    const fr = reduce ? 1 : ease(cl((t - .6) / 2.5)), p = path.getPointAtLength(fr * L), a = path.getPointAtLength(Math.max(0, fr * L - 1)), b = path.getPointAtLength(Math.min(L, fr * L + 1));
+    const fr = reduce ? 1 : ease(cl((t - .6) / 3.6)), p = path.getPointAtLength(fr * L), a = path.getPointAtLength(Math.max(0, fr * L - 1)), b = path.getPointAtLength(Math.min(L, fr * L + 1));
     const ang = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI + 90, sc = 1 + .22 * Math.sin(fr * Math.PI);
     q('.fl-pl').style.transform = `translate(${p.x}px,${p.y}px) rotate(${ang}deg) scale(${sc})`; q('.fl-pl').style.opacity = t < .55 && !reduce ? 0 : 1;
     if (t >= END) return finish();
@@ -7084,8 +7088,8 @@ function albumUpload(n, done) {
   el.insertAdjacentHTML('beforeend', `<p class="ld-tip">${nextTip()}</p>`);   // Build 385
   document.body.appendChild(el);
   const steps = ['Mastering your tracks…', 'Uploading to every platform…', 'Pitching to playlists…', "It's live!"];
-  steps.forEach((t, i) => setTimeout(() => { el.querySelector('.ustep').textContent = t; el.querySelectorAll('.plats span').forEach((p, k) => p.classList.toggle('on', k <= i)); if (i === 3) sfx('album'); }, i * 1050));
-  setTimeout(() => { el.remove(); done(); }, 4300);
+  steps.forEach((t, i) => setTimeout(() => { el.querySelector('.ustep').textContent = t; el.querySelectorAll('.plats span').forEach((p, k) => p.classList.toggle('on', k <= i)); if (i === 3) sfx('album'); }, i * 1250));
+  setTimeout(() => { el.remove(); done(); }, 5000);
 }
 const MAYA_ALBUM = ['Your first album is out! We started with a desk and a dream. Now let’s take that sound even further.',
   'Another album, another step forward. You’re building a catalogue—and a name for yourself.',
