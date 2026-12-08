@@ -5228,7 +5228,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 403, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 404, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -10909,19 +10909,19 @@ function profStage(p, me) {
 // Build 387: Studio Times. One issue at a time; a new issue only when at least ~10 changes players will notice
 // have piled up, or for one big feature. The sign stands on main maps only (never event maps). Opening the issue marks it read
 // (S.stRead travels with the cloud save); new players start with the current issue already read.
-const ST = { id: 1, build: 387, date: 'Dec 6, 2026',
-  hero: ['Player cards with pets', 'Tap anyone on your label, an event leaderboard or The Charts to see their artist, outfit and both pets, with item levels. Cards stay up to date as players change their look.'],
-  items: [['NEW', 'A fresh purple look for buttons across the game.'],
-    ['NEW', 'A Legendary egg is guaranteed within 20 Pet Boxes.'],
-    ['NEW', 'Hold the Style Tokens button to fill an outfit\u2019s level bar.'],
-    ['NEW', 'Holding an upgrade button keeps going, speeds up, and resumes when you have the cash.'],
-    ['NEW', 'Albums earn label XP on their own daily allowance.'],
-    ['NEW', 'Label Boxes x5 at label level 33 and x6 at level 40.'],
-    ['NEW', 'Add a friend or invite a player straight from their Charts card.'],
-    ['NEW', 'Label owners can invite anyone, even below the album requirement.'],
-    ['NEW', 'Long-term goal: make 1,000,000 tracks for 2,000 gems.'],
-    ['TWEAK', 'Map clears give 1, 1, 2, 2, then 3 Small Boxes; albums give 5. The Big Box every third album is retired.'],
-    ['FIX', 'Your rank on The Charts no longer gets stuck after you sign in again.']] };
+const ST = { id: 2, build: 404, date: 'Dec 8, 2026',
+  hero: ['Backstage Pass VIP', 'The pass is now monthly. VIP ramps your income up to x2 and Pet Food from boxes up to +40% as the month goes on, with guaranteed Rare, Epic and Legendary eggs on the track.'],
+  items: [['NEW', 'Bonus Boxes: keep earning boxes after tier 30, all month long.'],
+    ['NEW', 'Label tags and a short description show what your label is about.'],
+    ['NEW', '12 badge icons and 12 colors. Owners can change the badge in Label Settings.'],
+    ['NEW', 'Auto Crew hires every crew member the moment you can afford it.'],
+    ['NEW', 'Pet Box offers during long events.'],
+    ['NEW', 'Merging pets puts the Pet Food into your new pet.'],
+    ['NEW', 'Maya has new things to say after your albums.'],
+    ['NEW', 'Tips added to loading screens.'],
+    ['TWEAK', 'Label Tuesday doubles all label XP. Event stars no longer give label XP.'],
+    ['TWEAK', 'Starting in January, label Level 40 takes 77,000 XP. Labels get a daily goal in Label Rewards.'],
+    ['TWEAK', 'Cleaner shop pop-ups, label screens and Open Labels list.']] };
 const stUnread = () => S && (S.stRead || 0) < ST.id;
 const stSignSvg = () => `<svg viewBox="0 0 68 88" width="68" height="88" overflow="visible" aria-hidden="true">
   <ellipse cx="17.5" cy="86" rx="7" ry="2.2" fill="#14122A" opacity=".28"/><ellipse cx="50.5" cy="86" rx="7" ry="2.2" fill="#14122A" opacity=".28"/>
