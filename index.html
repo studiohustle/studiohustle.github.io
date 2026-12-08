@@ -3515,6 +3515,10 @@ html .ptile .hire { box-shadow: inset 0 0 0 1.5px rgba(70,40,150,.35), 0 6px 0 #
 .ptrack .phead .pvlab { box-shadow: 0 6px 0 #CBB8FF !important; }
 .ptrack .phead .pvlab.on { box-shadow: 0 6px 0 #7B54D6 !important; }
 .ptrack .phead { padding-bottom: 14px !important; }
+/* Build 394: tier 30 prize strip: artist waist-up at about twice the size */
+.pprize2.waist { padding: 0 12px 0 6px !important; }
+.pprize2.waist .pdress2 { width: 76px; height: 76px; overflow: hidden; flex: none; position: relative; display: block; }
+.pprize2.waist .pdress2 > svg { position: absolute; left: 50%; top: -4px; transform: translateX(-50%); zoom: 2.3; }
 </style>
 </head>
 <body>
@@ -5123,7 +5127,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 393, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 394, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -9481,7 +9485,7 @@ document.addEventListener('click', async e => {
 });
 function openTab(tab) {
   if (tab === 'labels' && S.lbSeen !== dayKey()) { S.lbSeen = dayKey(); save(); }
-  const inShop = !$('scrim').hidden && (['shop', 'inv'].includes(sheetKey) || (sheetKey === 'style' && (tab === 'sbox' || tab === 'sbox-odds')) || (sheetKey === 'labels' && tab === 'sbox-odds'));
+  const inShop = !$('scrim').hidden && (['shop', 'inv'].includes(sheetKey) || (sheetKey === 'style' && (tab === 'sbox' || tab === 'sbox-odds')) || (sheetKey === 'labels' && tab === 'sbox-odds')) || (sheetKey === 'pass' && tab.startsWith('pay:'));
   if (inShop && SHOP_FLOAT(tab)) floatNext = true;              // open as a floating card over the Shop
   else if (floatOpen() && !SHOP_FLOAT(tab)) floatClose();      // going back (or anywhere else) closes the card; the Shop keeps its place
   if (tab === 'career' && isEv()) { tab = 'evhub'; evHubTab = 'rewards'; }
@@ -9693,7 +9697,7 @@ function openTab(tab) {
     openSheet(`<div class="sheet-head"><h2>Backstage Pass</h2>${closeBtn()}</div>
       <div class="phero2">
         <div class="pseas"><b>${seasonName()} Season</b><button class="pcd" data-pass-info aria-label="Season ends ${seasonRollover()}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#14122A" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">${VAULT_IC.clock}</svg><span data-cd="${seasonEnds()}">${hms(seasonEnds() - Date.now())}</span></button></div>
-        <div class="pprize2"><span class="pdress2">${bigArtist(Object.assign({}, S.equip, { top: PASS_JACKET }))}</span><span class="ptext2"><em>Tier ${PASS_TIERS} VIP reward</em><b>${jacket.name}</b></span></div>
+        <div class="pprize2 waist"><span class="pdress2">${bigArtist(Object.assign({}, S.equip, { top: PASS_JACKET }))}</span><span class="ptext2"><em>Tier ${PASS_TIERS} VIP reward</em><b>${jacket.name}</b></span></div>
         <div class="pprog"><b class="ptier2">Tier ${T}<span>/${PASS_TIERS}</span></b><span class="pbar pbar2"><i style="width:${maxed ? 100 : Math.round(into / PASS_STEP * 100)}%"></i><span>${maxed ? 'Max' : `${into} / ${PASS_STEP} ★`}</span></span><button class="pinfo" data-pass-info aria-label="Season end date and how to earn stars" aria-expanded="${passInfo}">i</button></div>
         ${passInfo ? `<div class="pinfobox"><p class="pend">Season ends <b>${seasonRollover()}</b></p><b>Earn stars</b><ul><li>Daily task <span>+${PASS_STARS.task}</span></li><li>All three daily tasks <span>+${PASS_STARS.taskSet}</span></li><li>Career goal <span>+${PASS_STARS.goal}</span></li><li>Studio Sprint (25 stars) <span>+${PASS_STARS.wed}</span></li><li>Weekend Encore <span>+${PASS_STARS.encore}</span></li><li>Drop an album <span>+${PASS_STARS.album}</span></li></ul><p>Unclaimed rewards arrive when the season ends.</p></div>` : ''}
         ${p.owned ? `<span class="pown">VIP active · x${vipX()} income · +${Math.round(vipFood() * 100)}% Pet Food${vipStep() < 4 ? ` <small>up to x2 and +40%</small>` : ''}</span>` : `<div class="vperks"><div class="vp"><span>Income</span><b>Up to x2</b></div><div class="vp"><span>Pet Food</span><b>Up to +40%</b></div></div>`}</div>
