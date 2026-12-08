@@ -3602,6 +3602,21 @@ html .lb-disc .lb-actions.two .ghost { box-shadow: inset 0 0 0 1.5px rgba(70,40,
 html .splash .splash-bar { width: 190px; height: 14px; border: 3px solid #0B0B10; border-radius: 999px; background: #A659A8 !important; }
 html .splash .splash-bar i { border-radius: 0 !important; }
 html .splash .splash-bar i::after { display: none !important; }
+/* Build 402: New Label description + tags */
+.lb-cdesc h3 small, .lb-ctags h3 small { font: 700 12px var(--body); color: #8A85A3; margin-left: 6px; text-transform: none; letter-spacing: 0; }
+.lb-cdesc .lb-desc-in { background: #fff; }
+/* Build 402: 12 icons and 12 colors in tidy 6-wide grids */
+.lb-pick { display: flex !important; flex-wrap: nowrap !important; gap: 10px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; margin: 8px 0 0 !important; padding: 4px 2px 6px; scroll-padding: 0 2px; }
+.lb-pick::-webkit-scrollbar { display: none; }
+.lb-pick > * { flex: none; } .lb-pk { padding: 2px; } .lb-sw { width: 38px; height: 38px; margin: 3px 0; }
+.lb-pick + .lb-pick { margin-top: 0 !important; padding-top: 0; } .lb-pick:has(+ .lb-pick) { padding-bottom: 0; } .lb-pk { line-height: 0; }
+/* Build 402: swipe rows stop at the screen's side margin instead of running to the edge (Style screen too) */
+html .picks.swipe, html .swatches { margin-left: 0 !important; margin-right: 0 !important; padding-left: 2px !important; padding-right: 2px !important; scroll-padding: 0 2px !important; }
+.lb-pick:has(.lb-pk) { gap: 0; } .lb-pick .lb-pk { padding: 0 !important; }
+.lb-setbadge .lb-setl .lb-badge { margin-left: auto; }
+.lb-setbadge .lb-pick { margin-top: 6px !important; }
+html .lb-modal { padding-top: calc(env(safe-area-inset-top, 0px) + 96px) !important; }
+.lb-setprev { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 2px 0 10px; } .lb-setprev b { font: 400 19px var(--display); color: #14122A; text-transform: uppercase; }
 </style>
 </head>
 <body>
@@ -5210,7 +5225,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 401, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 402, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -7167,15 +7182,21 @@ function dropAlbum() {
 // ---------- sheets ----------
 // ===================== LABELS (clubs): online, Build 223 =====================
 // Labels live on the server (tables label*, functions lb_*). The save only keeps the All Profit bonus (S.lbx), queued XP (S.lbq) and paid rewards (S.lbPaid).
-const LB_COLORS = ['#7C5CFF', '#FF6FAE', '#2FB5A5', '#FF9F43', '#3D8BFF', '#E24B4B'];
-const LB_GLYPHS = ['bolt', 'star', 'note', 'crown', 'flame', 'wave'];
+const LB_COLORS = ['#7C5CFF', '#C08AE8', '#FF6FAE', '#E24B4B', '#FF9F43', '#F5C518', '#3FB950', '#2FB5A5', '#5BC8F5', '#3D8BFF', '#2E3A8C', '#3A3A48'];
+const LB_GLYPHS = ['star', 'bolt', 'note', 'crown', 'flame', 'wave', 'mic', 'phones', 'heart', 'gem', 'moon', 'rocket'];
 const LB_GLYPH = {
   bolt: '<path d="M13.5 3 6 13.5h5L10 21l8-11h-5.2z" fill="#fff"/>',
   star: '<path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9 6.8 19.6l1-5.8-4.3-4.1 5.9-.8z" fill="#fff"/>',
   note: '<path d="M9 17.5V6.5l9-2v11" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><circle cx="7" cy="17.5" r="2.6" fill="#fff"/><circle cx="16" cy="15.5" r="2.6" fill="#fff"/>',
   crown: '<path d="M4 17.5 3.5 7.5l4.8 3.6L12 5l3.7 6.1 4.8-3.6-.5 10z" fill="#fff"/><rect x="4.5" y="18.3" width="15" height="2.4" rx="1.2" fill="#fff"/>',
   flame: '<path d="M12 21c-3.9 0-6.5-2.6-6.5-6.1 0-3.4 2.4-5 3.6-8.4.9 1.7 1.7 2.7 2.9 3.2.2-2.6 1.3-4.7 3.2-6.7.3 3.4 3.3 6 3.3 10.4 0 4.3-2.7 7.6-6.5 7.6z" fill="#fff"/>',
-  wave: '<path d="M3 12h2.2M7.5 7v10M11 4v16M14.5 8v8M18 10v4M20.8 12H21" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>'
+  wave: '<path d="M3 12h2.2M7.5 7v10M11 4v16M14.5 8v8M18 10v4M20.8 12H21" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>',
+  mic: '<rect x="8.5" y="2.5" width="7" height="11" rx="3.5" fill="#fff"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>',
+  phones: '<path d="M4.8 15v-3a7.2 7.2 0 0 1 14.4 0v3" fill="none" stroke="#fff" stroke-width="2.6"/><rect x="2.2" y="12.5" width="6.8" height="8.8" rx="2.6" fill="#fff"/><rect x="15" y="12.5" width="6.8" height="8.8" rx="2.6" fill="#fff"/>',
+  heart: '<path d="M12 20.5s-8-4.9-8-10.6A4.4 4.4 0 0 1 12 7.4a4.4 4.4 0 0 1 8 2.5c0 5.7-8 10.6-8 10.6z" fill="#fff"/>',
+  gem: '<path d="M6.5 4h11l3.5 5-9 11.5L3 9z" fill="#fff"/>',
+  moon: '<path d="M14.5 2.8A9.5 9.5 0 1 0 21.2 16 7 7 0 0 1 14.5 2.8z" fill="#fff"/>',
+  rocket: '<path d="M12 2.5c3.5 2.5 5 6.5 4.2 11.5H7.8C7 9 8.5 5 12 2.5z" fill="#fff"/><path d="M7.8 12 5 16.5l3.2-.5M16.2 12l2.8 4.5-3.2-.5" fill="#fff"/><path d="M10 16.5h4l-2 4z" fill="#fff"/><circle cx="12" cy="9" r="1.8" fill="rgba(0,0,0,.25)"/>'
 };
 // badge: a coloured record with the glyph on its label
 const lbBadge = (b, sz = 44) => `<svg class="lb-badge" width="${sz}" height="${sz}" viewBox="0 0 48 48" aria-hidden="true">
@@ -7302,7 +7323,7 @@ const lbCap = () => ev() === 'tuesday' ? LB_DAILY_CAP * 2 : LB_DAILY_CAP;   // B
 
 // ---- live state: everything below comes from the server (lb_* functions); nothing about a label lives in the save ----
 const LB = { st: null, list: null, chart: null, status: 'idle', err: '', tab: 'home', modal: null, view: null, set: null, kickAt: 0, busy: false, at: 0,
-  create: { name: '', color: '#7C5CFF', glyph: 'star', open: true, min: 0 }, find: { code: '', res: null, err: '' }, report: null };
+  create: { name: '', color: '#7C5CFF', glyph: 'star', open: true, min: 0, descr: '', tags: [] }, find: { code: '', res: null, err: '' }, report: null };
 // Build 326: labels ask for a rank, not an album count. The server still stores albums (each album rank is just a count).
 const LB_MINS = [0, ...TITLES.filter(t => t[0] > 0 && !t[1]).map(t => t[0])];   // 0, Signed 1, Silver 3 ... Mythic 500
 const lbRk = n => LB_MINS.includes(n) ? titleOf(n, 99)[2] : n + ' albums';   // an odd old value still reads honestly
@@ -7580,8 +7601,11 @@ function lbModal() {
   if (LB.modal === 'settings') {
     const C = LB.set, ro = !lbIsOwner(), renamed = C.name.trim() !== M.name;
     return `<div class="lb-modal" data-lbmodalbg><div class="lb-mc" role="dialog" aria-label="Label settings"><div class="lb-mc-h"><b>Label Settings</b><button class="lb-x gx fx" data-lbmodal="info" aria-label="Back">${GAME_X}</button></div>
+      <div class="lb-preview lb-setprev">${lbBadge({ color: C.color, glyph: C.glyph }, 72)}<b id="lbSetPrevName">${esc(C.name || M.name)}</b></div>
       ${ro ? `<p class="lb-mc-sub">Only the owner can change these.</p>` : ''}
       <div class="lb-set"><label for="lbSetName">Label name</label><input id="lbSetName" class="nameinput" maxlength="18" value="${esc(C.name)}" ${ro ? 'disabled' : ''} autocomplete="off"></div>
+      <div class="lb-set lb-setbadge"><label class="lb-setl">Badge</label><div class="lb-pick">${LB_GLYPHS.map(g => `<button class="lb-pk ${C.glyph === g ? 'on' : ''}" data-lbsetglyph="${g}" aria-label="${g}" ${ro ? 'disabled' : ''}>${lbBadge({ color: C.color, glyph: g }, 40)}</button>`).join('')}</div>
+        <div class="lb-pick">${LB_COLORS.map(c => `<button class="lb-sw ${C.color === c ? 'on' : ''}" data-lbsetcolor="${c}" style="background:${c}" aria-label="Colour" ${ro ? 'disabled' : ''}></button>`).join('')}</div></div>
       <div class="lb-set"><label for="lbSetDesc" class="lb-setl">Description <span class="tgcount" id="lbDescN">${(C.descr || '').length}/${LB_DESC_MAX}</span></label><textarea id="lbSetDesc" class="lb-desc-in" maxlength="${LB_DESC_MAX}" placeholder="What is your label about?" ${ro ? 'disabled' : ''}>${esc(C.descr || '')}</textarea></div>
       <div class="lb-set"><label class="lb-setl">Tags <span class="tgcount">${C.tags.length}/3 selected</span></label><p class="tgnote">Pick up to 3.</p><div class="tgpick">${Object.keys(LB_TAGS).map(k => `<button class="tg ${C.tags.includes(k) ? 'on' : ''}" data-lbtag="${k}" ${ro ? 'disabled' : ''}><i style="background:${LB_TAGS[k][1]}"><svg viewBox="0 0 24 24">${LB_TAGS[k][2]}</svg></i>${LB_TAGS[k][0]}</button>`).join('')}</div></div>
       <div class="lb-set"><label>Rank needed to join</label><div class="lb-step lb-rstep"><button class="lb-ibtn" data-lbstep="-1" ${ro || !C.min ? 'disabled' : ''} aria-label="Lower rank">−</button><span class="lb-rpick">${C.min ? rankEmblem(C.min, 99, 36) : ''}<b>${C.min ? lbRk(C.min) : 'Any rank'}</b><small>${C.min ? `${C.min} album${C.min === 1 ? '' : 's'}+` : 'No minimum'}</small></span><button class="lb-ibtn" data-lbstep="1" ${ro || C.min >= LB_MINS[LB_MINS.length - 1] ? 'disabled' : ''} aria-label="Higher rank">+</button></div></div>
@@ -7670,6 +7694,8 @@ function lbOpen(tab) {
       <label class="lbl" for="lbName">Label name</label><input id="lbName" class="nameinput" maxlength="18" value="${esc(C.name)}" placeholder="Midnight Static" autocomplete="off">
       <div class="sec"><h3>Badge</h3><div class="lb-pick">${LB_GLYPHS.map(g => `<button class="lb-pk ${C.glyph === g ? 'on' : ''}" data-lbglyph="${g}" aria-label="${g}">${lbBadge({ color: C.color, glyph: g }, 40)}</button>`).join('')}</div>
         <div class="lb-pick">${LB_COLORS.map(c => `<button class="lb-sw ${C.color === c ? 'on' : ''}" data-lbcolor="${c}" style="background:${c}" aria-label="Colour"></button>`).join('')}</div></div>
+      <div class="sec lb-cdesc"><h3 class="lb-setl">Description <small>optional</small><span class="tgcount" id="lbNewDescN">${C.descr.length}/${LB_DESC_MAX}</span></h3><textarea id="lbNewDesc" class="lb-desc-in" maxlength="${LB_DESC_MAX}" placeholder="What is your label about?">${esc(C.descr)}</textarea></div>
+      <div class="sec lb-ctags"><h3 class="lb-setl">Tags <small>optional</small><span class="tgcount" id="lbNewTagN">${C.tags.length}/3 selected</span></h3><div class="tgpick">${Object.keys(LB_TAGS).map(k => `<button class="tg ${C.tags.includes(k) ? 'on' : ''}" data-lbctag="${k}"><i style="background:${LB_TAGS[k][1]}"><svg viewBox="0 0 24 24">${LB_TAGS[k][2]}</svg></i>${LB_TAGS[k][0]}</button>`).join('')}</div></div>
       <div class="sec"><h3>Who can join</h3><div class="segtabs">${[[true, 'Open'], [false, 'Private']].map(([v, l]) => `<button class="stab ${C.open === v ? 'on' : ''}" data-lbopen="${v}">${l}</button>`).join('')}</div></div>
       <button class="cta" data-lbmake>${free ? 'Create for free' : `Create for <span class="gemprice">${GEM_MINI}500</span>`}</button>
       <p class="cnote">Your first label is free; after that a new label costs 500 gems.</p>`);
@@ -7695,8 +7721,8 @@ function lbOpen(tab) {
 const fmtN = n => Math.round(n).toLocaleString('en-US');
 // compact like the money pill: 940, 6.42K, 28K (a label can earn at most 400 x 10 members x 7 days = 28,000 XP a week)
 const lbXpShort = n => n < 1000 ? String(Math.round(n)) : (n < 1e4 ? (n / 1e3).toFixed(2) : n < 1e5 ? (n / 1e3).toFixed(1) : String(Math.round(n / 1e3))).replace(/\.?0+$/, '') + 'K';
-document.addEventListener('input', e => { if (e.target.id === 'lbSetDesc' && LB.set) { LB.set.descr = e.target.value.slice(0, LB_DESC_MAX); const c = $('lbDescN'); if (c) c.textContent = LB.set.descr.length + '/' + LB_DESC_MAX; return; } });
-document.addEventListener('input', e => { if (e.target.id !== 'lbSetName' || !LB.set) return; LB.set.name = e.target.value;
+document.addEventListener('input', e => { if (e.target.id === 'lbNewDesc') { LB.create.descr = e.target.value.slice(0, LB_DESC_MAX); const c = $('lbNewDescN'); if (c) c.textContent = LB.create.descr.length + '/' + LB_DESC_MAX; return; } if (e.target.id === 'lbSetDesc' && LB.set) { LB.set.descr = e.target.value.slice(0, LB_DESC_MAX); const c = $('lbDescN'); if (c) c.textContent = LB.set.descr.length + '/' + LB_DESC_MAX; return; } });
+document.addEventListener('input', e => { if (e.target.id !== 'lbSetName' || !LB.set) return; LB.set.name = e.target.value; { const pv = $('lbSetPrevName'); if (pv) pv.textContent = e.target.value.trim() || (lbL() || {}).name || ''; }
   const b = document.querySelector('[data-lbsave]'); if (b) b.innerHTML = e.target.value.trim() !== (lbL() || {}).name ? `Save · <span class="gemprice">${GEM_MINI}500</span>` : 'Save'; });
 // one action at a time; every action re-reads the label from the server afterwards
 let lbActing = false;
@@ -7709,10 +7735,10 @@ async function lbAct(fn, body, done) {
   await lbLoad(true); lbRefresh(); return r;
 }
 document.addEventListener('click', async e => {
-  const t = e.target.closest('[data-lbretry],[data-lbkick],[data-lbkickgo],[data-lbkickno],[data-lbmodal],[data-lbmodalx],[data-lbdongo],[data-lbdoninfo],[data-lbhypehint],[data-lbclaim],[data-lbsettings],[data-lbstep],[data-lbsetopen],[data-lbtag],[data-lbsave],[data-lbnewcode],[data-lbtab],[data-lbmember],[data-lbhype],[data-lbcopy],[data-lbleave],[data-lbleavego],[data-lbcreate],[data-lbinvite],[data-lbfind],[data-lbjoin],[data-lbglyph],[data-lbcolor],[data-lbopen],[data-lbmake],[data-lbback],[data-lbreport],[data-lbsendreport]');
+  const t = e.target.closest('[data-lbretry],[data-lbkick],[data-lbkickgo],[data-lbkickno],[data-lbmodal],[data-lbmodalx],[data-lbdongo],[data-lbdoninfo],[data-lbhypehint],[data-lbclaim],[data-lbsettings],[data-lbstep],[data-lbsetopen],[data-lbtag],[data-lbctag],[data-lbsetglyph],[data-lbsetcolor],[data-lbsave],[data-lbnewcode],[data-lbtab],[data-lbmember],[data-lbhype],[data-lbcopy],[data-lbleave],[data-lbleavego],[data-lbcreate],[data-lbinvite],[data-lbfind],[data-lbjoin],[data-lbglyph],[data-lbcolor],[data-lbopen],[data-lbmake],[data-lbback],[data-lbreport],[data-lbsendreport]');
   if (!t) { if (e.target.matches('[data-lbmodalbg]')) { LB.modal = null; openTab('labels'); } return; }
   const D = t.dataset, sn = $('lbSetName'); if (sn && LB.set) LB.set.name = sn.value.slice(0, 18); const sd = $('lbSetDesc'); if (sd && LB.set) LB.set.descr = sd.value.slice(0, LB_DESC_MAX);
-  const nm = $('lbName'); if (nm) LB.create.name = nm.value.trim().slice(0, 18);
+  const nm = $('lbName'); if (nm) LB.create.name = nm.value.trim().slice(0, 18); const nd = $('lbNewDesc'); if (nd) LB.create.descr = nd.value.slice(0, LB_DESC_MAX);
   const cd = $('lbCode'); if (cd) LB.find.code = cd.value.trim().toUpperCase().slice(0, 6);
   if (D.lbretry !== undefined) { LB.status = 'loading'; openTab('labels'); await lbLoad(); return lbRefresh(); }
   if (D.lbtab) { LB.tab = D.lbtab; LB.chat.menu = null; if (LB.tab === 'feed') { LB.chat.newFrom = LB.chat.unread ? LB.chat.last_read : 0; qcMarkRead(); } openTab('labels'); if (LB.tab === 'feed') { setTimeout(qcScrollEnd, 30); qcLoad().then(() => { qcMarkRead(); lbRefresh(); setTimeout(qcScrollEnd, 30); }); } if (LB.tab === 'charts') { await lbLoadChart(); lbRefresh(); } return; }
@@ -7729,14 +7755,17 @@ document.addEventListener('click', async e => {
   if (D.lbclaim !== undefined) { if (t.disabled) return;
     return lbAct('lb_claim', {}, d => { const r = lbPay(d.season, d.level); if (SRV_BOX && d.inv && sboxState().synced) sboxState().inv = Object.assign({ small: 0, big: 0, event: 0, label: 0 }, d.inv); toast(`Level ${d.level} reward: ${r.t}`); sfx('reward'); }); }
   if (D.lbcopy !== undefined) { const c = (lbL() || {}).code || ''; try { await navigator.clipboard.writeText(c); toast('Label code ' + c + ' copied'); } catch (er) { toast('Label code: ' + c); } return; }
-  if (D.lbsettings !== undefined) { const M = lbL(); LB.set = { name: M.name, min: M.min_albums, open: M.open, descr: M.descr || '', tags: lbTags(M) }; LB.modal = 'settings'; return openTab('labels'); }
+  if (D.lbsettings !== undefined) { const M = lbL(); LB.set = { name: M.name, min: M.min_albums, open: M.open, descr: M.descr || '', tags: lbTags(M), color: M.color, glyph: M.glyph }; LB.modal = 'settings'; return openTab('labels'); }
   if (D.lbstep) { if (t.disabled) return; const i = Math.max(0, LB_MINS.findIndex(v => v >= LB.set.min)); LB.set.min = LB_MINS[Math.max(0, Math.min(LB_MINS.length - 1, i + +D.lbstep))]; return openTab('labels'); }
   if (D.lbtag) { if (t.disabled) return; const T = LB.set.tags, i = T.indexOf(D.lbtag); if (i >= 0) T.splice(i, 1); else if (T.length >= 3) { sfx('tap'); return toast('Pick up to 3 tags. Tap one to remove it'); } else T.push(D.lbtag);
     const pn = document.querySelector('.lb-mc'), sc = pn ? pn.scrollTop : 0; openTab('labels'); const p2 = document.querySelector('.lb-mc'); if (p2) p2.scrollTop = sc; return; }
+  if (D.lbsetglyph || D.lbsetcolor) { if (t.disabled) return; if (D.lbsetglyph) LB.set.glyph = D.lbsetglyph; else LB.set.color = D.lbsetcolor;
+    const pn = document.querySelector('.lb-mc'), sc = pn ? pn.scrollTop : 0, rows = [...document.querySelectorAll('.lb-setbadge .lb-pick')].map(r => r.scrollLeft);
+    openTab('labels'); const p2 = document.querySelector('.lb-mc'); if (p2) p2.scrollTop = sc; document.querySelectorAll('.lb-setbadge .lb-pick').forEach((r, i) => { r.scrollLeft = rows[i] || 0; }); sfx('tap'); return; }
   if (D.lbsetopen) { if (t.disabled) return; LB.set.open = D.lbsetopen === 'true'; return openTab('labels'); }
   if (D.lbsave !== undefined) { const n = LB.set.name.trim(), renamed = n !== lbL().name;
     if (renamed && S.gems < 500) return toast('Renaming costs 500 gems');
-    return lbAct('lb_settings', { name: n, open: LB.set.open, min_albums: LB.set.min, descr: LB.set.descr.trim(), tags: LB.set.tags }, d => { if (d.renamed) { S.gems -= 500; bumpRev(); save(); render(); }
+    return lbAct('lb_settings', { name: n, open: LB.set.open, min_albums: LB.set.min, descr: LB.set.descr.trim(), tags: LB.set.tags, color: LB.set.color, glyph: LB.set.glyph }, d => { if (d.renamed) { S.gems -= 500; bumpRev(); save(); render(); }
       LB.modal = 'info'; toast(d.renamed ? 'Label renamed' : 'Label settings saved'); sfx('reward'); }); }
   if (D.lbnewcode !== undefined) return lbAct('lb_newcode', {}, () => toast('New label code made. The old one stops working'));
   if (D.lbkick !== undefined) { LB.modal = 'kick'; LB.kickAt = Date.now() + 3000; openTab('labels');
@@ -7754,13 +7783,17 @@ document.addEventListener('click', async e => {
     const r = await lbCall('lb_find', { code: LB.find.code }); LB.find.res = r.ok && r.data ? r.data : null; LB.find.err = r.ok ? (r.data ? '' : 'No label has that code') : lbErr(r); return openTab('label-invite'); }
   if (D.lbjoin) { if (t.disabled) return; const code = LB.find.res && LB.find.res.id === D.lbjoin ? LB.find.code : null;
     return lbAct('lb_join', { label: D.lbjoin, code }, d => { LB.tab = 'home'; LB.modal = null; toast(`Joined ${d.name}!`); sfx('reward'); openTab('labels'); }); }
+  if (D.lbctag) { const T = LB.create.tags, i = T.indexOf(D.lbctag); if (i >= 0) T.splice(i, 1); else if (T.length >= 3) { sfx('tap'); return toast('Pick up to 3 tags. Tap one to remove it'); } else T.push(D.lbctag);
+    t.classList.toggle('on', T.includes(D.lbctag)); const n = $('lbNewTagN'); if (n) n.textContent = T.length + '/3 selected'; return; }
   if (D.lbglyph) { LB.create.glyph = D.lbglyph; return openTab('label-create'); }
   if (D.lbcolor) { LB.create.color = D.lbcolor; return openTab('label-create'); }
   if (D.lbopen) { LB.create.open = D.lbopen === 'true'; return openTab('label-create'); }
   if (D.lbmake !== undefined) { const C = LB.create, free = !(LB.st && LB.st.created > 0);
     if (C.name.length < 3) return toast('Pick a label name with at least 3 characters');
     if (!free && S.gems < 500) return toast('A new label costs 500 gems');
-    return lbAct('lb_create', { name: C.name, color: C.color, glyph: C.glyph, open: C.open, min_albums: 0 }, () => { if (!free) { S.gems -= 500; bumpRev(); save(); render(); }
+    return lbAct('lb_create', { name: C.name, color: C.color, glyph: C.glyph, open: C.open, min_albums: 0 }, async () => { if (!free) { S.gems -= 500; bumpRev(); save(); render(); }
+      if (C.descr.trim() || C.tags.length) { const r = await lbCall('lb_settings', { name: C.name, open: C.open, min_albums: 0, descr: C.descr.trim(), tags: C.tags }); if (!r.ok) toast(lbErr(r) + '. You can add it in Label Settings'); await lbLoad(true); }
+      LB.create.descr = ''; LB.create.tags = [];
       LB.tab = 'home'; toast('Label created! Share your label code to invite friends'); sfx('reward'); openTab('labels'); }); }
   if (D.lbreport) return openTab('label-report');
   if (D.lbsendreport !== undefined) { const v = (document.querySelector('input[name=lbr]:checked') || {}).value || '';
