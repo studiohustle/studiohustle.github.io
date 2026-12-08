@@ -3681,6 +3681,17 @@ html .spec.pvspec .pv-row .bof-it.gem .bof-ic img { width: 36px !important; heig
 .pv-row .bof-it.eggs { margin-left: -8px; margin-right: 6px; }
 @media (max-width: 380px) { .pv-row .bof-it.eggs { margin-right: 2px; } }
 @media (max-width: 380px) { .pv-row .bof-it.eggs .bof-ic { width: 60px !important; } }
+/* v4.10: side buttons sit flat like Eatventure's (the Studio Sprint tab keeps its star strip) */
+html .side .sbtn { box-shadow: none !important; } html .side .sbtn:active { box-shadow: none !important; }
+/* v4.10: Save pinned at the bottom of Label Settings */
+.lbsetw .lb-savebar { flex: none; padding: 12px 0 2px; border-top: 1px solid #E4E0EE; margin: 0 -16px; padding-left: 16px; padding-right: 16px; }
+.lbsetw .lb-savebar:empty { display: none; }
+.lbsetw .lb-savebar .lb-save { margin: 0; width: 100%; }
+.lbsetw .lb-savebar .lb-set-note { margin: 6px 0 0; }
+.lbsetw .lb-mc-scroll { border-bottom: 0; }
+/* v4.10: side buttons spaced like Eatventure: 48px tall, 18px apart, first row 17px under the shop button */
+html .side { gap: 18px !important; }
+html body .side .sbtn:not([hidden]) { height: 48px !important; min-height: 0 !important; }
 </style>
 </head>
 <body>
@@ -5196,6 +5207,7 @@ const ITEMS = (() => { const list = [
   { id: 'bucket', rar: 'epic', slot: 'hat', name: 'Studio Trilby', album: 10, bonus: 0.08, look: { color: '#EADCBB', band: '#5A3E2B', style: 'trilby' } },   // Build 288: was the Bucket Hat
   { id: 'starshades', rar: 'epic', slot: 'face', name: 'Star Shades', album: 20, bonus: 0.08, look: { color: '#FF4FAE', lens: '#B8136E', style: 'star' } },
   { id: 'crown', rar: 'legendary', slot: 'hat', name: 'Diamond Crown', album: 30, bonus: 0.25, look: { color: '#E8F7FF', edge: '#2E9CD6', style: 'crown' } },   // Build 305: icy diamond crown (was gold)
+  { id: 'santacoat', rar: 'vip', slot: 'top', name: 'Santa Coat', gift: true, bonus: 0, perk: 'VIP · December', look: { style: 'santa', puffy: true, thick: 3, body: '#D62B2B', trim: '#FFFFFF', zip: '#FFFFFF' } },
   { id: 'backstage', rar: 'vip', slot: 'top', name: 'Backstage Jacket', gift: true, bonus: 0, perk: 'VIP · November', look: { style: 'varsity', body: '#1C1A2E', sleeve: '#FFD93D', trim: '#FFD93D' } },
   // seasonal cosmetics from holiday packs and gifts: no income bonus, and they may come back in future years
   { id: 'harvest', rar: 'seasonal', slot: 'top', name: 'Harvest Jacket', gift: true, bonus: 0, perk: 'Seasonal · Thanksgiving', look: { body: '#B5562F', trim: '#F2B544', style: 'jacket' } },
@@ -5289,7 +5301,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 409, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 410, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -5705,7 +5717,7 @@ const monthDays = () => { const d = new Date(); return new Date(d.getFullYear(),
 let PASS_STEP = 40;
 const passStepFor = (days = monthDays()) => days;
 const PASS_STARS = { task: 10, taskSet: 10, goal: 10, album: 30, wed: 20, encore: 20 };
-const PASS_JACKET = 'backstage';
+const PASS_JACKET = (() => { const d = new Date(); return d.getFullYear() === 2026 && d.getMonth() === 11 ? 'santacoat' : 'backstage'; })();   // each month's tier-30 outfit
 // Build 235: Style Boxes on the pass. Small Boxes are the steady ones (tiers 4, 9, 14, 19, 24, 29); Big Boxes are rare (Free: tier 30 only; VIP: tiers 12 and 26)
 const PASS_SMALL = [4, 9, 14, 19, 24, 29];
 // Build 268: VIP made worth buying every month (about 7x its price in shop value): 7 Big Boxes, 18 Small, ~1,250 gems, 9 Frenzies, 15 skips + the Jacket.
@@ -7681,8 +7693,7 @@ function lbModal() {
       <div class="lb-set"><label>Who can join</label><div class="segtabs lb-tabs2">${[[true, 'Open'], [false, 'Private']].map(([v, l]) => `<button class="stab ${C.open === v ? 'on' : ''}" data-lbsetopen="${v}" ${ro ? 'disabled' : ''}>${l}</button>`).join('')}</div>
         <p class="lb-set-note">${C.open ? (C.min ? `Anyone ${lbRk(C.min)} or higher can join from the Labels list.` : 'Anyone can join from the Labels list.') : `Only players with your label code${C.min ? ` (and ${lbRk(C.min)} or higher)` : ''} can join.`}</p></div>
       ${ro ? '' : `<div class="lb-mc-row"><span>New label code <small>old code stops working</small></span><button class="lb-btn2 sm" data-lbnewcode>Reset</button></div>
-      <button class="lb-save" data-lbsave>${renamed ? `Save · <span class="gemprice">${GEM_MINI}500</span>` : 'Save'}</button>
-      <p class="lb-set-note lb-set-c">Renaming costs 500 gems.</p>`}</div></div></div>`;
+      `}</div><div class="lb-savebar">${ro ? '' : `<button class="lb-save" data-lbsave>${renamed ? `Save · <span class="gemprice">${GEM_MINI}500</span>` : 'Save'}</button>${renamed ? '<p class="lb-set-note lb-set-c">Renaming costs 500 gems.</p>' : ''}`}</div></div></div>`;
   }
   if (LB.modal === 'rewards') {
     const L = lbLevel(M.xp);
@@ -7752,8 +7763,8 @@ function lbOpen(tab) {
     const plain = (title, inner, sub = '') => `<div class="lb-fix lb-fix-s"><div class="lb-ftitle"><b>${title}</b></div>${sub ? `<p class="lb-fsub">${sub}</p>` : ''}</div><div class="lb-pane" data-tab="find">${inner}</div>`;
     if (!LB.st) body = plain('Labels', LB.status === 'error' ? `<div class="welcome"><p>Couldn't reach Labels: ${esc(LB.err)}.</p></div><button class="cta" data-lbretry>Try again</button>` : '<p class="cnote">Loading your label…</p>');
     else body = lbL() ? `<div class="lb-fix">${lbHead()}${lbIconTabs()}</div><div class="lb-pane" data-tab="${LB.tab}">${LB.tab === 'feed' ? lbFeed() : LB.tab === 'charts' ? lbCharts() : lbMembers()}</div>${LB.tab === 'feed' ? qcBar() : ''}` + lbModal() : plain('Labels', lbDiscover(), 'Team up with up to 10 artists. Everything you do levels up your label, and every level pays every member.');
-    const mkeep = ['.lb-mc-scroll', '.lb-rl', '.lb-mc'].map(q => { const el = $('sheet').querySelector(q); return el ? [q, el.scrollTop, LB.modal] : null; });
-    openSheet(body); mkeep.forEach(k => { if (!k || k[2] !== LB.modal || !k[1]) return; const el = $('sheet').querySelector(k[0]); if (el) el.scrollTop = k[1]; }); const pn = $('sheet').querySelector('.lb-pane'); if (pn && LB.tab === 'feed' && lbL() && atEnd) { pn.scrollTop = pn.scrollHeight; requestAnimationFrame(() => { pn.scrollTop = pn.scrollHeight; }); } else if (pn && keep) pn.scrollTop = keep; if (LB.tab === 'feed' && LB.chat.waitUntil > Date.now()) qcCooldown(); return;
+    const mkeep = ['.lb-mc-scroll', '.lb-rl', '.lb-mc'].map(q => { const el = $('sheet').querySelector(q); return el ? [q, el.scrollTop, LB.modal] : null; }), xkeep = [...$('sheet').querySelectorAll('.lb-pick')].map(r => r.scrollLeft);
+    openSheet(body); $('sheet').querySelectorAll('.lb-pick').forEach((r, i) => { if (xkeep[i]) r.scrollLeft = xkeep[i]; }); mkeep.forEach(k => { if (!k || k[2] !== LB.modal || !k[1]) return; const el = $('sheet').querySelector(k[0]); if (el) el.scrollTop = k[1]; }); const pn = $('sheet').querySelector('.lb-pane'); if (pn && LB.tab === 'feed' && lbL() && atEnd) { pn.scrollTop = pn.scrollHeight; requestAnimationFrame(() => { pn.scrollTop = pn.scrollHeight; }); } else if (pn && keep) pn.scrollTop = keep; if (LB.tab === 'feed' && LB.chat.waitUntil > Date.now()) qcCooldown(); return;
   }
   if (tab === 'label-view') return lbPage();
   if (tab === 'label-create') {
@@ -8445,6 +8456,7 @@ function topExtra(t, ln, sk, big) {
     ${inside(`<rect x="50" y="146" width="60" height="12" fill="${t.trim}"></rect>${Array.from({ length: 12 }, (_, i) => `<path d="M${55 + i * 4.6} 147 V158" stroke="#fff" stroke-opacity=".15" stroke-width="1.6"></path>`).join('')}`)}<path d="M58 146 Q80 150 102 146" fill="none" stroke="${K}" stroke-width="2"></path>
     <rect x="62" y="122" width="10" height="3" rx="1.5" fill="${t.zip}" opacity=".7"></rect>`;
   // Build 275: Legendary shearling: suede body, big fluffy cream collar, zip and cream hem
+  if (t.style === 'santa') return topExtra(Object.assign({}, t, { style: 'shearling' }), ln, sk, big) + '<rect x="56" y="137" width="48" height="6" fill="#1B1830"></rect><rect x="75" y="135" width="10" height="10" rx="2" fill="none" stroke="#F2C94C" stroke-width="2.6"></rect>';
   if (t.style === 'shearling') { const fl = (pts, mir) => pts.map(([x, y]) => `<circle cx="${mir ? 160 - x : x}" cy="${y}" r="3.4" fill="${t.trim}"></circle>`).join('');
     const L = 'M64 99 Q60 100 59 104 Q62 116 75 124 L80 122 Q74 112 72 99 Z', R = 'M96 99 Q100 100 101 104 Q98 116 85 124 L80 122 Q86 112 88 99 Z';
     return `<path d="M80 120 V154" stroke="${t.zip}" stroke-width="3"></path><path d="M80 120 V154" stroke="#1B1830" stroke-opacity=".35" stroke-width="1" stroke-dasharray="2 2"></path>
@@ -8801,7 +8813,7 @@ function miniFigure(f, w, h, vb = '0 0 160 214') {
     <path d="M58 146 H80 V193 H51 Q50 168 58 146 Z" fill="${f.pants || '#2C2F48'}" ${ln}></path><path d="M80 146 H102 Q110 168 109 193 H80 Z" fill="${f.pants || '#2C2F48'}" ${ln}></path>
     <rect x="52" y="188" width="28" height="13" rx="6" fill="#F4F1EA" ${ln}></rect><rect x="80" y="188" width="28" height="13" rx="6" fill="#F4F1EA" ${ln}></rect>
     ${f.style === 'puffer' || f.puffy
-      ? `<rect x="35" y="102" width="23" height="48" rx="11.5" fill="${f.body}" ${ln} transform="rotate(9 46 102)"></rect><rect x="102" y="102" width="23" height="48" rx="11.5" fill="${f.body}" ${ln} transform="rotate(-9 114 102)"></rect>`
+      ? `<rect x="${f.fat ? 31 : 35}" y="102" width="${f.fat ? 28 : 23}" height="48" rx="${f.fat ? 14 : 11.5}" fill="${f.body}" ${ln} transform="rotate(9 46 102)"></rect><rect x="102" y="102" width="${f.fat ? 28 : 23}" height="48" rx="${f.fat ? 14 : 11.5}" fill="${f.body}" ${ln} transform="rotate(-9 114 102)"></rect>`
       : armPair(f, ln, sk, 41, 102, 17, 46, 104)}
     <circle ${sk} cx="43" cy="152" r="9" ${ln}></circle><circle ${sk} cx="117" cy="152" r="9" ${ln}></circle>
     <path d="${f.style === 'puffer' ? 'M48 112 Q48 95 80 95 Q112 95 112 112 L110 160 Q80 168 50 160 Z' : 'M55 113 Q55 98 80 98 Q105 98 105 113 L104 158 Q80 164 56 158 Z'}" fill="${f.body}" ${ln}></path>`;
@@ -8993,7 +9005,7 @@ function bigArtist(eq = S.equip, bt = S.bt, lk = myLook(bt)) {
     <path d="M105 203 Q105 192 94 192 H86 Q81 192 81 198 V203 Z" fill="#F4F1EA" ${ln}></path>
     <rect x="58" y="196" width="12" height="3" rx="1.5" fill="var(--phones)"></rect><rect x="90" y="196" width="12" height="3" rx="1.5" fill="var(--phones)"></rect>
     ${t.style === 'puffer' || t.puffy
-      ? `<rect x="38" y="102" width="20" height="50" rx="10" fill="${t.body}" ${ln} transform="rotate(9 48 102)"></rect><rect x="102" y="102" width="20" height="50" rx="10" fill="${t.body}" ${ln} transform="rotate(-9 112 102)"></rect>`
+      ? `<rect x="${t.fat ? 34 : 38}" y="102" width="${t.fat ? 26 : 20}" height="50" rx="${t.fat ? 13 : 10}" fill="${t.body}" ${ln} transform="rotate(9 48 102)"></rect><rect x="102" y="102" width="${t.fat ? 26 : 20}" height="50" rx="${t.fat ? 13 : 10}" fill="${t.body}" ${ln} transform="rotate(-9 112 102)"></rect>`
       : armPair(t, ln, 'class="skin"', 44, 102, 14, 48, 104)}
     <circle class="skin" cx="44" cy="153" r="7" ${ln}></circle><circle class="skin" cx="116" cy="153" r="7" ${ln}></circle>
     <path d="${t.style === 'puffer' ? 'M50 112 Q50 96 80 96 Q110 96 110 112 L108 159 Q80 166 52 159 Z' : 'M56 113 Q56 99 80 99 Q104 99 104 113 L103 157 Q80 163 57 157 Z'}" fill="${t.body}" ${ln}></path>
