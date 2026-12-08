@@ -3490,6 +3490,31 @@ html .shop-float > .shopflt .buyart.art-frenzy .buy-pw { transform: translateY(-
 .ptile.gold.perk .pperk b { color: #14122A !important; -webkit-text-fill-color: #14122A; }
 .ptile .pegg { position: relative; display: inline-block; } .ptile .pegg .pbn { position: absolute; right: -10px; bottom: -2px; }
 .ptile.gold.perk .pperk { font-size: 11px; letter-spacing: -.1px; }
+/* Build 393: Unlock VIP button above the VIP lane; the tier line runs from tier 1 to tier 30 and stops cleanly */
+.ptrack .phead { position: sticky; top: 49px; z-index: 4; margin: 0 -16px; padding-left: 18px !important; padding-right: 18px !important; align-items: center; background: var(--bg, #EEEAF7); padding-top: 8px; padding-bottom: 8px; }
+.ptrack .phead .pvact { width: 112px; height: 38px; margin: 0; font-size: 15px; }
+.ptrack .prow:nth-child(2) .pnode::before { top: 50%; }
+.ptrack .prow:last-child .pnode::before { bottom: 50%; }
+/* Build 393: pass top card in the game's white + lavender (no yellow), with the standard thick base shadow */
+html .phero2 { background: #fff !important; border: 2px solid #E2D6FF !important; box-shadow: 0 6px 0 #CBB8FF !important; }
+html .phero2 .pcd { background: #F3EEFF !important; color: #3B3558; }
+html .phero2 .vperks .vp { background: #F3EEFF; border-color: #E2D6FF; }
+html .phero2 .pown { background: #F3EEFF !important; color: #3B2A6E !important; }
+/* Free and Activate VIP as a matching pair of pills above the two lanes */
+.ptrack .phead .pvlab, .ptrack .phead .pvact { display: inline-grid; place-items: center; width: 100%; max-width: 150px; height: 40px; margin: 0; border-radius: 12px; font: 400 15px/1 var(--display); box-sizing: border-box; }
+.ptrack .phead .pvlab { background: #fff; color: #7B54D6; border: 2px solid #E2D6FF; box-shadow: 0 4px 0 #CBB8FF; }
+.ptrack .phead .pvlab.on { background: #A77BFF; color: #fff; border-color: #A77BFF; box-shadow: 0 4px 0 #7B54D6; }
+.ptrack .phead .pvact { width: 100%; max-width: 150px; height: 40px; }
+/* Build 393: pass progress bar in the game's flat pill style (like Pet Food): gray track, purple fill, stars inside */
+html .phero2 .pbar.pbar2 { height: 22px !important; border: 0 !important; background: #E4E0EE !important; border-radius: 999px; box-sizing: border-box; }
+html .phero2 .pbar.pbar2 i { background: #A77BFF !important; border-radius: 999px; }
+html .phero2 .pbar.pbar2 span { position: relative; display: block; text-align: center; font: 800 12.5px/22px var(--body); color: #3B2A6E; }
+/* Build 393: one shadow depth on the pass, matching the season card (6px) */
+html .ptile .hire { box-shadow: inset 0 0 0 1.5px rgba(70,40,150,.35), 0 6px 0 #7B54D6 !important; }
+.ptrack .phead .pvact { box-shadow: 0 6px 0 #7B54D6 !important; }
+.ptrack .phead .pvlab { box-shadow: 0 6px 0 #CBB8FF !important; }
+.ptrack .phead .pvlab.on { box-shadow: 0 6px 0 #7B54D6 !important; }
+.ptrack .phead { padding-bottom: 14px !important; }
 </style>
 </head>
 <body>
@@ -5098,7 +5123,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 392, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 393, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -9669,13 +9694,10 @@ function openTab(tab) {
       <div class="phero2">
         <div class="pseas"><b>${seasonName()} Season</b><button class="pcd" data-pass-info aria-label="Season ends ${seasonRollover()}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#14122A" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">${VAULT_IC.clock}</svg><span data-cd="${seasonEnds()}">${hms(seasonEnds() - Date.now())}</span></button></div>
         <div class="pprize2"><span class="pdress2">${bigArtist(Object.assign({}, S.equip, { top: PASS_JACKET }))}</span><span class="ptext2"><em>Tier ${PASS_TIERS} VIP reward</em><b>${jacket.name}</b></span></div>
-        <div class="pprog"><b class="ptier2">Tier ${T}<span>/${PASS_TIERS}</span></b><span class="pbar"><i style="width:${maxed ? 100 : Math.round(into / PASS_STEP * 100)}%"></i></span><span class="pstars">${maxed ? 'Max' : `${into}/${PASS_STEP} ★`}</span><button class="pinfo" data-pass-info aria-label="Season end date and how to earn stars" aria-expanded="${passInfo}">i</button></div>
+        <div class="pprog"><b class="ptier2">Tier ${T}<span>/${PASS_TIERS}</span></b><span class="pbar pbar2"><i style="width:${maxed ? 100 : Math.round(into / PASS_STEP * 100)}%"></i><span>${maxed ? 'Max' : `${into} / ${PASS_STEP} ★`}</span></span><button class="pinfo" data-pass-info aria-label="Season end date and how to earn stars" aria-expanded="${passInfo}">i</button></div>
         ${passInfo ? `<div class="pinfobox"><p class="pend">Season ends <b>${seasonRollover()}</b></p><b>Earn stars</b><ul><li>Daily task <span>+${PASS_STARS.task}</span></li><li>All three daily tasks <span>+${PASS_STARS.taskSet}</span></li><li>Career goal <span>+${PASS_STARS.goal}</span></li><li>Studio Sprint (25 stars) <span>+${PASS_STARS.wed}</span></li><li>Weekend Encore <span>+${PASS_STARS.encore}</span></li><li>Drop an album <span>+${PASS_STARS.album}</span></li></ul><p>Unclaimed rewards arrive when the season ends.</p></div>` : ''}
-        ${p.owned ? `<span class="pown">VIP active · x${vipX()} income · +${Math.round(vipFood() * 100)}% Pet Food${vipStep() < 4 ? ` <small>up to x2 and +40%</small>` : ''}</span>` : `<button class="cta gold pbuy" data-buy="goldPass">Unlock VIP · ${OFFERS.goldPass.money} / month</button>
-        <div class="vperks"><div class="vp"><span>Income</span><b>Up to x2</b></div><div class="vp"><span>Pet Food</span><b>Up to +40%</b></div>
-        <p class="vp full">Plus ${fmtN(vt.gems)} gems · ${vt.big} Big Boxes · ${vt.small} Small · ${vt.eggs || 0} pet eggs · the monthly outfit</p></div>`}</div>
-      ${any ? '<button class="cta pclaim" data-pass-all>Claim All</button>' : ''}
-      <div class="ptrack"><div class="phead"><span>Free</span><span></span><span class="g">VIP</span></div>${rows}</div>`);
+        ${p.owned ? `<span class="pown">VIP active · x${vipX()} income · +${Math.round(vipFood() * 100)}% Pet Food${vipStep() < 4 ? ` <small>up to x2 and +40%</small>` : ''}</span>` : `<div class="vperks"><div class="vp"><span>Income</span><b>Up to x2</b></div><div class="vp"><span>Pet Food</span><b>Up to +40%</b></div></div>`}</div>
+      <div class="ptrack"><div class="phead"><span><span class="pvlab">Free</span></span><span></span><span class="g">${p.owned ? '<span class="pvlab on">VIP active</span>' : '<button class="evp-act pvact" data-buy="goldPass">Activate VIP</button>'}</span></div>${rows}</div>`);
     if (freshOpen) { passInfo = false; const r = $('sheet').querySelector('[data-pnow]'); if (passTop) $('sheet').scrollTop = 0; else if (r && T > 2) $('sheet').scrollTop = r.offsetTop - 160; }
     passTop = false;
   } else if (tab === 'events') {
