@@ -3475,6 +3475,21 @@ html .shop-float > .shopflt .buyart.art-frenzy .buy-pw { transform: translateY(-
 .boxoff.bo-pet .pet-wall { position: absolute; inset: 0; z-index: -1; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='%23E2CC97'%3E%3Cg transform='translate%2815 15%29 scale%28.75%29'%3E%3Cellipse cx='-13.8' cy='-4.5' rx='4.3' ry='5'/%3E%3Cellipse cx='-5.2' cy='-11.5' rx='4.6' ry='5.4'/%3E%3Cellipse cx='5.2' cy='-11.5' rx='4.6' ry='5.4'/%3E%3Cellipse cx='13.8' cy='-4.5' rx='4.3' ry='5'/%3E%3Cpath transform='translate%280 -3.5%29' d='M0 1C-6.5 1 -11 7.5 -11 12C-11 15.5 -8 17 -5 17C-2.6 17 -1.4 15.8 0 15.8C1.4 15.8 2.6 17 5 17C8 17 11 15.5 11 12C11 7.5 6.5 1 0 1Z'/%3E%3C/g%3E%3Cg transform='translate%2845 45%29 scale%28.75%29'%3E%3Cellipse cx='-13.8' cy='-4.5' rx='4.3' ry='5'/%3E%3Cellipse cx='-5.2' cy='-11.5' rx='4.6' ry='5.4'/%3E%3Cellipse cx='5.2' cy='-11.5' rx='4.6' ry='5.4'/%3E%3Cellipse cx='13.8' cy='-4.5' rx='4.3' ry='5'/%3E%3Cpath transform='translate%280 -3.5%29' d='M0 1C-6.5 1 -11 7.5 -11 12C-11 15.5 -8 17 -5 17C-2.6 17 -1.4 15.8 0 15.8C1.4 15.8 2.6 17 5 17C8 17 11 15.5 11 12C11 7.5 6.5 1 0 1Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); background-size: 76px 76px; background-repeat: repeat; animation: petdrift 10.5s linear infinite; }
 .boxoff.bo-pet .bof-foot { background: #B39158 !important; } .boxoff.bo-pet .bof-price { background: #A2804B !important; } .boxoff.bo-pet .bof-left { background: #9A7842 !important; }
 @media (prefers-reduced-motion: reduce) { .boxoff.bo-pet .pet-wall { animation: none; } }
+/* Build 392: monthly VIP pass: perk boxes in the hero, perk ribbon on tiers 6 / 12 / 18 / 24 */
+.phero2 .vperks { margin: 12px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.phero2 .vperks .vp { background: #fff; border: 2px solid #E8D9AE; border-radius: 14px; padding: 10px 6px 9px; display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center; margin: 0; }
+.phero2 .vperks .vp > span { font: 800 11px var(--body); letter-spacing: .06em; text-transform: uppercase; color: #8A84A8; }
+.phero2 .vperks .vp b { font: 400 17px/1 var(--display); color: #14122A; white-space: nowrap; } .phero2 .vperks .vp b i { font-style: normal; color: #B8891A; }
+.phero2 .vperks .vp small { font: 700 11px/1.25 var(--body); color: #7B54D6; }
+.phero2 .vperks .vp.full { grid-column: 1 / -1; padding: 8px 10px; font: 700 12px/1.35 var(--body); color: #5A5478; }
+.phero2 .pown small { display: block; font: 700 11.5px var(--body); opacity: .8; margin-top: 2px; }
+.ptile.gold.perk { position: relative; box-shadow: inset 0 0 0 2px #F2C94C !important; padding-top: 30px !important; }
+.ptile.gold.perk .pperk { position: absolute; top: 0; left: 0; right: 0; background: #F2C94C; color: #14122A; font: 700 11.5px/1 var(--body); padding: 6px 4px; border-radius: 12px 12px 0 0; text-align: center; white-space: nowrap; }
+.ptile.gold.perk .pperk b { font: 400 13px/1 var(--display); }
+.ptile .pegg svg { display: block; }
+.ptile.gold.perk .pperk b { color: #14122A !important; -webkit-text-fill-color: #14122A; }
+.ptile .pegg { position: relative; display: inline-block; } .ptile .pegg .pbn { position: absolute; right: -10px; bottom: -2px; }
+.ptile.gold.perk .pperk { font-size: 11px; letter-spacing: -.1px; }
 </style>
 </head>
 <body>
@@ -5083,7 +5098,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 391, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 392, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -5417,7 +5432,7 @@ const OFFERS = {
   gems7000: { name: 'Treasure Chest', get sub() { return gemPackSub(6500, 49.99); }, money: '$49.99', gemsOut: 6500 },
   gems15000: { name: 'Golden Vault', get sub() { return gemPackSub(14000, 99.99); }, money: '$99.99', gemsOut: 14000 },
   // time skip packs: real money buys one-hour skips to keep and use any time (1 skip = 30 gems in the shop)
-  goldPass: { name: 'Backstage Pass VIP', sub: 'A second, bigger reward on every tier this season', money: '$5.99' },
+  goldPass: { name: 'Backstage Pass VIP', sub: 'Up to x2 income and +40% Pet Food this month, plus a bigger reward on every tier', money: '$5.99' },
   // long-event Mini Pass (one per event): during the playtest it opens the "would you buy it?" screen like the other paid items
   evPassWestern: { name: 'Western Mini Pass', sub: 'Unlocks the Mini Pass lane on all 15 tasks of this Western Event: gems, Small Boxes and Event Boxes', money: '$2.99' },
   evPassIsland: { name: 'Island Mini Pass', sub: 'Unlocks the Mini Pass lane on all 15 tasks of this Island Event: gems, Small Boxes and Event Boxes', money: '$2.99' },
@@ -5506,9 +5521,16 @@ const PASS_SMALL = [4, 9, 14, 19, 24, 29];
 // Free gets a second Big Box at tier 15.
 const PASS_BIG = [6, 12, 18, 22, 26];
 const passFree = t => t === 30 ? { gems: 50, box: 'big', n: 1 } : t === 15 ? { box: 'big', n: 1 } : PASS_SMALL.includes(t) ? { box: 'small', n: 1 } : t % 5 === 0 ? { skips: 1 } : { gems: 10 };
-const passGold = t => t === 30 ? { item: PASS_JACKET, gems: 500, box: 'big', n: 2 } : PASS_SMALL.includes(t) ? { box: 'small', n: 3 } : PASS_BIG.includes(t) ? { box: 'big', n: 1 } : t % 5 === 0 ? { skips: 3 } : t % 7 === 0 ? { frenzy: 3 } : { gems: 75 };
+const VIP_SMALL = [4, 9, 14, 19, 22, 27], VIP_BIG = [6, 12, 18, 24, 26], VIP_EGG = { 10: ['rare', 3], 20: ['epic', 2], 25: ['legendary', 1] };
+const passGold = t => t === 30 ? { item: PASS_JACKET, gems: 600 } : t === 29 ? { box: 'big', n: 2 } : VIP_EGG[t] ? { egg: VIP_EGG[t][0], en: VIP_EGG[t][1] } : VIP_SMALL.includes(t) ? { box: 'small', n: 3 } : VIP_BIG.includes(t) ? { box: 'big', n: 1 } : t % 5 === 0 ? { skips: 3 } : t % 7 === 0 ? { frenzy: 3 } : { gems: 100 };
+const VIP_STEPS = [0, 6, 12, 18, 24], VIP_INC = [1.2, 1.4, 1.6, 1.8, 2], VIP_FOOD = [0.1, 0.1, 0.2, 0.3, 0.4];
+const vipStep = (T = passTier()) => VIP_STEPS.filter(s => T >= s).length - 1;
+const vipOn = () => { try { return !!(S && S.pass && pass().owned); } catch (e) { return false; } };
+const vipX = () => vipOn() ? VIP_INC[vipStep()] : 1;
+const vipFood = () => vipOn() ? VIP_FOOD[vipStep()] : 0;
+const vipPerkAt = t => { const i = VIP_STEPS.indexOf(t); return i > 0 ? i : 0; };
 // season totals, worked out from the table above
-const passTotals = side => { const o = { gems: 0, skips: 0, frenzy: 0, small: 0, big: 0 }; for (let t = 1; t <= PASS_TIERS; t++) { const r = side === 'free' ? passFree(t) : passGold(t); o.gems += r.gems || 0; o.skips += r.skips || 0; o.frenzy += r.frenzy || 0; if (r.box) o[r.box] += r.n || 1; } return o; };
+const passTotals = side => { const o = { gems: 0, skips: 0, frenzy: 0, small: 0, big: 0 }; for (let t = 1; t <= PASS_TIERS; t++) { const r = side === 'free' ? passFree(t) : passGold(t); o.gems += r.gems || 0; o.skips += r.skips || 0; o.frenzy += r.frenzy || 0; if (r.box) o[r.box] += r.n || 1; if (r.egg) o.eggs = (o.eggs || 0) + (r.en || 1); } return o; };
 const seasonId = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); };
 const seasonEnds = () => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth() + 1, 1).getTime(); };
 const seasonName = () => new Date().toLocaleString('en-US', { month: 'long' });
@@ -5531,7 +5553,7 @@ const passTier = () => Math.min(PASS_TIERS, Math.floor(pass().stars / PASS_STEP)
 function passStars(kind) { const before = passTier(); pass().stars += PASS_STARS[kind] || 0;
   if (passTier() > before) setTimeout(() => toast('Backstage Pass tier ' + passTier() + ' reached'), 900); }
 const passClaimable = () => { const p = pass(), t = passTier(); for (let i = 1; i <= t; i++) if (!p.free[i] || (p.owned && !p.gold[i])) return true; return false; };
-const rewardLine = r => [r.item ? itemById(r.item).name : '', r.gems ? r.gems + ' gems' : '', r.skips ? r.skips + (r.skips === 1 ? ' skip' : ' skips') : '', r.frenzy ? r.frenzy + 'x Fan Frenzy' : '', r.box ? boxCountTxt(r.box, r.n || 1) : '', ...Object.entries(r.bx || {}).map(([k, n]) => boxCountTxt(k, n))].filter(Boolean).join(' + ');
+const rewardLine = r => [r.item ? itemById(r.item).name : '', r.gems ? r.gems + ' gems' : '', r.skips ? r.skips + (r.skips === 1 ? ' skip' : ' skips') : '', r.frenzy ? r.frenzy + 'x Fan Frenzy' : '', r.box ? boxCountTxt(r.box, r.n || 1) : '', r.egg ? ((r.en || 1) > 1 ? r.en + ' ' + RARITY[r.egg][0] + ' eggs' : RARITY[r.egg][0] + ' egg') : '', ...Object.entries(r.bx || {}).map(([k, n]) => boxCountTxt(k, n))].filter(Boolean).join(' + ');
 // ---------- inventory: stored time skips and Fan Frenzies. Whole numbers, never below zero, saved with the career ----------
 const INV = { skips: { name: 'Time Skip', icon: () => '<img src="art/shop/boost-60.svg" width="44" height="45" alt="">', time: '1 hour', what: () => `Instantly earn 1 hour of cash: ${fmt(skipValue(3600))} at your current income.` },
   frenzies: { name: 'Fan Frenzy', icon: () => ART.frenzy().replace('width="78" height="78"', 'width="48" height="48"'), time: '30 minutes', what: () => frenzyOn() ? 'Adds 30 minutes to your active Fan Frenzy.' : 'A crowd of fans shows up to tap for 30 minutes. Fans only come during a Frenzy.' } };
@@ -5552,7 +5574,8 @@ function useInv(k) {
 }
 function payReward(r, id) { bumpRev(); if (r.item && !S.owned[r.item]) { S.owned[r.item] = true; S.newItems = [...(S.newItems || []), r.item]; } if (r.gems) { S.gems += r.gems; owe('gems'); } if (r.skips) addInv('skips', r.skips, id && id + ':s');
   if (r.frenzy) addInv('frenzies', r.frenzy, id && id + ':f');
-  if (r.box) boxGive(r.box, r.n || 1); }
+  if (r.box) boxGive(r.box, r.n || 1);
+  if (r.egg && S.pet) { const p = petS(); p.eggs[r.egg] = (p.eggs[r.egg] || 0) + (r.en || 1); p.dot = 1; } }
 const PACK_GEMS = [80, 500, 1200, 2500, 6500, 14000];   // the shop's gem packs, smallest to biggest
 const packArtFor = g => { const i = PACK_GEMS.findIndex(x => x >= g); return i < 0 ? 6 : i + 1; };
 // ONE value formula for every ribbon in the shop: what the purchase actually grants, in gems, divided by (price x 80 gems per dollar,
@@ -6010,7 +6033,7 @@ async function loadTestAccess() { try { const r = await testCall('test_state'); 
 const bLeft = x => Math.max(0, ((S.bst || {})[x] || 0) - Date.now());
 const boostOn = () => bLeft(2) > 0 || bLeft(5) > 0;
 const incBoostX = () => (bLeft(2) > 0 ? 2 : 1) * (bLeft(5) > 0 ? 5 : 1);   // Build 239: gem income boosts, multiply with Hype and everything else
-const boostMult = () => micX() * incBoostX();   // Pro Monitors retired in Build 158 (owners refunded 300 gems once)
+const boostMult = () => Math.max(micX(), vipX()) * incBoostX();   // Build 392: the monthly VIP pass is the x2 now (an old Golden Mic still counts, never both)   // Pro Monitors retired in Build 158 (owners refunded 300 gems once)
 const legacyPayX = () => (S.legacyPay && S.legacyPay.key === runKey()) ? S.legacyPay.x : 1;
 const payout = st => (isEv() ? 1 : legacyPayX()) * st.base * (lvl(st.id) + (st.lvAdd || 0)) * Math.pow(MILE_PAY, milesHit(lvl(st.id))) * (upgFx().pay[st.id] || 1) * upgFx().all * (isEv() ? evFame() : careerProfit()) * boostMult();
 const bestRate = () => LOC().stations.filter(st => lvl(st.id)).reduce((a, st) => Math.max(a, payout(st) / cycleTime(st)), 0);
@@ -6880,7 +6903,6 @@ function flightPlay(f, done) {
   const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, T0 = performance.now(), END = reduce ? 1.6 : 3.9;
   let over = false;
   const finish = () => { if (over) return; over = true; flightOn = false; removeEventListener('resize', fitStage); el.classList.add('off'); setTimeout(() => el.remove(), 260); done(); };
-  el.addEventListener('pointerdown', finish);
   sfx('move');
   const frame = now => { if (over) return; const t = (now - T0) / 1000;
     q('.fl-from').style.transform = `scale(${pop(t / .45)})`;
@@ -9638,10 +9660,10 @@ function openTab(tab) {
   } else if (tab === 'pass') {
     const p = pass(), T = passTier(), into = p.stars - T * PASS_STEP, maxed = T >= PASS_TIERS, any = passClaimable(), vt = passTotals('gold'), jacket = itemById(PASS_JACKET);
     const freshOpen = !(!$('scrim').hidden && sheetKey === 'pass') && !backNav;
-    const icon = r => r.item ? `<span class="pjk">${itemArt(jacket, 44)}</span>` : r.box ? `<span class="pf pbox">${boxArt(r.box, 48)}${(r.n || 1) > 1 ? `<i class="pbn">${r.n}</i>` : ''}</span>` : r.skips ? '<img src="art/shop/boost-60.svg" width="30" height="31" alt="">' : r.frenzy ? '<span class="pf">' + ART.frenzy().replace('width="78" height="78"', 'width="34" height="34"') + '</span>' : '<img src="art/gem.webp" width="30" height="25" alt="">';
+    const icon = r => r.item ? `<span class="pjk">${itemArt(jacket, 44)}</span>` : r.egg ? `<span class="pf pegg">${petEgg(r.egg, 34)}${(r.en || 1) > 1 ? `<i class="pbn">${r.en}</i>` : ''}</span>` : r.box ? `<span class="pf pbox">${boxArt(r.box, 48)}${(r.n || 1) > 1 ? `<i class="pbn">${r.n}</i>` : ''}</span>` : r.skips ? '<img src="art/shop/boost-60.svg" width="30" height="31" alt="">' : r.frenzy ? '<span class="pf">' + ART.frenzy().replace('width="78" height="78"', 'width="34" height="34"') + '</span>' : '<img src="art/gem.webp" width="30" height="25" alt="">';
     const tile = (side, n) => { const r = side === 'free' ? passFree(n) : passGold(n), got = p[side][n], open = n <= T, vip = side === 'gold' && !p.owned, ready = open && !got && !vip;
       const state = got ? '<span class="pst ok">Claimed</span>' : ready ? `<button class="hire" data-pclaim="${side}:${n}">Claim</button>` : vip ? '<span class="pst vip">Requires VIP</span>' : `<span class="pst">Locked · tier ${n}</span>`;
-      return `<div class="ptile ${side} ${got ? 'got' : ''} ${ready ? 'ready' : ''} ${vip ? 'needvip' : ''} ${!open && !got ? 'locked' : ''} ${r.item ? 'big' : ''}">${icon(r)}<b>${rewardLine(r)}</b>${state}</div>`; };
+      return `<div class="ptile ${side} ${got ? 'got' : ''} ${ready ? 'ready' : ''} ${vip ? 'needvip' : ''} ${!open && !got ? 'locked' : ''} ${r.item ? 'big' : ''} ${side === 'gold' && (vipPerkAt(n) || n === 1) ? 'perk' : ''}">${side === 'gold' && n === 1 ? `<span class="pperk">Start: <b>x1.2</b> · <b>+10%</b> food</span>` : side === 'gold' && vipPerkAt(n) ? `<span class="pperk"><b>x${VIP_INC[vipPerkAt(n)]}</b> income${VIP_FOOD[vipPerkAt(n)] !== VIP_FOOD[vipPerkAt(n) - 1] ? ` · <b>+${Math.round(VIP_FOOD[vipPerkAt(n)] * 100)}%</b> food` : ''}</span>` : ''}${icon(r)}<b>${rewardLine(r)}</b>${state}</div>`; };
     const rows = Array.from({ length: PASS_TIERS }, (_, k) => k + 1).map(n => `<div class="prow ${n <= T ? 'done' : ''} ${n === T + 1 ? 'next' : ''}" ${n === Math.max(1, T) ? 'data-pnow' : ''}>${tile('free', n)}<span class="pnode"><i>${n}</i></span>${tile('gold', n)}</div>`).join('');
     openSheet(`<div class="sheet-head"><h2>Backstage Pass</h2>${closeBtn()}</div>
       <div class="phero2">
@@ -9649,7 +9671,9 @@ function openTab(tab) {
         <div class="pprize2"><span class="pdress2">${bigArtist(Object.assign({}, S.equip, { top: PASS_JACKET }))}</span><span class="ptext2"><em>Tier ${PASS_TIERS} VIP reward</em><b>${jacket.name}</b></span></div>
         <div class="pprog"><b class="ptier2">Tier ${T}<span>/${PASS_TIERS}</span></b><span class="pbar"><i style="width:${maxed ? 100 : Math.round(into / PASS_STEP * 100)}%"></i></span><span class="pstars">${maxed ? 'Max' : `${into}/${PASS_STEP} ★`}</span><button class="pinfo" data-pass-info aria-label="Season end date and how to earn stars" aria-expanded="${passInfo}">i</button></div>
         ${passInfo ? `<div class="pinfobox"><p class="pend">Season ends <b>${seasonRollover()}</b></p><b>Earn stars</b><ul><li>Daily task <span>+${PASS_STARS.task}</span></li><li>All three daily tasks <span>+${PASS_STARS.taskSet}</span></li><li>Career goal <span>+${PASS_STARS.goal}</span></li><li>Studio Sprint (25 stars) <span>+${PASS_STARS.wed}</span></li><li>Weekend Encore <span>+${PASS_STARS.encore}</span></li><li>Drop an album <span>+${PASS_STARS.album}</span></li></ul><p>Unclaimed rewards arrive when the season ends.</p></div>` : ''}
-        ${p.owned ? '<span class="pown">VIP active</span>' : `<button class="cta gold pbuy" data-buy="goldPass">Unlock VIP · ${OFFERS.goldPass.money}</button><p class="pvipsum">VIP adds <b>${vt.big} Big Boxes</b> · ${vt.small} Small · ${fmtN(vt.gems)} gems</p>`}</div>
+        ${p.owned ? `<span class="pown">VIP active · x${vipX()} income · +${Math.round(vipFood() * 100)}% Pet Food${vipStep() < 4 ? ` <small>up to x2 and +40%</small>` : ''}</span>` : `<button class="cta gold pbuy" data-buy="goldPass">Unlock VIP · ${OFFERS.goldPass.money} / month</button>
+        <div class="vperks"><div class="vp"><span>Income</span><b>Up to x2</b></div><div class="vp"><span>Pet Food</span><b>Up to +40%</b></div>
+        <p class="vp full">Plus ${fmtN(vt.gems)} gems · ${vt.big} Big Boxes · ${vt.small} Small · ${vt.eggs || 0} pet eggs · the monthly outfit</p></div>`}</div>
       ${any ? '<button class="cta pclaim" data-pass-all>Claim All</button>' : ''}
       <div class="ptrack"><div class="phead"><span>Free</span><span></span><span class="g">VIP</span></div>${rows}</div>`);
     if (freshOpen) { passInfo = false; const r = $('sheet').querySelector('[data-pnow]'); if (passTop) $('sheet').scrollTop = 0; else if (r && T > 2) $('sheet').scrollTop = r.offsetTop - 160; }
@@ -9727,7 +9751,7 @@ function openTab(tab) {
       ${big(boostX(), 'Boosts')}
       ${row(h, bolt, hypeTxt() + ' Hype', h ? hms(S.hypeUntil - Date.now()) + ' left' : 'Tap Hype to start', 'x' + fmtX(h ? hypeX() : 1))}
       ${bLeft(2) > 0 ? row(true, svgIc('star', '#34C77B', 20), 'Income boost', hms(bLeft(2)) + ' left', 'x2') : ''}${bLeft(5) > 0 ? row(true, svgIc('star', '#F07A2E', 20), 'Income boost', hms(bLeft(5)) + ' left', 'x5') : ''}
-      ${row(micBought(), svgIc('mic', '#FFD93D', 20), 'Golden Mic', micBought() ? 'Owned' : 'In the Shop', 'x' + fmtX(micX()))}
+      ${micBought() ? row(true, svgIc('mic', '#FFD93D', 20), 'Golden Mic', 'Owned', 'x' + fmtX(micX())) : row(vipOn(), svgIc('mic', '#FFD93D', 20), 'Backstage VIP', vipOn() ? 'This month' : 'Backstage Pass', 'x' + fmtX(vipX()))}
       ${row(lx > 1, LB_IC.members.replace('width="24" height="24"', 'width="20" height="20" style="color:#8BC8FF"'), 'Label', lx > 1 ? esc((lbL() || {}).name || 'Your label') : 'Join one for up to x2', 'x' + fmtX(lx))}
       ${big(cp, 'All Profit')}
       ${row(fb > 0, svgIc('note', '#FFD93D', 20), 'Fame', (S.albums || 0) + ' album' + (S.albums === 1 ? '' : 's'), pc(fb))}
@@ -9849,8 +9873,8 @@ function openTab(tab) {
           return `<span class="spec-items">${boxes.map(([k, n]) => `<span class="bof-it"><span class="bof-ic">${boxArt(k, 36)}</span><i>${n}</i></span>`).join('')}<span class="bof-it gem"><span class="bof-ic">${GEM_ICON}</span><i>${gems.toLocaleString('en-US')}</i></span>${other.map(x => `<span class="spec-chip">${x}</span>`).join('')}</span>`; };
         const p = currentPack();
         return `<div class="specs">
-          ${pass().owned ? '' : spec('goldPass', PASS_SVG, ['#F2C94C', '#B8891A', '#3A1F4E', '#241330', 'dark'], seasonName() + ' Season', `${passTotals('gold').big} Big Boxes, ${fmtN(passTotals('gold').gems)} gems and the Backstage Jacket`)}
-          ${spec('goldenMic', ART.mic(), ['#F2C94C', '#B8891A', '#3B3466', '#22203A', 'dark'], 'Forever', 'x2 income on everything. Stacks with Hype')}
+          ${pass().owned ? '' : spec('goldPass', PASS_SVG, ['#F2C94C', '#B8891A', '#3A1F4E', '#241330', 'dark'], seasonName() + ' Season', `Up to x2 income and +40% Pet Food, plus ${passTotals('gold').big} Big Boxes, ${fmtN(passTotals('gold').gems)} gems and 4 eggs`)}
+
           <!-- Build 248: packs removed; Special offers are one-and-done forever offers only -->
           ${spec('adFree', ART.noAds(), ['#3D9BD6', '#2C78B0', '#A9DEF7', '#FFFFFF'], 'Forever', 'Skip every ad: Hype, the Backer, crates and Welcome Back 2x')}
           ${spec('autoCrew', `<span class="crewart">${crewFigure('dayone-crew', { skin: SKINS[3], hair: HAIR_COLORS[0], beanie: null, hat: null })}</span>`, ['#3BAA6A', '#2A8550', '#A8EBBE', '#FFFFFF'], 'Forever', 'Your first station runs itself on every map')}
@@ -10645,7 +10669,7 @@ const evDiffX = () => EV_DIFF[evDiffId()].x;
 const evCostX = () => isEv() ? evDiffX() : 1;
 const evBestOf = id => (S.evBest || {})[id] || ((S.evHist || []).some(h => h.id === id && h.badge) ? 'normal' : '');
 const evDiffOpen = (id, d) => d === 'normal' || ((d !== 'legendary' || dexMet()) && EV_DIFF_IDS.indexOf(evBestOf(id)) >= EV_DIFF_IDS.indexOf(d) - 1);   // finished the one below (Legendary: and met Dex)
-const evDiffRec = id => { const m = evFame() * micX(); let r = 'normal'; EV_DIFF_IDS.forEach(d => { if (evDiffOpen(id, d) && m >= EV_DIFF[d].x) r = d; }); return r; };
+const evDiffRec = id => { const m = evFame() * Math.max(micX(), vipX()); let r = 'normal'; EV_DIFF_IDS.forEach(d => { if (evDiffOpen(id, d) && m >= EV_DIFF[d].x) r = d; }); return r; };
 // Build 280: event leaderboard (groups of 20 per event and difficulty, bragging rights only). Times are the server's: first entry -> 100%.
 const evSrvKey = () => { const k = String(S.ev && S.ev.key || ''); return /^w\d{1,7}$/.test(k) ? k : 'qa' + k.toLowerCase().replace(/[^a-z0-9_]/g, '').slice(0, 20); };
 let evSrvBusy = false, evSrvNext = 0, EVB = { rows: null, err: '', at: 0 };
@@ -12107,7 +12131,7 @@ const petSteady = () => !!petPerkPet('steady');
 // the lavender perk chip: the Pet 2 pet's mini icon + what its perk just did
 const petChip = (t, txt, cls = '') => { const q = petPerkPet(t); return q ? `<span class="pchip ${cls}">${petArt(q.sp, 16)}${txt}</span>` : ''; };
 const pcxs = x => '+' + pcx(x);
-function petFoodAdd(n) { const p = petS(), g = Math.round(n * (1 + petPerk('food'))); p.food += g; return g; }
+function petFoodAdd(n) { const p = petS(), g = Math.round(n * (1 + petPerk('food') + (typeof vipFood === 'function' ? vipFood() : 0))); p.food += g; return g; }
 // first time Pets open: one Common egg and enough Pet Food to hatch it
 function petCheck() { if (!S || !S.onboarded || !petsOn()) return; const p = petS(); if (p.start) return;
   p.start = 1; p.eggs.common = (p.eggs.common || 0) + 1; p.food += PET_START_FOOD; p.dot = 1; save();
