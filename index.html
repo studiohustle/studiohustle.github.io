@@ -3718,7 +3718,7 @@ html .gemcard .art .gempack[src*="gems-6."] { width: 95.9%; left: 2.1%; height: 
 <script>(() => { const off = () => { const t = document.getElementById('sbtint'); if (t) t.classList.remove('onsplash'); };
   addEventListener('splashdone', off, { once: true }); setTimeout(off, 12000); })();   /* status bar back to gray with the game (and a safety net) */</script>
 <div class="splash" id="splash" aria-hidden="true">
-  <div class="splash-clouds" aria-hidden="true"><i style="top:9%;width:150px;height:57px;opacity:0.32;animation-duration:70s;animation-delay:-10s"></i><i style="top:21%;width:96px;height:36px;opacity:0.24;animation-duration:55s;animation-delay:-40s"></i><i style="top:33%;width:120px;height:46px;opacity:0.2;animation-duration:80s;animation-delay:-5s"></i><i style="top:58%;width:170px;height:65px;opacity:0.22;animation-duration:90s;animation-delay:-60s"></i><i style="top:74%;width:110px;height:42px;opacity:0.26;animation-duration:62s;animation-delay:-25s"></i><i style="top:86%;width:140px;height:53px;opacity:0.3;animation-duration:75s;animation-delay:-50s"></i></div>
+  <div class="splash-clouds" aria-hidden="true"><i style="top:9%;width:150px;height:57px;opacity:0.32;animation-duration:70s;animation-delay:-19s"></i><i style="top:21%;width:96px;height:36px;opacity:0.24;animation-duration:55s;animation-delay:-40s"></i><i style="top:33%;width:120px;height:46px;opacity:0.2;animation-duration:80s;animation-delay:-33s"></i><i style="top:58%;width:170px;height:65px;opacity:0.22;animation-duration:90s;animation-delay:-17s"></i><i style="top:74%;width:110px;height:42px;opacity:0.26;animation-duration:62s;animation-delay:-44s"></i><i style="top:86%;width:140px;height:53px;opacity:0.3;animation-duration:75s;animation-delay:-37s"></i></div>
   <div class="splash-art v2"><img src="art/splash-logo-v2.webp?v=350b" width="720" height="888" alt="Studio Hustle" draggable="false" decoding="sync" fetchpriority="high"></div>
   <div class="splash-bar"><i></i></div>
   <p class="splash-tip">Music by Elijah Gray</p>
@@ -5224,6 +5224,7 @@ const ITEMS = (() => { const list = [
   { id: 'bucket', rar: 'epic', slot: 'hat', name: 'Studio Trilby', album: 10, bonus: 0.08, look: { color: '#EADCBB', band: '#5A3E2B', style: 'trilby' } },   // Build 288: was the Bucket Hat
   { id: 'starshades', rar: 'epic', slot: 'face', name: 'Star Shades', album: 20, bonus: 0.08, look: { color: '#FF4FAE', lens: '#B8136E', style: 'star' } },
   { id: 'crown', rar: 'legendary', slot: 'hat', name: 'Diamond Crown', album: 30, bonus: 0.25, look: { color: '#E8F7FF', edge: '#2E9CD6', style: 'crown' } },   // Build 305: icy diamond crown (was gold)
+  { id: 'newyear', rar: 'vip', slot: 'top', name: 'New Year Jacket', gift: true, bonus: 0, perk: 'VIP · January', look: { style: 'newyear', puffy: true, body: '#1D2552', sleeve: '#E6EAF4', trim: '#F2C94C' } },
   { id: 'santacoat', rar: 'vip', slot: 'top', name: 'Santa Coat', gift: true, bonus: 0, perk: 'VIP · December', look: { style: 'santa', puffy: true, thick: 3, body: '#D62B2B', trim: '#FFFFFF', zip: '#FFFFFF' } },
   { id: 'backstage', rar: 'vip', slot: 'top', name: 'Backstage Jacket', gift: true, bonus: 0, perk: 'VIP · November', look: { style: 'varsity', body: '#1C1A2E', sleeve: '#FFD93D', trim: '#FFD93D' } },
   // seasonal cosmetics from holiday packs and gifts: no income bonus, and they may come back in future years
@@ -5318,7 +5319,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 413, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 414, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -5734,7 +5735,8 @@ const monthDays = () => { const d = new Date(); return new Date(d.getFullYear(),
 let PASS_STEP = 40;
 const passStepFor = (days = monthDays()) => days;
 const PASS_STARS = { task: 10, taskSet: 10, goal: 10, album: 30, wed: 20, encore: 20 };
-const PASS_JACKET = (() => { const d = new Date(); return d.getFullYear() === 2026 && d.getMonth() === 11 ? 'santacoat' : 'backstage'; })();   // each month's tier-30 outfit
+const PASS_MONTHLY = { 0: 'newyear', 11: 'santacoat' };   // tier-30 outfit by month (0 = January); months without one use the Backstage Jacket
+const PASS_JACKET = PASS_MONTHLY[new Date().getMonth()] || 'backstage';
 // Build 235: Style Boxes on the pass. Small Boxes are the steady ones (tiers 4, 9, 14, 19, 24, 29); Big Boxes are rare (Free: tier 30 only; VIP: tiers 12 and 26)
 const PASS_SMALL = [4, 9, 14, 19, 24, 29];
 // Build 268: VIP made worth buying every month (about 7x its price in shop value): 7 Big Boxes, 18 Small, ~1,250 gems, 9 Frenzies, 15 skips + the Jacket.
@@ -8454,6 +8456,10 @@ function topExtra(t, ln, sk, big) {
     <path d="M57 104 Q64 117 58 130 M103 104 Q96 117 102 130" fill="none" stroke="${t.trim}" stroke-width="3" stroke-linecap="round"></path>`
     + (t.star ? `<polygon points="${starPts(80, 136, 17)}" fill="${t.trim}" stroke="${K}" stroke-width="2"></polygon>${t.num === '1' ? `<polygon points="76.9,131.6 82,129.2 82,140.6 78.8,140.6 78.8,133.6 76.9,134.2" fill="${t.body}"></polygon>` : `<text x="80" y="144" ${FONT} font-size="17" fill="${t.body}">${t.num}</text>`}`
       : `<text x="80" y="149" ${FONT} font-size="24" fill="${t.trim}" stroke="${K}" stroke-width="1.2">${t.num}</text>`);
+  if (t.style === 'newyear') return `<path d="M64 101 Q80 113 96 101" fill="none" stroke="${t.trim}" stroke-width="5" stroke-linecap="round"></path>
+    ${[116, 127, 138, 149].map(y => `<circle cx="80" cy="${y}" r="2" fill="${t.trim}"></circle>`).join('')}
+    <path d="M61.5 138V120h4.6l4.2 8.6V120h4.6v18h-4.6l-4.2-8.6V138Z M84.3 120h5l2.5 5.4 2.5-5.4h5l-5.1 9.4V138h-4.8v-8.6Z" fill="${t.trim}" stroke="${K}" stroke-width="1.5" stroke-linejoin="round"></path>
+    <path d="M57 153 Q80 159 103 153" fill="none" stroke="${t.trim}" stroke-width="4"></path>`;
   if (t.style === 'varsity') return `<path d="M64 101 Q80 113 96 101" fill="none" stroke="${t.trim}" stroke-width="5" stroke-linecap="round"></path>
     ${[116, 127, 138, 149].map(y => `<circle cx="80" cy="${y}" r="2" fill="${t.trim}"></circle>`).join('')}
     <polygon points="${starPts(68, 131, 8)}" fill="${t.trim}" stroke="${K}" stroke-width="1.6" stroke-linejoin="round"></polygon>
@@ -8837,7 +8843,7 @@ function miniFigure(f, w, h, vb = '0 0 160 214') {
     <path d="M58 146 H80 V193 H51 Q50 168 58 146 Z" fill="${f.pants || '#2C2F48'}" ${ln}></path><path d="M80 146 H102 Q110 168 109 193 H80 Z" fill="${f.pants || '#2C2F48'}" ${ln}></path>
     <rect x="52" y="188" width="28" height="13" rx="6" fill="#F4F1EA" ${ln}></rect><rect x="80" y="188" width="28" height="13" rx="6" fill="#F4F1EA" ${ln}></rect>
     ${f.style === 'puffer' || f.puffy
-      ? `<rect x="${f.fat ? 31 : 35}" y="102" width="${f.fat ? 28 : 23}" height="48" rx="${f.fat ? 14 : 11.5}" fill="${f.body}" ${ln} transform="rotate(9 46 102)"></rect><rect x="102" y="102" width="${f.fat ? 28 : 23}" height="48" rx="${f.fat ? 14 : 11.5}" fill="${f.body}" ${ln} transform="rotate(-9 114 102)"></rect>`
+      ? `<rect x="${f.fat ? 31 : 35}" y="102" width="${f.fat ? 28 : 23}" height="48" rx="${f.fat ? 14 : 11.5}" fill="${f.style === 'newyear' ? f.sleeve : f.body}" ${ln} transform="rotate(9 46 102)"></rect><rect x="102" y="102" width="${f.fat ? 28 : 23}" height="48" rx="${f.fat ? 14 : 11.5}" fill="${f.style === 'newyear' ? f.sleeve : f.body}" ${ln} transform="rotate(-9 114 102)"></rect>`
       : armPair(f, ln, sk, 41, 102, 17, 46, 104)}
     <circle ${sk} cx="43" cy="152" r="9" ${ln}></circle><circle ${sk} cx="117" cy="152" r="9" ${ln}></circle>
     <path d="${f.style === 'puffer' ? 'M48 112 Q48 95 80 95 Q112 95 112 112 L110 160 Q80 168 50 160 Z' : 'M55 113 Q55 98 80 98 Q105 98 105 113 L104 158 Q80 164 56 158 Z'}" fill="${f.body}" ${ln}></path>`;
@@ -9029,7 +9035,7 @@ function bigArtist(eq = S.equip, bt = S.bt, lk = myLook(bt)) {
     <path d="M105 203 Q105 192 94 192 H86 Q81 192 81 198 V203 Z" fill="#F4F1EA" ${ln}></path>
     <rect x="58" y="196" width="12" height="3" rx="1.5" fill="var(--phones)"></rect><rect x="90" y="196" width="12" height="3" rx="1.5" fill="var(--phones)"></rect>
     ${t.style === 'puffer' || t.puffy
-      ? `<rect x="${t.fat ? 34 : 38}" y="102" width="${t.fat ? 26 : 20}" height="50" rx="${t.fat ? 13 : 10}" fill="${t.body}" ${ln} transform="rotate(9 48 102)"></rect><rect x="102" y="102" width="${t.fat ? 26 : 20}" height="50" rx="${t.fat ? 13 : 10}" fill="${t.body}" ${ln} transform="rotate(-9 112 102)"></rect>`
+      ? `<rect x="${t.fat ? 34 : 38}" y="102" width="${t.fat ? 26 : 20}" height="50" rx="${t.fat ? 13 : 10}" fill="${t.style === 'newyear' ? t.sleeve : t.body}" ${ln} transform="rotate(9 48 102)"></rect><rect x="102" y="102" width="${t.fat ? 26 : 20}" height="50" rx="${t.fat ? 13 : 10}" fill="${t.style === 'newyear' ? t.sleeve : t.body}" ${ln} transform="rotate(-9 112 102)"></rect>`
       : armPair(t, ln, 'class="skin"', 44, 102, 14, 48, 104)}
     <circle class="skin" cx="44" cy="153" r="7" ${ln}></circle><circle class="skin" cx="116" cy="153" r="7" ${ln}></circle>
     <path d="${t.style === 'puffer' ? 'M50 112 Q50 96 80 96 Q110 96 110 112 L108 159 Q80 166 52 159 Z' : 'M56 113 Q56 99 80 99 Q104 99 104 113 L103 157 Q80 163 57 157 Z'}" fill="${t.body}" ${ln}></path>
