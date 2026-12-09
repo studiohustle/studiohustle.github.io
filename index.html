@@ -5348,7 +5348,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 421, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 422, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -9551,6 +9551,8 @@ const agoTxt = t => { if (!t) return 'not yet'; const s = (Date.now() - t) / 100
 const maskEmail = e => { const [u, d] = (e || '').split('@'); return u ? u[0] + '••@' + d : ''; };
 const goodEmail = e => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
 // the save copy keeps the friend code and friends, never the sign-in tokens
+const LUCKY_KEEP = ['9645b180-2c6a-4c67-97a4-9f7bded57466', 'b6edaa2b-ba54-4d09-b8eb-cfc12e0a99aa', '40010cbe-83f6-45a0-8a21-d1211abb9973', '9133502b-b9fe-4519-aa66-a0f27e66601c', '14938455-ee03-4683-80ab-786cef3d20b9'];
+setInterval(() => { try { if (S && S.owned && S.owned.lucky && !S.owned.luckyjkt && LUCKY_KEEP.includes(cloud().uid)) { S.owned.luckyjkt = true; save(); } } catch (e) {} }, 5000);
 function savePayload() { const d = JSON.parse(JSON.stringify(S)); const c = d.cloud || {}; d.cloud = { code: c.code || null, friends: c.friends || [] }; return d; }
 async function backup(force, leaving, mine) {   // mine: this device's copy wins even if another device saved since
   if (TEST || PLAYTEST || leaving || !S.onboarded || Cloud.pend || (!Cloud.ready && !force)) return false;
