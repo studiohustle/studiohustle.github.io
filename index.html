@@ -2639,7 +2639,7 @@ html .lb-mc.lb-don .lb-don-note { margin: 20px 0 0; text-align: center; font: 60
 #story .tog { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding: 12px 16px; border: 0; border-radius: 16px; background: #fff; color: #1B1830; font: 800 15px var(--body); box-shadow: 0 6px 0 #CFC9E4; }
 #story .tog .sw { position: relative; flex: none; width: 46px; height: 28px; border-radius: 999px; background: #C9C4DA; transition: background .15s; } #story .tog .sw.on { background: #2BB673; }
 #story .tog .sw::after { content: ''; position: absolute; left: 3px; top: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: left .15s; } #story .tog .sw.on::after { left: 21px; }
-#story .btn { margin-top: 22px; width: min(300px, calc(100% - 48px)); padding: 15px 0; border: 0; border-radius: 14px; background: #A77BFF; color: #fff; font: 400 18px var(--display); box-shadow: 0 6px 0 #3E8FCB; }
+#story .btn { margin-top: 22px; width: min(300px, calc(100% - 48px)); padding: 15px 0; border: 0; border-radius: 14px; background: #A77BFF; color: #fff; font: 400 18px var(--display); box-shadow: 0 6px 0 #7B54D6; }
 .dxttl { display: inline-block; padding: 1px 8px; border-radius: 999px; color: #FFF3C4 !important; background: linear-gradient(90deg, #7C5CFF, #E08BFF, #FFD36B, #7C5CFF); background-size: 200% 100%; animation: dxglow 4s linear infinite; box-shadow: 0 0 0 1.5px #FFE7A3, 0 0 10px rgba(255,214,120,.7); text-shadow: 0 1px 0 rgba(60,20,120,.6); }
 .dxttl.big { padding: 7px 16px; font: 400 15px var(--display); box-shadow: 0 0 0 2px #FFE7A3, 0 0 18px rgba(255,214,120,.85), 0 0 34px rgba(160,110,255,.6); text-shadow: 0 2px 0 rgba(60,20,120,.6); }
 @keyframes dxglow { to { background-position: -200% 0; } }
@@ -2719,7 +2719,7 @@ html .item.own { background: linear-gradient(#EEF7FC, #EEF7FC) top / 100% calc(1
 .tut.maya .mcard p { margin: 0; font: 700 15.5px/1.38 var(--body); color: #1B1830; }
 .tut.maya .mcard .mfoot { justify-content: space-between; align-items: center; margin-top: 8px; }
 .tut.maya #tutSkip { height: 26px; padding: 0; background: none; color: #8C86A6; font: 800 11.5px var(--body); letter-spacing: .04em; text-transform: uppercase; }
-.tut.maya .mcard button.mok { height: 30px; min-width: 0; padding: 0 14px; border-radius: 9px; background: #A77BFF; color: #fff; font: 400 13px var(--display); box-shadow: 0 4px 0 #3E8FCB; }
+.tut.maya .mcard button.mok { height: 30px; min-width: 0; padding: 0 14px; border-radius: 9px; background: #A77BFF; color: #fff; font: 400 13px var(--display); box-shadow: 0 4px 0 #7B54D6; }
 .tut.maya .mtail { display: none; }
 .maya-note.v2 { position: relative; display: block; margin: 12px 0 4px; }
 .maya-note.v2 .m2fig { position: absolute; left: 50%; transform: translateX(-50%); top: 0; z-index: 1; }
@@ -2780,8 +2780,8 @@ html .maya-note.v2 .m2card p { margin: 0; font: 700 14.5px/1.38 var(--body); col
 @keyframes evqStamp { from { opacity: 0; scale: 2; } to { opacity: 1; scale: 1; } }
 .evq-c .lk { position: absolute; top: -6px; right: -5px; width: 20px; height: 20px; border-radius: 50%; background: #14122A; display: grid; place-items: center; }
 .evq-c .ck { position: absolute; inset: 0; border-radius: 12px; background: rgba(46,158,91,.16); display: grid; place-items: center; }
-.evq-c .cl { position: absolute; left: 3px; right: 3px; bottom: 3px; padding: 3px 0; border: 0; border-radius: 8px; background: #A77BFF; box-shadow: 0 3px 0 #3E8FCB; color: #fff; font: 400 11px var(--display); z-index: 1; }
-.evq-all { border: 0; padding: 4px 10px; border-radius: 9px; background: #A77BFF; box-shadow: 0 3px 0 #3E8FCB; color: #fff; font: 400 12px var(--display); }
+.evq-c .cl { position: absolute; left: 3px; right: 3px; bottom: 3px; padding: 3px 0; border: 0; border-radius: 8px; background: #A77BFF; box-shadow: 0 3px 0 #7B54D6; color: #fff; font: 400 11px var(--display); z-index: 1; }
+.evq-all { border: 0; padding: 4px 10px; border-radius: 9px; background: #A77BFF; box-shadow: 0 3px 0 #7B54D6; color: #fff; font: 400 12px var(--display); }
 
 /* ---------- Pets (Build 335) ---------- */
 .sty-slot.pslot { position: relative; overflow: visible; color: #fff; }
@@ -3709,6 +3709,16 @@ html .gemcard .art .gempack[src*="gems-3."] { width: 90.2%; left: 4.9%; height: 
 html .gemcard .art .gempack[src*="gems-4."] { width: 86.5%; left: 6.8%; height: 92.0%; top: 8.0%; }
 html .gemcard .art .gempack[src*="gems-5."] { width: 93.1%; left: 3.5%; height: 99.0%; top: 1.0%; }
 html .gemcard .art .gempack[src*="gems-6."] { width: 95.9%; left: 2.1%; height: 102.0%; top: -2.0%; }
+/* Build 417: Head Hustler and GOAT titles under the name, This year note */
+.pro-t { display: flex; justify-content: center; align-items: center; gap: 5px; margin: -6px 0 2px; }
+.pro-t span { font: 400 13px var(--display); letter-spacing: .08em; background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: protsh 3s linear infinite; }
+.pro-t.goat span, .goat-t { background-image: linear-gradient(100deg, #D99A00 0%, #FFC93D 30%, #FFF3B8 45%, #FFC93D 60%, #D99A00 100%); }
+.pro-t.hh span { background-image: linear-gradient(100deg, #6B45C9 0%, #9B6BFF 30%, #E9DDFF 45%, #9B6BFF 60%, #6B45C9 100%); }
+.goat-t { background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: protsh 3s linear infinite; }
+@keyframes protsh { from { background-position: 100% 0; } to { background-position: -150% 0; } }
+.cnote.yrnote { display: flex; justify-content: center; align-items: center; gap: 6px; }
+@media (prefers-reduced-motion: reduce) { .pro-t span, .goat-t { animation: none; } }
+html body .stabs.period-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
 </style>
 </head>
 <body>
@@ -5330,7 +5340,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 416, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 417, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -6324,8 +6334,14 @@ function fmt(n) {
 }
 // weeks run Monday to Monday in UTC, so everyone everywhere shares the same week
 function weekId(d = new Date()) { const t = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()), day = (new Date(t).getUTCDay() + 6) % 7; return new Date(t - day * 864e5).toISOString().slice(0, 10); }
+function yearId(d = new Date()) { return String(d.getUTCFullYear()); }
+// Build 417: albums and earnings this calendar year (UTC), for the This year chart; 2026 counts from the start, since the game launched this year
+function thisYear() { const id = yearId(); if (!S.yr || S.yr.id !== id) S.yr = id === '2026' ? { id, albums: S.albums || 0, earned: (S.stats && S.stats.lifetime) || 0 } : { id, albums: 0, earned: 0 }; return S.yr; }
+const CREATOR_ID = '14938455-ee03-4683-80ab-786cef3d20b9';   // Head Hustler: the game's creator, out of the GOAT race
+const GOATS = {};   // year -> charts id of that year's GOAT (filled in when each year ends)
+const goatYears = id => Object.keys(GOATS).filter(y => GOATS[y] === id).sort();
 function thisWeek() { const id = weekId(); if (!S.week || S.week.id !== id) S.week = { id, albums: 0, earned: 0 }; return S.week; }
-function earn(v) { if (isEv()) { S.cash += v; S.stats.lifetime += v; return; } S.cash += v; S.earned += v; S.stats.lifetime += v; thisWeek().earned += v; }
+function earn(v) { if (isEv()) { S.cash += v; S.stats.lifetime += v; return; } S.cash += v; S.earned += v; S.stats.lifetime += v; thisWeek().earned += v; thisYear().earned += v; }
 
 // ---------- DOM ----------
 const $ = id => document.getElementById(id);
@@ -7251,7 +7267,7 @@ function dropAlbum() {
   if (!albumReady()) return;
   S.albums = (S.albums || 0) + 1;
   passStars('album'); lbQueue('album');
-  thisWeek().albums++;
+  thisWeek().albums++; thisYear().albums++;
   const [CK, PK] = tourKeys(tourOf());
   S[CK] = clearsOf(tourOf()); S[CK][lastLoc()]++;
   const plaqueGems = (S[PK] || 0) <= lastLoc() ? (MAP_GEMS[lastLoc()] || 0) : 0;
@@ -9460,6 +9476,7 @@ async function syncChart(force) {
       const row = { name: cleanName(S.name), country: S.country || null, albums, lifetime: Math.floor(S.stats.lifetime) };
       if (Charts.hasProfile !== false) row.profile = myProfile();
       if (Charts.hasWeek !== false) { const wk = thisWeek(); Object.assign(row, { week: wk.id, week_albums: wk.albums, week_earned: Math.floor(wk.earned) }); }
+      if (Charts.hasYear !== false) { const yr = thisYear(); Object.assign(row, { year: yr.id, year_albums: yr.albums, year_earned: Math.floor(yr.earned) }); }
       let r;
       if (c.created) {
         r = await supa(`/rest/v1/charts?id=eq.${c.uid}`, { method: 'PATCH', auth: true, body: row, headers: { Prefer: 'return=representation' } });
@@ -9473,6 +9490,7 @@ async function syncChart(force) {
       }
       if (r.status === 401 && step < 2) { c.exp = 0; c.at = null; await ensureAuth(); continue; }
       if (r.status === 400 && row.profile && /profile/.test(JSON.stringify(r.data || ''))) { Charts.hasProfile = false; continue; }   // database has no profile column yet
+      if (r.status === 400 && row.year && /year/.test(JSON.stringify(r.data || ''))) { Charts.hasYear = false; continue; }   // no yearly columns yet
       if (r.status === 400 && row.week && /week/.test(JSON.stringify(r.data || ''))) { Charts.hasWeek = false; continue; }   // no weekly columns yet
       if (!r.ok) throw new Error(`Save failed (${r.status}) ${why(r.data)}`);
       c.synced = albums;
@@ -9485,26 +9503,27 @@ async function syncChart(force) {
 }
 
 async function loadChart() {
-  const c = cloud(), weekly = Charts.period === 'week' && Charts.hasWeek !== false, wk = thisWeek();
-  const sel = 'select=name,country,albums,lifetime,friend_code' + (Charts.hasSeen !== false ? ',seen_at' : '') + (Charts.hasProfile !== false ? ',profile' : '') + (Charts.hasWeek !== false ? ',week,week_albums,week_earned' : '');
-  let filter = weekly ? `&week=eq.${wk.id}` : '';
+  const c = cloud(), weekly = Charts.period === 'week' && Charts.hasWeek !== false, wk = thisWeek(), yearly = Charts.period === 'year' && Charts.hasYear !== false, yr = thisYear();
+  const sel = 'select=id,name,country,albums,lifetime,friend_code' + (Charts.hasSeen !== false ? ',seen_at' : '') + (Charts.hasProfile !== false ? ',profile' : '') + (Charts.hasWeek !== false ? ',week,week_albums,week_earned' : '') + (yearly ? ',year,year_albums,year_earned' : '');
+  let filter = weekly ? `&week=eq.${wk.id}` : yearly ? `&year=eq.${yr.id}&id=neq.${CREATOR_ID}` : '';
   if (Charts.tab === 'country') filter = S.country ? filter + `&country=eq.${S.country}` : null;
   if (Charts.tab === 'friends') filter += `&friend_code=in.(${[c.code, ...c.friends].filter(Boolean).join(',') || 'NONE00'})`;
   if (filter === null) { Charts.rows = []; Charts.rank = null; Charts.status = 'ok'; return; }
   Charts.status = 'loading';
   try {
-    const r = await supa(`/rest/v1/charts?${sel}${filter}&order=${weekly ? 'week_albums.desc,week_earned.desc' : 'albums.desc,lifetime.desc'}&limit=50`);
+    const r = await supa(`/rest/v1/charts?${sel}${filter}&order=${weekly ? 'week_albums.desc,week_earned.desc' : yearly ? 'year_albums.desc,year_earned.desc' : 'albums.desc,lifetime.desc'}&limit=50`);
+    if (r.status === 400 && yearly && /year/.test(JSON.stringify(r.data || ''))) { Charts.hasYear = false; Charts.period = 'all'; return loadChart(); }
     if (r.status === 400 && Charts.hasProfile !== false && /profile/.test(JSON.stringify(r.data || ''))) { Charts.hasProfile = false; return loadChart(); }
     if (r.status === 400 && Charts.hasSeen !== false && /seen_at/.test(JSON.stringify(r.data || ''))) { Charts.hasSeen = false; return loadChart(); }
     if (r.status === 400 && Charts.hasWeek !== false && /week/.test(JSON.stringify(r.data || ''))) { Charts.hasWeek = false; return loadChart(); }
     if (!r.ok) throw new Error('load');
     Charts.rows = (r.data || []).map(x => Object.assign(x, { profile: cleanProfile(x.profile) }));
     // my rank = players ahead of me + 1
-    const me = weekly ? { a: wk.albums, l: Math.floor(wk.earned) } : { a: c.synced < 0 ? 0 : c.synced, l: Math.floor(S.stats.lifetime) };
-    const [ka, kl] = weekly ? ['week_albums', 'week_earned'] : ['albums', 'lifetime'];
+    const me = weekly ? { a: wk.albums, l: Math.floor(wk.earned) } : yearly ? { a: yr.albums, l: Math.floor(yr.earned) } : { a: c.synced < 0 ? 0 : c.synced, l: Math.floor(S.stats.lifetime) };
+    const [ka, kl] = weekly ? ['week_albums', 'week_earned'] : yearly ? ['year_albums', 'year_earned'] : ['albums', 'lifetime'];
     const ahead = await supa(`/rest/v1/charts?select=id${filter}&or=(${ka}.gt.${me.a},and(${ka}.eq.${me.a},${kl}.gt.${me.l}))`, { headers: { Prefer: 'count=exact', 'Range-Unit': 'items', Range: '0-0' } });
     const m = /\/(\d+)$/.exec(ahead.range || '');
-    Charts.rank = ahead.ok && m ? +m[1] + 1 : null;
+    Charts.rank = yearly && c.uid === CREATOR_ID ? null : ahead.ok && m ? +m[1] + 1 : null;
     Charts.status = 'ok';
   } catch (e) { Charts.status = 'offline'; }
 }
@@ -9946,7 +9965,7 @@ function openTab(tab) {
     if (PLAYTEST) return openSheet(`<div class="sheet-head"><h2>The Charts</h2>${closeBtn()}</div><div class="welcome"><p>The Charts are switched off in the playtest, so test progress never mixes with real players. They'll be back in the real game.</p></div><button class="cta" data-close>OK</button>`);
     const c = cloud();
     const tabs = [['friends', 'Friends'], ['country', S.country ? countryName(S.country) : 'Country'], ['global', 'Global']];
-    const weekly = Charts.period === 'week' && Charts.hasWeek !== false, wk = thisWeek();
+    const weekly = Charts.period === 'week' && Charts.hasWeek !== false, wk = thisWeek(), yearly = Charts.period === 'year' && Charts.hasYear !== false, yr = thisYear();
     const resetIn = (() => { const ms = Date.parse(wk.id + 'T00:00:00Z') + 7 * 864e5 - Date.now(), h = Math.floor(ms / 36e5); return h >= 24 ? Math.floor(h / 24) + 'd ' + (h % 24) + 'h' : h + 'h ' + Math.floor(ms % 36e5 / 6e4) + 'm'; })();
     const list = Charts.rows.map((r, i) => { const me = r.friend_code === c.code;
       if (weekly) return `<div class="crow ${me ? 'me' : ''}" data-prof="${me ? 'me' : i}" role="button" tabindex="0" aria-label="See ${esc(r.name)}'s profile"><span class="cr">${i + 1}</span>${rankEmblem(r.albums, r.profile ? r.profile.loc : 0)}
@@ -9954,7 +9973,7 @@ function openTab(tab) {
         <span class="ca">${r.week_albums || 0}<small>${(r.week_albums || 0) === 1 ? 'album' : 'albums'}<br>this week</small></span></div>`;
       return `<div class="crow ${me ? 'me' : ''}" data-prof="${me ? 'me' : i}" role="button" tabindex="0" aria-label="See ${esc(r.name)}'s profile"><span class="cr">${i + 1}</span>${rankEmblem(r.albums, r.profile ? r.profile.loc : 0)}
         <span class="rt"><b><span class="nm">${esc(r.name)}</span><i class="ondot ${isOnline(r) ? 'on' : ''}" data-seen="${r.seen_at || ''}" title="Recently active" aria-label="${isOnline(r) ? 'Recently active' : ''}"></i></b><span>${(r.profile && r.profile.dex ? `<span class="ttl dxttl">${DEX_TITLE}</span>` : titleTag(r.albums, r.profile ? r.profile.loc : 0))}${r.country ? ' · ' + r.country : ''}</span></span>
-        <span class="ca">${r.albums}<small>albums</small></span></div>`; }).join('');
+        <span class="ca">${yearly ? r.year_albums || 0 : r.albums}<small>${yearly ? ((r.year_albums || 0) === 1 ? 'album' : 'albums') + '<br>this year' : 'albums'}</small></span></div>`; }).join('');
     let body;
     if (Charts.status === 'offline') body = `<p class="cnote">${PLAYTEST ? 'The Charts are switched off in the playtest, so test progress never mixes with real players.' : inPreview ? "The Charts can't load inside this preview. Open the real game link to see them." : "Couldn't reach the charts. Check your connection, then try again."}</p><button class="ghost" data-chart-retry>Try again</button>`;
     else if (Charts.tab === 'country' && !S.country) body = `<p class="cnote">Pick your country below to see its chart.</p>`;
@@ -9962,9 +9981,10 @@ function openTab(tab) {
     else body = list || `<p class="cnote">${Charts.tab === 'friends' ? 'Send a friend request with their code to start a friends chart.' : 'No artists here yet. Drop an album to get on the chart.'}</p>`;
     openSheet(`<div class="sheet-head"><h2>The Charts</h2>${closeBtn()}</div>
       ${FR.inc.length ? `<div class="sec frreqs"><h3>Friend requests</h3>${FR.inc.map(x => `<div class="row frreq"><span class="rt"><b>${esc(cleanName(x.name))}</b><span>${x.albums || 0} albums</span></span><button class="hire" data-fracc="${esc(x.code)}">Accept</button><button class="lb-dec" data-frdec="${esc(x.code)}" aria-label="Decline">${LB_X}</button></div>`).join('')}</div>` : ''}
-      <div class="stabs period-tabs">${[['week', 'This week'], ['all', 'All time']].map(([k, l]) => `<button class="stab ${Charts.period === k ? 'on' : ''}" data-period="${k}">${l}</button>`).join('')}</div>
+      <div class="stabs period-tabs">${[['week', 'This week'], ['year', 'This year'], ['all', 'All time']].map(([k, l]) => `<button class="stab ${Charts.period === k ? 'on' : ''}" data-period="${k}">${l}</button>`).join('')}</div>
       ${Charts.period === 'week' ? (Charts.hasWeek === false ? `<p class="cnote">Weekly Charts need a quick database update. Showing all-time until then.</p>` : `<p class="cnote">New week in <b>${resetIn}</b></p>${chPrizeStrip(wk.albums)}`) : ''}
-      <div class="row chartme" data-prof="me" role="button" tabindex="0" aria-label="See your profile"><span class="rank">${Charts.rank ? '#' + Charts.rank : '–'}</span>${rankEmblem(S.albums, S.maxLoc)}<span class="rt"><b>${esc(cleanName(S.name))}</b><span>${myTitleTag()}</span></span><span class="xv">${weekly ? wk.albums : S.albums || 0} <small>${weekly ? 'this week' : 'albums'}</small></span></div>
+      ${yearly ? `<p class="cnote yrnote">${GOAT_CROWN}<span>#1 on Jan 1 becomes <b class="goat-t">GOAT of ${yr.id}</b> · ${yrLeft()} left</span></p>` : ''}
+      <div class="row chartme" data-prof="me" role="button" tabindex="0" aria-label="See your profile"><span class="rank">${Charts.rank ? '#' + Charts.rank : '–'}</span>${rankEmblem(S.albums, S.maxLoc)}<span class="rt"><b>${esc(cleanName(S.name))}</b><span>${myTitleTag()}</span></span><span class="xv">${weekly ? wk.albums : yearly ? yr.albums : S.albums || 0} <small>${weekly ? 'this week' : yearly ? 'this year' : 'albums'}</small></span></div>
       ${rkNextStrip()}
       ${Charts.syncError ? `<p class="cerr">Your rank isn't updated yet. ${esc(Charts.syncError)} Your progress is safe on this phone. <button class="hire" data-chart-retry>Try again</button></p>` : ''}
       <div class="stabs charts-tabs">${tabs.map(([k, l]) => `<button class="stab ${Charts.tab === k ? 'on' : ''}" data-ctab="${k}">${esc(l)}</button>`).join('')}</div>
@@ -11150,9 +11170,16 @@ function profPop(name, sub, p, me, foot = '') {
 }
 // The Charts card: the look, then their label and friend/invite buttons (kept fresh while it's open)
 const chartPopFoot = () => { const me = Charts.view === 'me'; return `<div class="pp-lb">${lbProfCard(me, me ? null : Charts.view)}</div>`; };
+const GOAT_CROWN = '<svg width="14" height="11" viewBox="0 0 22 18" aria-hidden="true"><path d="M2 15 L1 4 L6.5 8.5 L11 1.5 L15.5 8.5 L21 4 L20 15 Z" fill="#FFC93D" stroke="#9A6A00" stroke-width="2" stroke-linejoin="round"/></svg>';
+const HH_STAR = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="hhStar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3ECFF"/><stop offset=".55" stop-color="#C4A6FF"/><stop offset="1" stop-color="#9B6BFF"/></linearGradient></defs><path d="M12 1.5l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 8.7l7.1-.6z" fill="url(#hhStar)" stroke="#3D2690" stroke-width="2.2" stroke-linejoin="round"/></svg>';
+const yrLeft = () => { const ms = Date.UTC(new Date().getUTCFullYear() + 1, 0, 1) - Date.now(), d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5); return d >= 1 ? d + 'd ' + h + 'h' : h + 'h ' + Math.floor(ms % 36e5 / 6e4) + 'm'; };
+// Build 417: special titles under the name: Head Hustler (the creator) and GOAT of each year
+const proTitles = id => { if (!id) return ''; if (id === CREATOR_ID) return `<div class="pro-t hh">${HH_STAR}<span>HEAD HUSTLER</span></div>`;
+  return goatYears(id).map(y => `<div class="pro-t goat">${GOAT_CROWN}<span>GOAT OF ${y}</span></div>`).join(''); };
 function chartPop() { const me = Charts.view === 'me', r = Charts.view; if (!r) return;
   const al = me ? S.albums || 0 : r.albums, t = titleOf(al, me ? S.maxLoc : (r.profile && r.profile.loc) || 0);
   profPop(me ? cleanName(S.name) : r.name, `${fmtN(al)} album${al === 1 ? '' : 's'} \u00b7 <span style="color:${t[3]}">${t[2]}</span>`, me ? null : r.profile, me, chartPopFoot());
+  const pt = proTitles(me ? cloud().uid : r.id), ps = document.querySelector('#evbp .pp-sub'); if (pt && ps) ps.insertAdjacentHTML('beforebegin', pt);
   $('evbp').dataset.chart = 1; }
 setInterval(() => { const d = $('evbp'); if (!d || !d.dataset.chart) return; const f = d.querySelector('.pp-lb'), h = chartPopFoot(); if (f && f.outerHTML !== h) f.outerHTML = h; }, 700);
 document.addEventListener('click', e => { if (!e.target.closest('#evbp')) return;
