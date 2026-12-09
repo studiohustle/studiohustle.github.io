@@ -5237,7 +5237,7 @@ const ITEMS = (() => { const list = [
   { id: 'valentine', rar: 'vip', slot: 'top', name: 'Valentine Jacket', gift: true, bonus: 0, perk: 'VIP · February', look: { style: 'valentine', puffy: true, body: '#E2416A', sleeve: '#FFD9E4', trim: '#FFFFFF' } },
   { id: 'newyear', rar: 'vip', slot: 'top', name: 'New Year Jacket', gift: true, bonus: 0, perk: 'VIP · January', look: { style: 'newyear', puffy: true, body: '#1D2552', sleeve: '#E6EAF4', trim: '#F2C94C' } },
   { id: 'santacoat', rar: 'vip', slot: 'top', name: 'Santa Coat', gift: true, bonus: 0, perk: 'VIP · December', look: { style: 'santa', puffy: true, thick: 3, body: '#D62B2B', trim: '#FFFFFF', zip: '#FFFFFF' } },
-  { id: 'backstage', rar: 'vip', slot: 'top', name: 'Backstage Jacket', album: 35, bonus: 0, look: { style: 'varsity', body: '#1C1A2E', sleeve: '#FFD93D', trim: '#FFD93D' } },
+  { id: 'backstage', rar: 'legendary', slot: 'top', name: 'Backstage Jacket', album: 35, bonus: 0.25, look: { style: 'varsity', body: '#1C1A2E', sleeve: '#FFD93D', trim: '#FFD93D' } },
   // seasonal cosmetics from holiday packs and gifts: no income bonus, and they may come back in future years
   { id: 'harvest', rar: 'seasonal', slot: 'top', name: 'Harvest Jacket', gift: true, bonus: 0, perk: 'Seasonal · Thanksgiving', look: { body: '#B5562F', trim: '#F2B544', style: 'jacket' } },
   { id: 'afterhours', rar: 'seasonal', slot: 'top', name: 'After-Hours Puffer', gift: true, bonus: 0, perk: 'Seasonal · Black Friday', look: { body: '#1A1822', trim: '#C9CED9', style: 'puffer' } },
@@ -5330,7 +5330,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 415, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 416, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
