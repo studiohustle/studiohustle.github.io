@@ -3719,6 +3719,8 @@ html .gemcard .art .gempack[src*="gems-6."] { width: 95.9%; left: 2.1%; height: 
 .cnote.yrnote { display: flex; justify-content: center; align-items: center; gap: 6px; }
 @media (prefers-reduced-motion: reduce) { .pro-t span, .goat-t { animation: none; } }
 html body .stabs.period-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+.goat-c { display: inline-flex; align-items: center; margin-left: 4px; vertical-align: -1px; flex: none; } .goat-c svg { width: 14px; height: 11px; }
+.yrnote .yrdot { font-style: normal; margin: 0 7px; opacity: .7; }
 </style>
 </head>
 <body>
@@ -5340,7 +5342,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 417, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 418, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -6340,6 +6342,7 @@ function thisYear() { const id = yearId(); if (!S.yr || S.yr.id !== id) S.yr = i
 const CREATOR_ID = '14938455-ee03-4683-80ab-786cef3d20b9';   // Head Hustler: the game's creator, out of the GOAT race
 const GOATS = {};   // year -> charts id of that year's GOAT (filled in when each year ends)
 const goatYears = id => Object.keys(GOATS).filter(y => GOATS[y] === id).sort();
+const goatMark = id => id && goatYears(id).length ? `<i class="goat-c" title="GOAT of ${goatYears(id).join(', ')}">${GOAT_CROWN}</i>` : '';
 function thisWeek() { const id = weekId(); if (!S.week || S.week.id !== id) S.week = { id, albums: 0, earned: 0 }; return S.week; }
 function earn(v) { if (isEv()) { S.cash += v; S.stats.lifetime += v; return; } S.cash += v; S.earned += v; S.stats.lifetime += v; thisWeek().earned += v; thisYear().earned += v; }
 
@@ -6760,7 +6763,7 @@ const sprintEndsTxt = () => { const n = new Date(), e = new Date(n.getFullYear()
 function sprintView() {
   const sp = sprintState(), mine = sp ? sp.n : 0;
   const rows = SPB.rows ? `<div class="evlb-tbl">${SPB.rows.map((r, i) => { const g = i < 5 && r.stars > 0 ? SPRINT_PRIZE[i] : 0;
-      return `<div class="evlb-row rw ${r.mine ? 'me' : ''}"><b>${i + 1}</b><span class="nm">${esc(r.name)}<i class="ondot ${r.online ? 'on' : ''}"></i></span><span class="pts">${MILE_STAR}${(r.mine ? Math.max(r.stars, mine) : r.stars).toLocaleString('en-US')}</span><span class="rwd">${g ? GEM_MINI + g : '–'}</span></div>`; }).join('')}</div>`
+      return `<div class="evlb-row rw ${r.mine ? 'me' : ''}"><b>${i + 1}</b><span class="nm">${esc(r.name)}${goatMark(r.mine ? cloud().uid : r.id || r.uid)}<i class="ondot ${r.online ? 'on' : ''}"></i></span><span class="pts">${MILE_STAR}${(r.mine ? Math.max(r.stars, mine) : r.stars).toLocaleString('en-US')}</span><span class="rwd">${g ? GEM_MINI + g : '–'}</span></div>`; }).join('')}</div>`
     : `<p class="evlb-note">${SPB.err || 'Joining a division…'}</p>`;
   return `<div class="evh-head"><div><h2>Studio Sprint</h2><small>${SPB.rows ? `Division ${(SPB.grp || 0) + 1} · ` : ''}ends in ${sprintEndsTxt()}</small></div>${closeBtn()}</div>
     <div class="evh-list"><p class="evlb-goal">Collect as many ⭐ as you can today! <button class="hinfo" data-hinfo="sprint" aria-label="How stars work" aria-expanded="${!!hinfoOpen.sprint}">i</button></p>
@@ -7626,7 +7629,7 @@ function lbMembers() {
       return tiles.length ? `<div class="lb-acts">${tiles.join('')}</div>` : ''; })()}
     <div class="lb-mlist">${ms.map((m, i) => { const me = lbIsMe(m), st = sent.includes(m.uid) ? 'sent' : left ? 'ready' : 'used';
       return `<div class="lb-m ${me ? 'me' : ''}" data-lbmember="${esc(m.uid)}" role="button" tabindex="0"><span class="lb-mr">${i + 1}</span>${rankEmblem(me ? S.albums || 0 : m.albums, me ? S.maxLoc : (m.loc != null ? m.loc : m.profile && m.profile.loc) || 0)}
-        <span class="rt"><b><span class="nm">${esc(lbNm(m))}</span><i class="ondot ${me || isOnline(m) ? 'on' : ''}"></i></b><span>${m.role === 'owner' ? '<em>Owner</em> · ' : ''}${me ? S.albums || 0 : m.albums} albums${!me && lbSeen(m) ? ` · <span class="lb-ago ${isOnline(m) ? 'on' : ''}">${lbSeen(m)}</span>` : ''}</span></span>
+        <span class="rt"><b><span class="nm">${esc(lbNm(m))}</span>${goatMark(m.uid)}<i class="ondot ${me || isOnline(m) ? 'on' : ''}"></i></b><span>${m.role === 'owner' ? '<em>Owner</em> · ' : ''}${me ? S.albums || 0 : m.albums} albums${!me && lbSeen(m) ? ` · <span class="lb-ago ${isOnline(m) ? 'on' : ''}">${lbSeen(m)}</span>` : ''}</span></span>
         <span class="lb-mx">${fmtN(m.xp)} XP</span></div>`; }).join('')}
 </div>`;
 }
@@ -8506,6 +8509,14 @@ function topExtra(t, ln, sk, big) {
     ${[-1, 1].map(s => [0, 1, 2, 3].map(k => `<path d="M94 ${126 + k * 1.3} q${s * 3.4} ${-2.2 + k * 1.1} ${s * 5.2} ${.6 + k * 1.2}" fill="none" stroke="${t.spider}" stroke-width="1.3" stroke-linecap="round"></path>`).join('')).join('')}
     <circle cx="93.2" cy="123" r=".6" fill="${K}"></circle><circle cx="94.8" cy="123" r=".6" fill="${K}"></circle>
     <path d="M57 152 Q80 158 103 152" fill="none" stroke="${t.trim}" stroke-width="4" stroke-linecap="round"></path>`; }
+  if (t.style === 'goat') { const G = t.badge || '#FFC93D';
+    return `<path d="M64 101 Q80 113 96 101" fill="none" stroke="${t.trim}" stroke-width="5" stroke-linecap="round"></path>
+    ${[116, 127, 138, 149].map(y => `<circle cx="80" cy="${y}" r="2" fill="${t.trim}"></circle>`).join('')}
+    <path d="M61 126 L60.2 117.4 L64.4 120.9 L68 115.2 L71.6 120.9 L75.8 117.4 L75 126 Z" fill="${G}" stroke="${K}" stroke-width="1.6" stroke-linejoin="round"></path>
+    <circle cx="68" cy="121.6" r="1.3" fill="${t.gem || '#FF4FAE'}"></circle>
+    ${t.yr ? `<text x="92" y="126" text-anchor="middle" font-family="Bungee, Impact, sans-serif" font-size="7.5" fill="${G}" stroke="${t.yrs || K}" stroke-width="1.6" paint-order="stroke">${t.yr}</text>` : ''}
+    <path d="M57 149.5 Q80 155.5 103 149.5" fill="none" stroke="${t.stripe || '#F4EFD9'}" stroke-width="2.4"></path>
+    <path d="M57 153 Q80 159 103 153" fill="none" stroke="${t.trim}" stroke-width="4"></path>`; }
   if (t.style === 'autumn') { const cx = 68, cy = 128.5;
     return `<path d="M64 101 Q80 113 96 101" fill="none" stroke="${t.trim}" stroke-width="5" stroke-linecap="round"></path>
     ${[116, 127, 138, 149].map(y => `<circle cx="80" cy="${y}" r="2" fill="${t.trim}"></circle>`).join('')}
@@ -8935,7 +8946,7 @@ function miniFigure(f, w, h, vb = '0 0 160 214') {
     <path d="M58 146 H80 V193 H51 Q50 168 58 146 Z" fill="${f.pants || '#2C2F48'}" ${ln}></path><path d="M80 146 H102 Q110 168 109 193 H80 Z" fill="${f.pants || '#2C2F48'}" ${ln}></path>
     <rect x="52" y="188" width="28" height="13" rx="6" fill="#F4F1EA" ${ln}></rect><rect x="80" y="188" width="28" height="13" rx="6" fill="#F4F1EA" ${ln}></rect>
     ${f.style === 'puffer' || f.puffy
-      ? `<rect x="${f.fat ? 31 : 35}" y="102" width="${f.fat ? 28 : 23}" height="48" rx="${f.fat ? 14 : 11.5}" fill="${f.sleeve && ['newyear', 'valentine', 'lucky', 'spring', 'festival', 'autumn'].includes(f.style) ? f.sleeve : f.body}" ${ln} transform="rotate(9 46 102)"></rect><rect x="102" y="102" width="${f.fat ? 28 : 23}" height="48" rx="${f.fat ? 14 : 11.5}" fill="${f.sleeve && ['newyear', 'valentine', 'lucky', 'spring', 'festival', 'autumn'].includes(f.style) ? f.sleeve : f.body}" ${ln} transform="rotate(-9 114 102)"></rect>`
+      ? `<rect x="${f.fat ? 31 : 35}" y="102" width="${f.fat ? 28 : 23}" height="48" rx="${f.fat ? 14 : 11.5}" fill="${f.sleeve && ['newyear', 'valentine', 'lucky', 'spring', 'festival', 'autumn', 'goat'].includes(f.style) ? f.sleeve : f.body}" ${ln} transform="rotate(9 46 102)"></rect><rect x="102" y="102" width="${f.fat ? 28 : 23}" height="48" rx="${f.fat ? 14 : 11.5}" fill="${f.sleeve && ['newyear', 'valentine', 'lucky', 'spring', 'festival', 'autumn', 'goat'].includes(f.style) ? f.sleeve : f.body}" ${ln} transform="rotate(-9 114 102)"></rect>`
       : armPair(f, ln, sk, 41, 102, 17, 46, 104)}
     <circle ${sk} cx="43" cy="152" r="9" ${ln}></circle><circle ${sk} cx="117" cy="152" r="9" ${ln}></circle>
     <path d="${f.style === 'puffer' ? 'M48 112 Q48 95 80 95 Q112 95 112 112 L110 160 Q80 168 50 160 Z' : 'M55 113 Q55 98 80 98 Q105 98 105 113 L104 158 Q80 164 56 158 Z'}" fill="${f.body}" ${ln}></path>`;
@@ -9127,7 +9138,7 @@ function bigArtist(eq = S.equip, bt = S.bt, lk = myLook(bt)) {
     <path d="M105 203 Q105 192 94 192 H86 Q81 192 81 198 V203 Z" fill="#F4F1EA" ${ln}></path>
     <rect x="58" y="196" width="12" height="3" rx="1.5" fill="var(--phones)"></rect><rect x="90" y="196" width="12" height="3" rx="1.5" fill="var(--phones)"></rect>
     ${t.style === 'puffer' || t.puffy
-      ? `<rect x="${t.fat ? 34 : 38}" y="102" width="${t.fat ? 26 : 20}" height="50" rx="${t.fat ? 13 : 10}" fill="${t.sleeve && ['newyear', 'valentine', 'lucky', 'spring', 'festival', 'autumn'].includes(t.style) ? t.sleeve : t.body}" ${ln} transform="rotate(9 48 102)"></rect><rect x="102" y="102" width="${t.fat ? 26 : 20}" height="50" rx="${t.fat ? 13 : 10}" fill="${t.sleeve && ['newyear', 'valentine', 'lucky', 'spring', 'festival', 'autumn'].includes(t.style) ? t.sleeve : t.body}" ${ln} transform="rotate(-9 112 102)"></rect>`
+      ? `<rect x="${t.fat ? 34 : 38}" y="102" width="${t.fat ? 26 : 20}" height="50" rx="${t.fat ? 13 : 10}" fill="${t.sleeve && ['newyear', 'valentine', 'lucky', 'spring', 'festival', 'autumn', 'goat'].includes(t.style) ? t.sleeve : t.body}" ${ln} transform="rotate(9 48 102)"></rect><rect x="102" y="102" width="${t.fat ? 26 : 20}" height="50" rx="${t.fat ? 13 : 10}" fill="${t.sleeve && ['newyear', 'valentine', 'lucky', 'spring', 'festival', 'autumn', 'goat'].includes(t.style) ? t.sleeve : t.body}" ${ln} transform="rotate(-9 112 102)"></rect>`
       : armPair(t, ln, 'class="skin"', 44, 102, 14, 48, 104)}
     <circle class="skin" cx="44" cy="153" r="7" ${ln}></circle><circle class="skin" cx="116" cy="153" r="7" ${ln}></circle>
     <path d="${t.style === 'puffer' ? 'M50 112 Q50 96 80 96 Q110 96 110 112 L108 159 Q80 166 52 159 Z' : 'M56 113 Q56 99 80 99 Q104 99 104 113 L103 157 Q80 163 57 157 Z'}" fill="${t.body}" ${ln}></path>
@@ -9969,10 +9980,10 @@ function openTab(tab) {
     const resetIn = (() => { const ms = Date.parse(wk.id + 'T00:00:00Z') + 7 * 864e5 - Date.now(), h = Math.floor(ms / 36e5); return h >= 24 ? Math.floor(h / 24) + 'd ' + (h % 24) + 'h' : h + 'h ' + Math.floor(ms % 36e5 / 6e4) + 'm'; })();
     const list = Charts.rows.map((r, i) => { const me = r.friend_code === c.code;
       if (weekly) return `<div class="crow ${me ? 'me' : ''}" data-prof="${me ? 'me' : i}" role="button" tabindex="0" aria-label="See ${esc(r.name)}'s profile"><span class="cr">${i + 1}</span>${rankEmblem(r.albums, r.profile ? r.profile.loc : 0)}
-        <span class="rt"><b><span class="nm">${esc(r.name)}</span><i class="ondot ${isOnline(r) ? 'on' : ''}" data-seen="${r.seen_at || ''}" title="Recently active" aria-label="${isOnline(r) ? 'Recently active' : ''}"></i></b><span>${(r.profile && r.profile.dex ? `<span class="ttl dxttl">${DEX_TITLE}</span>` : titleTag(r.albums, r.profile ? r.profile.loc : 0))}${r.country ? ' · ' + r.country : ''}</span></span>
+        <span class="rt"><b><span class="nm">${esc(r.name)}</span>${goatMark(r.id)}<i class="ondot ${isOnline(r) ? 'on' : ''}" data-seen="${r.seen_at || ''}" title="Recently active" aria-label="${isOnline(r) ? 'Recently active' : ''}"></i></b><span>${(r.profile && r.profile.dex ? `<span class="ttl dxttl">${DEX_TITLE}</span>` : titleTag(r.albums, r.profile ? r.profile.loc : 0))}${r.country ? ' · ' + r.country : ''}</span></span>
         <span class="ca">${r.week_albums || 0}<small>${(r.week_albums || 0) === 1 ? 'album' : 'albums'}<br>this week</small></span></div>`;
       return `<div class="crow ${me ? 'me' : ''}" data-prof="${me ? 'me' : i}" role="button" tabindex="0" aria-label="See ${esc(r.name)}'s profile"><span class="cr">${i + 1}</span>${rankEmblem(r.albums, r.profile ? r.profile.loc : 0)}
-        <span class="rt"><b><span class="nm">${esc(r.name)}</span><i class="ondot ${isOnline(r) ? 'on' : ''}" data-seen="${r.seen_at || ''}" title="Recently active" aria-label="${isOnline(r) ? 'Recently active' : ''}"></i></b><span>${(r.profile && r.profile.dex ? `<span class="ttl dxttl">${DEX_TITLE}</span>` : titleTag(r.albums, r.profile ? r.profile.loc : 0))}${r.country ? ' · ' + r.country : ''}</span></span>
+        <span class="rt"><b><span class="nm">${esc(r.name)}</span>${goatMark(r.id)}<i class="ondot ${isOnline(r) ? 'on' : ''}" data-seen="${r.seen_at || ''}" title="Recently active" aria-label="${isOnline(r) ? 'Recently active' : ''}"></i></b><span>${(r.profile && r.profile.dex ? `<span class="ttl dxttl">${DEX_TITLE}</span>` : titleTag(r.albums, r.profile ? r.profile.loc : 0))}${r.country ? ' · ' + r.country : ''}</span></span>
         <span class="ca">${yearly ? r.year_albums || 0 : r.albums}<small>${yearly ? ((r.year_albums || 0) === 1 ? 'album' : 'albums') + '<br>this year' : 'albums'}</small></span></div>`; }).join('');
     let body;
     if (Charts.status === 'offline') body = `<p class="cnote">${PLAYTEST ? 'The Charts are switched off in the playtest, so test progress never mixes with real players.' : inPreview ? "The Charts can't load inside this preview. Open the real game link to see them." : "Couldn't reach the charts. Check your connection, then try again."}</p><button class="ghost" data-chart-retry>Try again</button>`;
@@ -9983,8 +9994,8 @@ function openTab(tab) {
       ${FR.inc.length ? `<div class="sec frreqs"><h3>Friend requests</h3>${FR.inc.map(x => `<div class="row frreq"><span class="rt"><b>${esc(cleanName(x.name))}</b><span>${x.albums || 0} albums</span></span><button class="hire" data-fracc="${esc(x.code)}">Accept</button><button class="lb-dec" data-frdec="${esc(x.code)}" aria-label="Decline">${LB_X}</button></div>`).join('')}</div>` : ''}
       <div class="stabs period-tabs">${[['week', 'This week'], ['year', 'This year'], ['all', 'All time']].map(([k, l]) => `<button class="stab ${Charts.period === k ? 'on' : ''}" data-period="${k}">${l}</button>`).join('')}</div>
       ${Charts.period === 'week' ? (Charts.hasWeek === false ? `<p class="cnote">Weekly Charts need a quick database update. Showing all-time until then.</p>` : `<p class="cnote">New week in <b>${resetIn}</b></p>${chPrizeStrip(wk.albums)}`) : ''}
-      ${yearly ? `<p class="cnote yrnote">${GOAT_CROWN}<span>#1 on Jan 1 becomes <b class="goat-t">GOAT of ${yr.id}</b> · ${yrLeft()} left</span></p>` : ''}
-      <div class="row chartme" data-prof="me" role="button" tabindex="0" aria-label="See your profile"><span class="rank">${Charts.rank ? '#' + Charts.rank : '–'}</span>${rankEmblem(S.albums, S.maxLoc)}<span class="rt"><b>${esc(cleanName(S.name))}</b><span>${myTitleTag()}</span></span><span class="xv">${weekly ? wk.albums : yearly ? yr.albums : S.albums || 0} <small>${weekly ? 'this week' : yearly ? 'this year' : 'albums'}</small></span></div>
+      ${yearly ? `<p class="cnote yrnote">${GOAT_CROWN}<span>#1 on Jan 1 becomes <b class="goat-t">GOAT of ${yr.id}</b> <i class="yrdot">·</i><b>${yrLeft()}</b>&nbsp;left</span></p>` : ''}
+      <div class="row chartme" data-prof="me" role="button" tabindex="0" aria-label="See your profile"><span class="rank">${Charts.rank ? '#' + Charts.rank : '–'}</span>${rankEmblem(S.albums, S.maxLoc)}<span class="rt"><b>${esc(cleanName(S.name))}${goatMark(cloud().uid)}</b><span>${myTitleTag()}</span></span><span class="xv">${weekly ? wk.albums : yearly ? yr.albums : S.albums || 0} <small>${weekly ? 'this week' : yearly ? 'this year' : 'albums'}</small></span></div>
       ${rkNextStrip()}
       ${Charts.syncError ? `<p class="cerr">Your rank isn't updated yet. ${esc(Charts.syncError)} Your progress is safe on this phone. <button class="hire" data-chart-retry>Try again</button></p>` : ''}
       <div class="stabs charts-tabs">${tabs.map(([k, l]) => `<button class="stab ${Charts.tab === k ? 'on' : ''}" data-ctab="${k}">${esc(l)}</button>`).join('')}</div>
@@ -11201,7 +11212,7 @@ function evPlayerCardOld(r) {
 }
 function evBoardView() {
   const d = EV_DEFS[S.ev.id], df = EV_DIFF[evDiffId()];
-  const rows = EVB.rows ? `<div class="evlb-tbl">${EVB.rows.map((r, i) => `<div class="evlb-row ${r.mine ? 'me' : ''}" data-evbp="${i}" role="button" tabindex="0"><b>${i + 1}</b><span class="nm">${esc(r.name)}<i class="ondot ${r.online ? 'on' : ''}"></i></span><span class="pc">${r.secs != null ? `100%<small>${durTxt(r.secs)}</small>` : (Math.floor(r.pct * 100) / 100).toFixed(2) + '%' + (r.el != null ? `<small class="live" data-evel="${r.el}">${durTxt(r.el + (Date.now() - EVB.at) / 1000)}</small>` : '')}</span></div>`).join('')}</div>`
+  const rows = EVB.rows ? `<div class="evlb-tbl">${EVB.rows.map((r, i) => `<div class="evlb-row ${r.mine ? 'me' : ''}" data-evbp="${i}" role="button" tabindex="0"><b>${i + 1}</b><span class="nm">${esc(r.name)}${goatMark(r.mine ? cloud().uid : r.id || r.uid)}<i class="ondot ${r.online ? 'on' : ''}"></i></span><span class="pc">${r.secs != null ? `100%<small>${durTxt(r.secs)}</small>` : (Math.floor(r.pct * 100) / 100).toFixed(2) + '%' + (r.el != null ? `<small class="live" data-evel="${r.el}">${durTxt(r.el + (Date.now() - EVB.at) / 1000)}</small>` : '')}</span></div>`).join('')}</div>`
     : `<p class="evlb-note">${EVB.err || 'Loading…'}</p>`;
   const mine = EVB.rows && EVB.my != null ? EVB.my + (EVB.done ? 0 : (Date.now() - EVB.at) / 1000) : null;
   return `<div class="evh-head"><div><h2>Leaderboard</h2><small>${df.name} · ${d.title}</small></div>${headBtns('data-evboardback')}</div>
