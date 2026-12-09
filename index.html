@@ -5251,7 +5251,7 @@ const ITEMS = (() => { const list = [
   { id: 'festival', rar: 'vip', slot: 'top', name: 'Festival Shirt', gift: true, bonus: 0, perk: 'VIP · May', look: { style: 'festshirt', body: '#FF8A3D', trim: '#FFF4DC', sun: '#FFD23F' } },
   { id: 'springlav', rar: 'vip', slot: 'top', name: 'Lavender Spring Jacket', gift: true, bonus: 0, perk: 'VIP · April', look: { style: 'spring', puffy: true, body: '#C8B4F2', sleeve: '#FFFFFF', trim: '#FFFFFF' } },
   { id: 'spring', rar: 'vip', slot: 'top', name: 'Spring Jacket', gift: true, bonus: 0, perk: 'VIP · April', look: { style: 'spring', puffy: true, body: '#6CC3EE', sleeve: '#FFFFFF', trim: '#FFFFFF' } },
-  { id: 'lucky', rar: 'vip', slot: 'top', name: 'Lucky Jacket', gift: true, bonus: 0, perk: 'VIP · March', look: { style: 'lucky', puffy: true, body: '#2FA35A', sleeve: '#FFFFFF', trim: '#FFFFFF' } },
+  { id: 'luckyjkt', rar: 'vip', slot: 'top', name: 'Lucky Jacket', gift: true, bonus: 0, perk: 'VIP · March', look: { style: 'lucky', puffy: true, body: '#2FA35A', sleeve: '#FFFFFF', trim: '#FFFFFF' } },
   { id: 'valentine', rar: 'vip', slot: 'top', name: 'Valentine Jacket', gift: true, bonus: 0, perk: 'VIP · February', look: { style: 'valentine', puffy: true, body: '#E2416A', sleeve: '#FFD9E4', trim: '#FFFFFF' } },
   { id: 'newyear', rar: 'vip', slot: 'top', name: 'New Year Jacket', gift: true, bonus: 0, perk: 'VIP · January', look: { style: 'newyear', puffy: true, body: '#1D2552', sleeve: '#E6EAF4', trim: '#F2C94C' } },
   { id: 'santacoat', rar: 'vip', slot: 'top', name: 'Santa Coat', gift: true, bonus: 0, perk: 'VIP · December', look: { style: 'santa', puffy: true, thick: 3, body: '#D62B2B', trim: '#FFFFFF', zip: '#FFFFFF' } },
@@ -5348,7 +5348,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 420, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 421, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -5764,7 +5764,7 @@ const monthDays = () => { const d = new Date(); return new Date(d.getFullYear(),
 let PASS_STEP = 40;
 const passStepFor = (days = monthDays()) => days;
 const PASS_STARS = { task: 10, taskSet: 10, goal: 10, album: 30, wed: 20, encore: 20 };
-const PASS_MONTHLY = { 0: 'newyear', 1: 'valentine', 2: 'lucky', 3: 'spring', 4: 'festival', 5: 'summertee', 6: 'fireworks', 7: 'goldenhour', 8: 'autumn', 9: 'spooky', 10: 'flannel', 11: 'santacoat' }, PASS_YEARLY = { '2028-3': 'springlav' };   // PASS_YEARLY: a month's outfit in a given year (year-month, month 0 = January)   // tier-30 outfit by month (0 = January); months without one use the Backstage Jacket
+const PASS_MONTHLY = { 0: 'newyear', 1: 'valentine', 2: 'luckyjkt', 3: 'spring', 4: 'festival', 5: 'summertee', 6: 'fireworks', 7: 'goldenhour', 8: 'autumn', 9: 'spooky', 10: 'flannel', 11: 'santacoat' }, PASS_YEARLY = { '2028-3': 'springlav' };   // PASS_YEARLY: a month's outfit in a given year (year-month, month 0 = January)   // tier-30 outfit by month (0 = January); months without one use the Backstage Jacket
 const PASS_JACKET = (d => PASS_YEARLY[d.getFullYear() + '-' + d.getMonth()] || PASS_MONTHLY[d.getMonth()] || 'backstage')(new Date());
 // Build 235: Style Boxes on the pass. Small Boxes are the steady ones (tiers 4, 9, 14, 19, 24, 29); Big Boxes are rare (Free: tier 30 only; VIP: tiers 12 and 26)
 const PASS_SMALL = [4, 9, 14, 19, 24, 29];
@@ -13080,6 +13080,8 @@ function start(data) {
   if (TEST) { S.test = Object.assign({ speed: 10, hype: true }, S.test); if (!S.onboarded) { S.onboarded = true; S.name = 'Test Artist'; } $('testChip').hidden = false; }
   if (S.runPlay == null) S.runPlay = S.stats.playSec;
   ITEMS.forEach(i => { if (i.album && i.album <= (S.albums || 0)) S.owned[i.id] = true; });
+  if (S.equip && S.equip.top === 'lucky') S.equip.top = 'luckyjkt';   // kept: players who wore the Lucky Jacket while it shared the necklace's id
+  if (S.equip) SLOTS.forEach(([sl]) => { const it = S.equip[sl] && ITEMS.find(i => i.id === S.equip[sl] && i.slot === sl); if (S.equip[sl] && !it) S.equip[sl] = sl === 'top' ? 'basic' : null; });
   evTiersMigrate();   // Build 289: badges per difficulty
   { const d = dexS();   // Build 301: Dex now arrives through the ??? trail (Extreme on all three long events), not album 10
     Object.keys(d.clr).forEach(id => { const it = DEX_REWARD[id]; if (it) S.owned[it] = true; }); }
