@@ -3745,6 +3745,29 @@ html .item.bp::before, html .bx-card.bpc::before { content: ''; position: absolu
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100%25' height='100%25' rx='14' fill='none' stroke='black' stroke-width='6' stroke-dasharray='9 6'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100%25' height='100%25' rx='14' fill='none' stroke='black' stroke-width='6' stroke-dasharray='9 6'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
 html .item.bp { overflow: visible; }
+/* Build 425: active boosts like Eatventure: green card, faster arrows, Active footer */
+html .card.gemcard.boostcard.on { background: radial-gradient(ellipse at 50% 36%, #B9F3C9 0%, #7EE29A 58%, #5BD27C 100%); }
+html .card.boostcard.on .wall.arrows { opacity: .45; }
+html .card.boostcard.on .wall.arrows::before { animation-duration: 2.4s; }
+html .card.gemcard.boostcard .price.on { background: #2FAE57; font: 400 15px var(--display); color: #fff; }
+html .card.boostcard.on .amount b { color: #7CFF8F; }
+/* box odds: 2x2 when there are four rarities; Ultimate/Mythic cells drawn as blueprints */
+html .evgrid.n4 { max-width: 196px; }
+html .evc-card.bp { position: relative; border-color: transparent; }
+html .evc-card.bp::before { content: ''; position: absolute; inset: -3px; border-radius: 12px; background: var(--rc); pointer-events: none;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100%25' height='100%25' rx='12' fill='none' stroke='black' stroke-width='6' stroke-dasharray='7 5'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100%25' height='100%25' rx='12' fill='none' stroke='black' stroke-width='6' stroke-dasharray='7 5'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
+html .evc-card.bp b { background: #fff; color: var(--rc); line-height: 1.15; padding: 2px 2px 5px; }
+html .evc-card.bp b small { display: block; font: 700 9px var(--body, sans-serif); letter-spacing: .3px; }
+/* Build 425: Event difficulty as a narrow floating window */
+html .sheet.evhub.float.evsmall { width: min(320px, 100%); }
+html .sheet.float.evsmall .evdf-list { padding-left: 16px; padding-right: 16px; }
+html .sheet.float.evsmall .evlb-goal { font-size: 14px; }
+html .sheet.evhub.float.evsmall .evh-head h2 { font-size: 21px; white-space: nowrap; }
+html .evc-card.bp { overflow: visible; }
+html .evc-card.bp::before { z-index: 2; }
+html .evc-card.bp b { border-radius: 0 0 9px 9px; }
+html .sheet.evhub .evdf-list > [data-evdiffgo] { min-height: 56px; font-size: 18px; }
 </style>
 </head>
 <body>
@@ -5225,7 +5248,7 @@ const OFFLINE_RATE = 0.5;
 // Night Owl was retired: longer offline time is the Vault's Night Shift
 const offlineCap = () => OFFLINE_BASE * vaultFx('night') + (petPerk('offline') + petPerk('steady')) * 3600, offlineRate = () => petSteady() ? Math.max(1, OFFLINE_RATE * vaultFx('ot')) : OFFLINE_RATE * vaultFx('ot');   // Bassline Jr.: 100% away earnings
 const capHrs = () => { const h = Math.round(offlineCap() / 360) / 10; return h + (h === 1 ? ' hour' : ' hours'); };   // crew earn at half speed while you're away; the ad doubles it back to full, so playing stays the best way to earn
-const AD_SECONDS = 5;
+const AD_SECONDS = 15;   // Build 425: real ads run 15-30 s, so playtesters get used to it
 const HYPE_LEN = [20, 24, 28, 32], HYPE_LEN_COST = [50, 120, 250];     // minutes per ad, gems for the next level
 const HYPE_CAPS = [1, 1.5, 2, 3], HYPE_CAP_COST = [80, 200, 400];      // hours of stacked Hype (Eatventure's 1 h to start)
 const hypeLv = () => Object.assign({ len: 0, cap: 0 }, S.hypeLv);
@@ -5366,7 +5389,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 424, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 426, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -5592,7 +5615,46 @@ const GOALS = [
   { id: 'album50', tier: 3, text: 'Drop 50 albums (Diamond)', target: 50, val: () => S.albums || 0, gems: 1000, reward: { phones: 'diamond' } },
   { id: 'album75', tier: 3, text: 'Drop 75 albums', target: 75, val: () => S.albums || 0, gems: 1200, reward: { phones: 'ruby' } },
   { id: 'album100', tier: 3, text: 'Drop 100 albums (Champion)', target: 100, val: () => S.albums || 0, gems: 2000, reward: { phones: 'champion' } },
+  // Build 426: ideas from Eatventure's achievements that fit Studio Hustle; all reachable free to play
+  { id: 'fans100', tier: 2, text: 'Tap 100 fans', target: 100, val: () => st('fanTaps'), gems: 60 },
+  { id: 'fans1k', tier: 3, text: 'Tap 1,000 fans', target: 1000, val: () => st('fanTaps'), gems: 300 },
+  { id: 'backer25', tier: 2, text: 'Meet the Backer 25 times', target: 25, val: () => st('backer'), gems: 60 },
+  { id: 'backer500', tier: 3, text: 'Meet the Backer 500 times', target: 500, val: () => st('backer'), gems: 300 },
+  { id: 'hatch3', tier: 2, text: 'Hatch 3 pet eggs', target: 3, val: () => st('hatches'), gems: 80 },
+  { id: 'hatch12', tier: 3, text: 'Hatch 12 pet eggs', target: 12, val: () => st('hatches'), gems: 250 },
+  { id: 'hatch40', tier: 3, text: 'Hatch 40 pet eggs', target: 40, val: () => st('hatches'), gems: 700 },
+  { id: 'merge3', tier: 2, text: 'Merge pets or eggs 3 times', target: 3, val: () => st('merges'), gems: 80 },
+  { id: 'merge12', tier: 3, text: 'Merge pets or eggs 12 times', target: 12, val: () => st('merges'), gems: 250 },
+  { id: 'merge40', tier: 3, text: 'Merge pets or eggs 40 times', target: 40, val: () => st('merges'), gems: 700 },
+  { id: 'food1600', tier: 2, text: 'Feed 1,600 Pet Food', target: 1600, val: () => st('foodSpent'), gems: 80 },
+  { id: 'food25k', tier: 3, text: 'Feed 25,000 Pet Food', target: 25000, val: () => st('foodSpent'), gems: 300 },
+  { id: 'food100k', tier: 3, text: 'Feed 100,000 Pet Food', target: 100000, val: () => st('foodSpent'), gems: 1000 },
+  { id: 'boxes160', tier: 2, text: 'Open 160 Style Boxes', target: 160, val: () => boxesOpened(), gems: 100 },
+  { id: 'boxes1k', tier: 3, text: 'Open 1,000 Style Boxes', target: 1000, val: () => boxesOpened(), gems: 300 },
+  { id: 'boxes3k', tier: 3, text: 'Open 3,000 Style Boxes', target: 3000, val: () => boxesOpened(), gems: 1000 },
+  { id: 'build1', tier: 2, text: 'Build a blueprint', target: 1, val: () => st('bpBuilt'), gems: 100 },
+  { id: 'build5', tier: 3, text: 'Build 5 blueprints', target: 5, val: () => st('bpBuilt'), gems: 500 },
+  { id: 'vault100', tier: 2, text: 'Upgrade the Vault 100 times', target: 100, val: () => vsum(), gems: 100 },
+  { id: 'vault200', tier: 3, text: 'Upgrade the Vault 200 times', target: 200, val: () => vsum(), gems: 400 },
+  { id: 'gems5k', tier: 2, text: 'Spend 5,000 gems', target: 5000, val: () => st('gemsSpent'), gems: 100 },
+  { id: 'gems50k', tier: 3, text: 'Spend 50,000 gems', target: 50000, val: () => st('gemsSpent'), gems: 500 },
+  { id: 'gems250k', tier: 3, text: 'Spend 250,000 gems', target: 250000, val: () => st('gemsSpent'), gems: 1500 },
+  { id: 'sprint5', tier: 2, text: 'Finish top 5 in a Studio Sprint', target: 1, val: () => st('sprintTop5'), gems: 80 },
+  { id: 'sprint5x10', tier: 3, text: 'Finish top 5 in 10 Studio Sprints', target: 10, val: () => st('sprintTop5'), gems: 400 },
+  { id: 'don100', tier: 2, text: 'Donate 100 Style Tokens to your label', target: 100, val: () => st('donated'), gems: 50 },
+  { id: 'sprint1', tier: 3, text: 'Win a Studio Sprint (1st place)', target: 1, val: () => st('sprintWins'), gems: 200 },
+  { id: 'sprint1x5', tier: 3, text: 'Win 5 Studio Sprints', target: 5, val: () => st('sprintWins'), gems: 750 },
+  { id: 'badges3', tier: 3, text: 'Earn all 3 event badges', target: 3, val: () => Object.keys(S.evBadges || {}).length, gems: 200 },
+  { id: 'fast15', tier: 3, text: 'Drop an album in under 15 minutes', target: 1, val: () => (S.stats.fastestAlbum && S.stats.fastestAlbum <= 900) ? 1 : 0, gems: 200 },
+  { id: 'vault5max', tier: 3, text: 'Max 5 Vault items', target: 5, val: () => vmax(), gems: 1000 },
+  { id: 'pet50', tier: 3, text: 'Get a pet to Lv 50', target: 50, val: () => petTop(), gems: 1000 },
+  { id: 'don1k', tier: 3, text: 'Donate 1,000 Style Tokens to your label', target: 1000, val: () => st('donated'), gems: 150 },
+  { id: 'don10k', tier: 3, text: 'Donate 10,000 Style Tokens to your label', target: 10000, val: () => st('donated'), gems: 400 },
+  { id: 'don100k', tier: 3, text: 'Donate 100,000 Style Tokens to your label', target: 100000, val: () => st('donated'), gems: 1000 },
 ];
+const st = k => S.stats[k] || 0, vsum = () => Object.values(S.vault || {}).reduce((a, b) => a + (+b || 0), 0), vmax = () => VAULT.filter(v => (S.vault || {})[v.id] >= v.costs.length).length, boxesOpened = () => Object.values(((S.sbox || {}).opened) || {}).reduce((a, b) => a + (+b || 0), 0), petTop = () => Math.max(1, ...Object.values(((S.pet || {}).lv) || {}).map(Number));
+// Build 426: gems spent = every drop in the gem balance (gems only go down when spent)
+setInterval(() => { try { if (!S || !S.stats) return; if (S._gp == null) { S._gp = S.gems; return; } if (S.gems < S._gp) S.stats.gemsSpent = (S.stats.gemsSpent || 0) + (S._gp - S.gems); S._gp = S.gems; } catch (e) {} }, 1000);
 // headphone colors that can only be earned
 const phTrim = c => c === '#FF3FA4' ? 'inline' : 'none';   // Champion headphones trim
 const PHONES_X = { ruby: ['Ruby', '#D7263D'], diamond: ['Diamond', '#A57BFF'], gold: ['Gold', '#FFD93D'], emerald: ['Emerald', '#3FD98A'], champion: ['Champion', '#FF3FA4'] };
@@ -5689,8 +5751,8 @@ const OFFERS = {
   monitors: { name: 'Pro Monitors', sub: 'Permanent +25% income', gems: 300, once: true },
   skip15: { name: 'Time Skip · 15 min', sub: 'Instant cash', gems: 10, skip: 900 },
   skip1: { name: 'Time Skip · 1 hour', sub: 'Instant cash', gems: 30, skip: 3600 },
-  boost2: { name: 'Income x2 · 20 min', sub: 'Double income for 20 minutes', gems: 25, boost: 2, dur: 1200 },   // Build 239
-  boost5: { name: 'Income x5 · 5 min', sub: '5x income for 5 minutes', gems: 40, boost: 5, dur: 300 },
+  boost2: { name: 'Income x2 · 20 min', sub: 'Double income for 20 minutes', gems: 35, boost: 2, dur: 1200 },   // Build 239
+  boost5: { name: 'Income x5 · 5 min', sub: '5x income for 5 minutes', gems: 60, boost: 5, dur: 300 },
   hypeRefill: { name: 'Hype Refill', sub: 'Fill your Hype to the max', gems: 40 },
   fanFrenzy: { name: 'Fan Frenzy', sub: 'Fans to tap for 30 minutes', gems: 20 },
   gems100: { name: 'Handful of Gems', sub: '80 gems', money: '$0.99', gemsOut: 80 },
@@ -5781,7 +5843,7 @@ const PASS_TIERS = 30;
 const monthDays = () => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate(); };
 let PASS_STEP = 40;
 const passStepFor = (days = monthDays()) => days;
-const PASS_STARS = { task: 10, taskSet: 10, goal: 10, album: 30, wed: 20, encore: 20 };
+const PASS_STARS = { task: 10, taskSet: 10, goal: 10, album: 20, wed: 20, encore: 20 };   // Build 426: albums 30 -> 20 so top grinders don't max the pass in 3 days
 const PASS_MONTHLY = { 0: 'newyear', 1: 'valentine', 2: 'luckyjkt', 3: 'spring', 4: 'festival', 5: 'summertee', 6: 'fireworks', 7: 'goldenhour', 8: 'autumn', 9: 'spooky', 10: 'flannel', 11: 'santacoat' }, PASS_YEARLY = { '2028-3': 'springlav' };   // PASS_YEARLY: a month's outfit in a given year (year-month, month 0 = January)   // tier-30 outfit by month (0 = January); months without one use the Backstage Jacket
 const PASS_JACKET = (d => PASS_YEARLY[d.getFullYear() + '-' + d.getMonth()] || PASS_MONTHLY[d.getMonth()] || 'backstage')(new Date());
 // Build 235: Style Boxes on the pass. Small Boxes are the steady ones (tiers 4, 9, 14, 19, 24, 29); Big Boxes are rare (Free: tier 30 only; VIP: tiers 12 and 26)
@@ -7443,7 +7505,7 @@ async function lbRewardsCheck() {
         const items = [...(d.gems ? [['gems', d.gems]] : []), ...(d.boxes || []).map(([k, n]) => ['box:' + k + ':' + n, n])];
         LB_RWQ.push(() => lbRwPop(esc(d.title || 'Thank you!'), items, esc(d.note || 'Thanks for playing!'))); }
       if (x.kind === 'sprint') {   // Build 283: Studio Sprint prize (gems paid here, once per race)
-        if (!(S.sprintPaid || {})[x.ref]) { S.sprintPaid = Object.assign({}, S.sprintPaid, { [x.ref]: 1 }); S.gems += d.gems || 0; }
+        if (!(S.sprintPaid || {})[x.ref]) { S.sprintPaid = Object.assign({}, S.sprintPaid, { [x.ref]: 1 }); S.gems += d.gems || 0; S._gp = (S._gp || 0) + (d.gems || 0); if (d.place && d.place <= 5) S.stats.sprintTop5 = (S.stats.sprintTop5 || 0) + 1; if (d.place === 1) S.stats.sprintWins = (S.stats.sprintWins || 0) + 1; }
         LB_RWQ.push(() => lbRwPop(`${lbPlace(d.place)} place!`, [['gems', d.gems]], `Studio Sprint · ${(d.stars || 0).toLocaleString('en-US')} stars`, `<div class="lbrw-badge">${sprintEmblem(54)}</div>`)); }
       if (x.kind === 'chart') {   // Build 358: weekly Charts prize (gems paid here, Big Boxes already added on the server)
         if (!(S.chartPaid || {})[x.ref]) { S.chartPaid = Object.assign({}, S.chartPaid, { [x.ref]: 1 }); S.gems += d.gems || 0; if (!SRV_BOX && d.n) boxGive('big', d.n, 'label'); }
@@ -7905,7 +7967,7 @@ document.addEventListener('click', async e => {
   if (D.lbmodalx !== undefined) { LB.modal = null; return openTab('labels'); }
   if (D.lbdoninfo !== undefined) { sfx('tap'); LB.donInfo = !LB.donInfo; return openTab('labels'); }
   if (D.lbdongo) { const n = +D.lbdongo; if (!n || !SRV_BOX) return;
-    return lbAct('lb_donate', { amount: n }, d => { bumpRev(); sboxState().tokens = d.tokens; save();
+    return lbAct('lb_donate', { amount: n }, d => { bumpRev(); S.stats.donated = (S.stats.donated || 0) + n; sboxState().tokens = d.tokens; save();
       LB.modal = null; toast(d.xp ? `Donated ${fmtN(d.xp)} token${d.xp === 1 ? '' : 's'} · +${fmtN(d.xp)} Label XP` : 'No tokens to donate'); sfx('reward'); }); }
   if (D.lbmodal !== undefined) { LB.modal = D.lbmodal || null; openTab('labels'); if (LB.modal === 'rewards') { const n = document.querySelector('.lb-rr.next'); if (n) n.parentNode.scrollTop = n.offsetTop - n.parentNode.offsetTop - 60; } return; }
   if (t.hasAttribute('data-lbhypehint')) { sfx('tap'); return toast((LB.st && (LB.st.members || []).length < 2) ? 'Invite labelmates to send them Hype' : lbHypesLeft() ? 'Tap a labelmate to send Hype' : 'All Hypes sent. Back in ' + lbHypeLeft()); }
@@ -8031,7 +8093,7 @@ $('sheet').addEventListener('scroll', moreBelow, { passive: true });
 const MAIN_SHEETS = ['vault', 'career', 'crew', 'upgrades', 'goals', 'daily', 'pass', 'events', 'charts', 'settings', 'feedback', 'testaccess'];
 window.addEventListener('keydown', e => { if (e.key === 'Tab') document.documentElement.classList.add('kbd'); });
 window.addEventListener('pointerdown', () => document.documentElement.classList.remove('kbd'));
-const FLOAT_SHEETS = ['hype', 'away', 'crate', 'backer', 'ad', 'evboard', 'evpass', 'sprint'];   // small centered cards: one ad button, closes after the ad
+const FLOAT_SHEETS = ['hype', 'away', 'crate', 'backer', 'ad', 'evboard', 'evpass', 'sprint', 'evdiff'];   // small centered cards: one ad button, closes after the ad
 const DARK_SHEETS = ['albumpop', 'shop', 'style', 'studio', 'profile', 'inv'];   // shop and style keep their dark backgrounds
 // ---------- Build 238: things opened from inside the Shop float over it as a card; the Shop stays underneath, in place ----------
 // Build 251: section notes live behind an "i" on the section bar
@@ -8374,6 +8436,7 @@ $('scrim').addEventListener('click', e => {
   if (bo && !bo.disabled) { const id = bo.dataset.buy, o = OFFERS[id]; if (!o) return;
     if (o.money) { payFrom = sheetKey && !sheetKey.startsWith('pay:') ? sheetKey : 'shop'; return openTab('pay:' + id); }
     if (id === 'hypeRefill' && hypeLeftToFill() <= 60000) { sfx('denied'); toast('Your Hype is already full'); return; }
+    if (o.boost && bLeft(o.boost) + o.dur * 1000 > hypeCap() * 1000) { sfx('denied'); toast(`Boosts stack up to ${hypeCap() / 3600}h, like Hype`); return; }   // Build 425
     const art = { boost2: ART.boost(2), boost5: ART.boost(5), skip15: ART.clock(0), skip1: ART.clock(4), monitors: ART.monitors(), nightOwl: ART.moon(), hypeRefill: ART.bolt(), fanFrenzy: ART.frenzy() }[id] || '';
     const pill = { skip15: '+15m', skip1: '+1h', boost2: '20m', boost5: '5m', fanFrenzy: '30m' }[id];
     return askBuy(pill ? o.name.split(' · ')[0] : o.name, o.skip ? `Instant ${fmt(skipValue(o.skip))} cash` : o.boost ? (bLeft(o.boost === 2 ? 5 : 2) > 0 ? `Stacks to x10 with your x${o.boost === 2 ? 5 : 2}` : bLeft(o.boost) > 0 ? `Adds ${hms(o.dur * 1000)} more` : o.sub) : o.sub, o.gems, pill ? `<span class="buy-pw">${art}<span class="buy-pill">${pill}</span></span>` : art, () => { if (S.gems < o.gems || (o.once && S.perks[id])) return; S.gems -= o.gems; grant(id); }, 'shop', (id === 'fanFrenzy' ? 'art-frenzy' : o.skip ? 'art-clock' : '') + ' nowhat'); }
@@ -9094,7 +9157,7 @@ function tapFan(el, walk) {
   let text;
   if (el.dataset.gem) { const fg = FAN_GEMS * (ev() === 'gems' ? 2 : 1); S.gems += fg; fanGemsToday().gems += FAN_GEMS; text = '+' + fg + ' gems'; }
   else { const v = Math.max(50, skipValue(FAN_CASH_SECS) * upgFx().fanVal); earn(v); text = '+' + fmt(v); }
-  S.stats.fans = (S.stats.fans || 0) + 1;
+  S.stats.fans = (S.stats.fans || 0) + 1; S.stats.fanTaps = (S.stats.fanTaps || 0) + 1;   // Build 426: Frenzy fans only (Backer visits also count in fans)
   sfx('reward'); track('fan-tap');
   const f = document.createElement('span'); f.className = 'floater'; f.textContent = text;
   if (el.dataset.gem) f.style.color = 'var(--gem)';
@@ -10228,11 +10291,12 @@ function openTab(tab) {
         <span class="gbody">${sparks(n > 3 ? 3 : 2, n * 7)}<span class="art">${ART.gems(n)}</span><span class="amount"><b><span>${amount}</span></b></span></span>
         <span class="price">${o.money}</span></button>`; };
     const boostCard = (id, art, amount, label, ribbon) => { const o = OFFERS[id];   // Build 243: framed like the skip packs, Eatventure style
-      return `<button class="card gemcard boostcard" data-buy="${id}" aria-label="${label}, ${amount}, ${o.gems} gems">
+      const on = bLeft(o.boost) > 0;
+      return `<button class="card gemcard boostcard ${on ? 'on' : ''}" data-buy="${id}" aria-label="${label}, ${amount}, ${o.gems} gems">
         ${ribbon ? `<span class="rib small${ribbon.length > 10 ? ' long' : ''}">${ribbon}</span>` : ''}
         <span class="wall arrows"></span>
         <span class="gbody">${sparks(3, id.length * 7)}<span class="art">${art}</span><span class="amount"><b><span>${amount}</span></b></span></span>
-        <span class="price"><i class="g"></i>${o.gems}</span></button>`; };
+        ${on ? '<span class="price on">Active</span>' : `<span class="price"><i class="g"></i>${o.gems}</span>`}</button>`; };
     const skipCard = (id, n, amount, ribbon, sp, kind = 'skips') => { const o = OFFERS[id];
       return `<button class="card gemcard ${kind === 'skips' ? 'skipcard' : 'skipcard frcard'}" data-buy="${id}" aria-label="${amount}, ${o.money}">
         ${ribbon ? `<span class="rib small${ribbon.length > 10 ? ' long' : ''}">${ribbon}</span>` : ''}
@@ -10271,7 +10335,7 @@ function openTab(tab) {
         const cards = live.map(({ h, ends: t }) => ['m', 's'].map(tier => holCard(h, tier, t)).join('')).join('');
         return `<div class="banner seasonal">Holiday Box Offers</div>${g}${cards ? `<div class="boxoffs">${cards}</div>` : ''}`; })()}
       <!-- Build 248: Limited-time deals retired; Box Offers lead the shop -->
-      ${(() => { const list = BOX_OFFERS.filter(b => (!b.ev || boxBuyable('event')) && (!b.pet || (typeof petsOn === 'function' && petsOn())) && boxOffLeft(b) > 0); if (!list.length) return '';   // a sold-out offer leaves the shop until it resets
+      ${(() => { const list = BOX_OFFERS.filter(b => (!b.ev || boxBuyable('event')) && (!b.pet || (typeof petsOn === 'function' && petsOn())) && boxOffLeft(b) > 0).sort((a, b) => (b.ev ? 1 : 0) - (a.ev ? 1 : 0));   // Build 425: event offers first if (!list.length) return '';   // a sold-out offer leaves the shop until it resets
         const ends = t => { const left = Math.max(0, t - Date.now()), dd = Math.floor(left / 864e5), hh = Math.floor(left % 864e5 / 36e5), mm = Math.floor(left % 36e5 / 6e4);
           return dd ? `${dd}d ${hh}h` : `${hh}h ${mm}m`; };
         const card = b => { const left = boxOffLeft(b), w = boxOffWin(b), [main, mn] = b.boxes[0], extra = b.boxes[1] || (mn >= 30 ? b.boxes[0] : null);   // a big single-box offer shows a stack
@@ -10823,7 +10887,7 @@ async function bpBuild(it) {
   if (bpBusy || !bpHas(it.id) || !bpReady(it)) return; bpBusy = true;
   try {
     if (SRV_BOX) { const r = await lbCall('sbox_build', { item: it.id }); if (!r.ok) { sfx('denied'); toast(lbNet(r) ? BOX_OFFLINE : lbErr(r)); return; } }
-    S.owned[it.id] = true; const b = Object.assign({}, S.bp); delete b[it.id]; S.bp = b; styleModal = null; S.equip[it.slot] = it.id; applyLook();
+    S.owned[it.id] = true; S.stats.bpBuilt = (S.stats.bpBuilt || 0) + 1; const b = Object.assign({}, S.bp); delete b[it.id]; S.bp = b; styleModal = null; S.equip[it.slot] = it.id; applyLook();
     sfx('bling'); toast(`${it.name} built! +${Math.round(it.bonus * 100)}% income`); track('build/' + it.id); save(); render(); openTab('style');
   } finally { bpBusy = false; } }
 // blueprints follow the account: anything the server holds as a blueprint that this save doesn't have yet
@@ -12823,7 +12887,7 @@ function petInvest(k, food) { const p = petS(), q = petParse(k); if (!q || !petL
     else { p.lvFed[k] = (p.lvFed[k] || 0) + food; food = 0; } }
   return food; }
 function petMergeGo() { const p = petS(), all = petItems(), t = all.find(x => x.id === petMS.t); if (!t || petMS.picks.length !== pmNeed(t)) return;
-  const nx = PET_RAR[PET_RAR.indexOf(t.r) + 1];
+  const nx = PET_RAR[PET_RAR.indexOf(t.r) + 1]; S.stats.merges = (S.stats.merges || 0) + 1;
   if (t.egg) { p.eggs[t.r] -= pmNeed(t) + 1; petEqClean(); if (!(p.eggs[t.r] > 0) && p.fed[t.r]) { p.food += p.fed[t.r]; p.fed[t.r] = 0; }   // food in a merged-away egg comes back
     p.eggs[nx] = (p.eggs[nx] || 0) + 1; toast(`New ${RARITY[nx][0]} Egg!`); }
   else { const slot = [0, 1].find(i => { const e = petEq(i); return e && e.k === t.pet.k; }), k2 = petKey(t.pet.sp, nx);
@@ -12889,7 +12953,7 @@ function petModalHtml() {
   styleModal = null; return '';
 }
 function petHatch(r) { const p = petS(), c = PET_HATCH[r]; if (!(p.eggs[r] > 0) || (p.fed[r] || 0) < c) { sfx('denied'); return; }
-  p.fed[r] = 0; p.eggs[r]--; const pool = petPool(r).length ? petPool(r) : PET_IDS, sp = pool[Math.floor(Math.random() * pool.length)], k = petKey(sp, r); p.have[k] = (p.have[k] || 0) + 1;
+  p.fed[r] = 0; p.eggs[r]--; S.stats.hatches = (S.stats.hatches || 0) + 1; const pool = petPool(r).length ? petPool(r) : PET_IDS, sp = pool[Math.floor(Math.random() * pool.length)], k = petKey(sp, r); p.have[k] = (p.have[k] || 0) + 1;
   const es = [0, 1].find(i => p.eq[i] === 'egg:' + r);
   if (es != null && petOpen(es)) p.eq[es] = k;   // an equipped egg hatches straight into its slot
   else [0, 1].forEach(i => { if (petOpen(i) && !petEq(i) && !petEggEq(i) && !p.eq.includes(k)) p.eq[i] = k; });   // otherwise an empty open slot takes the new pet
@@ -12902,7 +12966,7 @@ const pfStep = r => Math.ceil(PET_HATCH[r] / (50 + 25 * PET_RAR.indexOf(r)));
 function petFeed(r) { const p = petS(), c = PET_HATCH[r], fed = p.fed[r] || 0; if (!(p.eggs[r] > 0) || fed >= c) return false;
   const want = Math.min(pfStep(r), c - fed), g = Math.min(want, Math.floor(p.food));
   if (g <= 0) { petFeedStop(); sfx('denied'); toast('Not enough Pet Food. Get more from the Pet Box'); return false; }
-  p.food -= g; p.fed[r] = fed + g; sfx('tap'); const now = p.fed[r];
+  p.food -= g; p.fed[r] = fed + g; S.stats.foodSpent = (S.stats.foodSpent || 0) + g; sfx('tap'); const now = p.fed[r];
   if (now >= c) { petFeedStop(); save(); render(); openTab('style'); return false; }
   const bar = $('pfBar'), hv = $('pfHave');
   if (bar) { bar.firstElementChild.style.width = (now / c * 100) + '%'; bar.lastElementChild.textContent = now.toLocaleString('en-US') + '/' + c.toLocaleString('en-US'); bar.classList.remove('bump'); void bar.offsetWidth; bar.classList.add('bump'); }
@@ -12912,7 +12976,7 @@ function petLvFeed(k) { const p = petS(), q = petParse(k); if (!q || !(p.have[k]
   const c = petLvCost(q.r, L), fed = p.lvFed[k] || 0; if (fed >= c) return false;
   const g = Math.min(Math.max(1, Math.ceil(c / 20)), c - fed, Math.floor(p.food));
   if (g <= 0) { petFeedStop(); sfx('denied'); toast('Not enough Pet Food. Get more from the Pet Box'); return false; }
-  p.food -= g; p.lvFed[k] = fed + g; sfx('tap'); const now = p.lvFed[k];
+  p.food -= g; p.lvFed[k] = fed + g; S.stats.foodSpent = (S.stats.foodSpent || 0) + g; sfx('tap'); const now = p.lvFed[k];
   if (now >= c) { petFeedStop(); save(); render(); openTab('style'); return false; }
   const bar = $('pfBar'), hv = $('pfHave');
   if (bar) { bar.firstElementChild.style.width = (now / c * 100) + '%'; bar.lastElementChild.textContent = now.toLocaleString('en-US') + '/' + c.toLocaleString('en-US'); bar.classList.remove('bump'); void bar.offsetWidth; bar.classList.add('bump'); }
@@ -13025,7 +13089,7 @@ const evHead = (k) => { const B = BOXES[k]; return `<div class="evh"><h2>${B.nam
 const evCell = (rc, art, name, p, tag) => `<div class="evc"><div class="evc-card" style="--rc:${rc}"><span class="evc-art">${art}${tag ? `<i>${tag}</i>` : ''}</span><b>${name}</b></div>${p != null ? `<em>${p}%</em>` : ''}</div>`;
 function evCells(k) {
   if (k === 'pet') return BOXES.pet.odds.map(([r, p]) => evCell(RARITY[r][1], petEgg(r, 46), RARITY[r][0], p)).join('');
-  let out = boxOdds(k).map(([r, p]) => evCell(RARITY[r][1], EVQ(RARITY[r][1]), RARITY[r][0], p)).join('');
+  let out = boxOdds(k).map(([r, p]) => (r === 'ultimate' || r === 'mythic') ? evCell(RARITY[r][1], EVQ(RARITY[r][1]), `<small>Blueprint</small>${RARITY[r][0]}`, p).replace('class="evc-card"', 'class="evc-card bp"') : evCell(RARITY[r][1], EVQ(RARITY[r][1]), RARITY[r][0], p)).join('');   // Build 425: Ultimates and Mythics always come as blueprints
   const L = PET_BOXLOOT[k];
   if (L) out += L.eggs.map(([r, p]) => evCell(RARITY[r][1], petEgg(r, 46), RARITY[r][0], p)).join('') + (L.food ? evCell('#CBCBCB', petFoodImg(46), 'Pet Food', L.food[0], `x${L.food[1]}-${L.food[2]}`) : '');
   return out;
@@ -13033,7 +13097,7 @@ function evCells(k) {
 const evBoxName = () => { const D = EV_DEFS[boxTheme('event')]; return D ? D.name.replace(/ Event$/, '') : ''; };   // Build 355: the event whose Ultimates this box gives
 function evOddsSheet() {
   const k = sboxKind, P = boxPity(k), st = sboxState();
-  return `${evHead(k)}<div class="evbody"><p class="evlab">Chances per item:</p><div class="evgrid">${evCells(k)}</div>
+  return `${evHead(k)}<div class="evbody"><p class="evlab">Chances per item:</p><div class="evgrid ${(evCells(k).match(/class="evc"/g) || []).length === 4 ? 'n4' : ''}">${evCells(k)}</div>
     ${k === 'pet' ? `<p class="evlab">Guaranteed per box:</p><div class="evgrid">${evCell('#CBCBCB', petFoodImg(46), 'Pet Food', null, 'x' + PETBOX_FOOD)}</div>` : ''}
     ${k === 'pet' ? `<p class="evnote">Legendary egg guaranteed within <b>${petPityLeft()}</b> box${petPityLeft() === 1 ? '' : 'es'}</p>` : ''}${P ? `<p class="evnote">${RARITY[P.rar][0]} guaranteed within <b>${pityLeft(k)}</b> box${pityLeft(k) === 1 ? '' : 'es'}</p>` : ''}
     ${k === 'event' ? `<p class="evnote">Ultimates: <b>${evBoxName()}</b> set only</p>` : ''}
