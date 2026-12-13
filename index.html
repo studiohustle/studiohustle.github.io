@@ -3768,6 +3768,61 @@ html .evc-card.bp { overflow: visible; }
 html .evc-card.bp::before { z-index: 2; }
 html .evc-card.bp b { border-radius: 0 0 9px 9px; }
 html .sheet.evhub .evdf-list > [data-evdiffgo] { min-height: 56px; font-size: 18px; }
+/* Build 427: blueprint cards keep the exact card size; corners clipped to the dashed outline */
+html .item.bp { overflow: hidden; clip-path: inset(0 round var(--card-r, 14px)); }
+html .item.bp::before { inset: 0; border-radius: inherit; }
+html .evc-card.bp { overflow: hidden; }
+html .evc-card.bp::before { inset: 0; }
+html .evc-card.bp { height: 90px; box-sizing: border-box; }
+html .evc-card.bp b { font-size: 11px; line-height: 1.05; padding: 2px 0 3px; }
+html .evc-card.bp b small { font-size: 8px; line-height: 1; }
+html .evc-card.bp b { font-size: 10px; padding: 1px 6px 7px; letter-spacing: 0; }
+/* Build 427: blueprint "i" and the mini list window */
+html .evc-card { position: relative; }
+html .evc-i { position: absolute; top: 4px; right: 4px; z-index: 4; width: 18px; height: 18px; border-radius: 50%; border: 1.6px solid #2A2733; background: #fff; color: #2A2733; font: 700 11px/1 var(--body, sans-serif); display: grid; place-items: center; padding: 0; cursor: pointer; }
+.bpk { position: fixed; inset: 0; z-index: 2000; background: rgba(20,18,42,.45); display: grid; place-items: center; padding: 16px; }
+.bpk[hidden] { display: none; }
+.bpk-card { background: #fff; border-radius: 20px; width: min(380px, 100%); padding: 14px 12px 16px; box-shadow: 0 10px 30px rgba(20,18,42,.35); }
+.bpk-h { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; margin-bottom: 12px; }
+.bpk-h b { font: 400 22px var(--display); color: #14122A; text-align: center; padding-left: 40px; }
+.bpk-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.bpk-row.n3 { grid-template-columns: repeat(3, 80px); justify-content: center; }
+.bpk-row .evc { display: grid; justify-items: center; gap: 3px; min-width: 0; }
+.bpk-row .evc-card { width: 100%; max-width: 80px; height: 90px; }
+.bpk-row em { font: 400 13px var(--display); font-style: normal; color: #8C86A6; }
+.bpk-row small { font: 700 10px var(--body, sans-serif); color: #4A4560; text-align: center; line-height: 1.15; }
+/* Build 427: every red X in the game matches the shop's X exactly */
+html .bp-x, html .bo-x, html .pmg-x, html .pet-mc .lb-x, html .pp-x { width: 47px !important; height: 38px !important; border: 0; border-radius: 8px !important; background: #EC6351 !important; box-shadow: inset 0 0 0 1.5px rgba(120,20,20,.25), 0 6px 0 #BC4C40 !important; display: grid; place-items: center; padding: 0; }
+html .bp-x svg, html .bo-x svg, html .pmg-x svg, html .pet-mc .lb-x svg, html .pp-x svg { width: 24px; height: 24px; }
+html .bp-x:active, html .bo-x:active, html .pmg-x:active, html .pet-mc .lb-x:active, html .pp-x:active { transform: translateY(4px); box-shadow: inset 0 0 0 1.5px rgba(120,20,20,.25), 0 2px 0 #BC4C40 !important; }
+/* mini blueprint list: cards only, centered, tap one for its full card */
+.bpk-row { justify-content: center; justify-items: center; }
+.bpk-row .evc { justify-items: center; text-align: center; }
+.bpk-row .evc-card { cursor: pointer; }
+.bpk-row em { text-align: center; width: 100%; }
+.bpk-card.bpi { width: min(300px, 100%); padding: 0 0 18px; overflow: hidden; border: 4px solid var(--rc); }
+.bpi-h { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; padding: 0 10px 0 0; }
+.bpi-tag { align-self: stretch; display: grid; place-items: center; padding: 0 12px; background: var(--rc); color: #fff; font: 400 13px var(--display); border-radius: 0 0 14px 0; }
+.bpi-h b { display: block; font: 400 19px var(--display); color: #14122A; line-height: 1.1; padding-top: 10px; }
+.bpi-h em { font-style: normal; font: 700 14px var(--body, sans-serif); color: var(--rc); }
+.bpi-art { display: grid; place-items: center; padding: 14px 0 6px; background: #F4F3F8; margin: 10px 0 0; }
+.bpi-fx { margin: 12px 0 4px; text-align: center; font: 400 19px var(--display); color: #14122A; }
+.bpi-note { margin: 0 18px; text-align: center; font: 600 13px var(--body, sans-serif); color: #6B6585; }
+/* Build 427: blueprint item card, simple: name, rarity, art, profit (Eatventure layout) */
+html .bpk-card.bpi { position: relative; width: min(290px, 100%); padding: 18px 16px 20px; border: 5px solid var(--rc); border-radius: 22px; text-align: center; overflow: visible; }
+html .bpk-card.bpi .bp-x { position: absolute; top: 12px; right: 12px; }
+html .bpi-n { display: block; padding: 0 56px; font: 400 22px/1.1 var(--display); color: #14122A; }
+html .bpi-r { display: block; margin-top: 4px; font: 400 20px var(--display); font-style: normal; color: var(--rc); }
+html .bpi-art { display: grid; place-items: center; padding: 8px 0 4px; background: none; margin: 0; }
+html .bpi-fx { margin: 6px 0 0; font: 400 22px var(--display); color: #4A4560; }
+html .bpi-art { padding-top: 12px; overflow: hidden; }
+/* Build 427: blueprint item card reuses the in-game item card (level 1 corner); no buttons, so it ends after the profit line */
+html #bpItemPop .bpi-mc { width: min(300px, calc(100% - 32px)); padding-bottom: 22px; }
+html #bpItemPop .bpi-mc .plv-st { margin-bottom: 0; }
+html #bpItemPop .lb-mc.bpi-mc { width: 300px; max-width: calc(100% - 32px); }
+html #bpItemPop .bpi-mc .plv-st::after, html #bpItemPop .bpi-mc .plv-st::before { display: none; }
+html #bpItemPop .bpi-mc .plv-st { border: 0; padding-bottom: 0; }
+html #bpItemPop .lb-mc.bpi-mc { width: 272px; }
 </style>
 </head>
 <body>
@@ -5164,7 +5219,7 @@ const VAULT = [
   { id: 'remote', name: 'Remote', icon: 'remote', costs: [0, 10, 20, 40, 60, 90, 140, 200, 270, 380, 500, 670, 860, 1100, 1400, 1750, 2100, 2550, 3100, 3700], what: 'Hype multiplies your income by more',   // Build 335: 20 levels (Hype x6), curve D
     fx: L => 1 + 0.1 * Math.min(L, 20), show: v => 'x' + (Math.round(2 * v * 10) / 10) },   // shown as the full Hype boost (2x base x Remote)
   // Pickaxe: unlock 60, 14 levels, 10% +3% a level, 50% at Lv 14 (2,580 gems)
-  { id: 'gem', name: 'Gem Finder', icon: 'pick', costs: vcosts(60, 14), what: 'Chance the Backer offers 6 gems instead of cash',
+  { id: 'gem', name: 'Gem Finder', icon: 'pick', costs: vcosts(60, 14), what: 'Chance the Backer offers gems instead of cash',
     fx: L => !L ? 0 : L >= 14 ? 50 : 10 + 3 * (L - 1), show: v => v + '%' },
   // Hour Glass: unlock 90, 29 levels, max offline time x1.33 ... x10.66 (21,450 gems)
   { id: 'night', name: 'Night Shift', icon: 'moon', costs: vcosts(90, 29), what: 'Crew keep earning longer while you\u2019re away',
@@ -5193,16 +5248,26 @@ const VAULT = [
 ];
 const EV_NO_VAULT = [];   // Build 277: Tip Jar, Piggy Bank and Briefcase apply at full strength on event maps too, like every other Vault upgrade (Build 216-276 used base values there)
 const vLv = id => (S && S.inEv && EV_NO_VAULT.includes(id)) ? 0 : (((S && S.vault) || {})[id] || 0);   // Build 164: Remote starts at Lv 0 (Hype x2); its first level is a free tap in the Vault
+// Build 427: Gem Pouch (Eatventure-style): more gems in each Backer gem offer, 6 -> 16 over 10 levels, 7,500 gems in all
+VAULT.push({ id: 'pouch', name: 'Gem Pouch', icon: 'pouch', costs: [250, 300, 400, 500, 600, 750, 900, 1050, 1250, 1500], what: 'Each Backer gem offer has more gems',
+  fx: L => 6 + L, show: v => v + ' gems' });
+// Build 427: complementary items sit together: Tip Jar + Piggy Bank (bonus coins), Gem Finder + Gem Pouch (Backer gems)
+{ const ORD = ['tip', 'piggy', 'remote', 'gem', 'pouch', 'night', 'tv', 'cap', 'ot', 'case', 'seed']; VAULT.sort((a, b) => (ORD.indexOf(a.id) + 1 || 99) - (ORD.indexOf(b.id) + 1 || 99)); }
 const vaultFx = id => VAULT.find(v => v.id === id).fx(vLv(id));
 const vaultCost = v => v.costs[vLv(v.id)];   // undefined once maxed
 const vaultAffordable = () => VAULT.some(v => vaultCost(v) != null && S.gems >= vaultCost(v));
-const VAULT_IC = { cap: '', mon: '', jar: '', remote: '', tv: '', pig: '',
+const VAULT_IC = { pouch: '<path d="M8 7h8l-1.5 2.5c3 1.5 4.5 4 4.5 7 0 3-2.5 4.5-7 4.5s-7-1.5-7-4.5c0-3 1.5-5.5 4.5-7z"/><path d="M9 4.5c1 1 5 1 6 0"/>', cap: '', mon: '', jar: '', remote: '', tv: '', pig: '',
   pick: '<path d="M4 20l9-9"/><path d="M14.5 3.5c3 0 6 3 6 6-2-2-4-2.5-6-2.5S10.5 7.5 8.5 9.5c0-3 3-6 6-6z"/>',
   seed: '<rect x="3" y="7" width="18" height="11" rx="2"/><circle cx="12" cy="12.5" r="2.5"/><path d="M6 4h12"/>',
   moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
   clock: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2"/><path d="M9 2h6"/>',
   case: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M3 13h18"/>' };
 const VART = {
+  pouch: `<path d="M20 22 Q12 30 12 42 Q12 56 32 56 Q52 56 52 42 Q52 30 44 22 Z" fill="#6FB5E8" stroke="#1B1830" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M22 22 Q32 27 42 22" fill="none" stroke="#1B1830" stroke-width="3" stroke-linecap="round"/><path d="M26 23 L24 30 M38 23 L40 30" stroke="#8A5A2B" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M22 14 L27 9 L37 9 L42 14 L32 24 Z" fill="#FFC93D" stroke="#1B1830" stroke-width="2.6" stroke-linejoin="round"/><path d="M27 9 L32 24 L37 9 M22 14 L42 14" fill="none" stroke="#B8891A" stroke-width="1.4"/>
+    <path d="M45 30 L48 27 L54 27 L57 30 L51 37 Z" fill="#FFC93D" stroke="#1B1830" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M20 42 Q24 48 30 48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/>`,
   cap: `<rect x="8" y="18" width="42" height="28" rx="6" fill="#FFE48A" stroke="#1B1830" stroke-width="3"/><rect x="50" y="26" width="6" height="12" rx="2" fill="#1B1830"/>
     <rect x="12" y="22" width="24" height="20" rx="3" fill="#FF6FAE"/><path d="M31 21 L22 33 H29 L26 43 L37 29 H30 L33 21Z" fill="#fff" stroke="#1B1830" stroke-width="2.4" stroke-linejoin="round"/>`,
   mon: `<rect x="7" y="12" width="22" height="40" rx="5" fill="#2C2F48" stroke="#1B1830" stroke-width="3"/><rect x="35" y="12" width="22" height="40" rx="5" fill="#2C2F48" stroke="#1B1830" stroke-width="3"/>
@@ -5232,7 +5297,7 @@ const VART = {
     <rect x="27" y="28" width="10" height="8" rx="2" fill="#FFD93D" stroke="#1B1830" stroke-width="2.4"/>` };
 const vArt = (k, sz = 64) => `<svg width="${sz}" height="${sz}" viewBox="0 0 64 64" aria-hidden="true">${VART[k]}</svg>`;
 // what each upgrade changes, as one short label for the detail popup
-const VLABEL = { cap: 'Hype stacks up to', tip: 'Second coin chance', remote: 'Hype boost', tv: 'Hype per ad', piggy: 'Bonus coin value', gem: 'Gem offer chance', seed: 'First station starts at', night: 'Max offline time', ot: 'Offline earnings', case: 'Backer cash' };
+const VLABEL = { pouch: 'Gems per Backer gem offer', cap: 'Hype stacks up to', tip: 'Second coin chance', remote: 'Hype boost', tv: 'Hype per ad', piggy: 'Bonus coin value', gem: 'Gem offer chance', seed: 'First station starts at', night: 'Max offline time', ot: 'Offline earnings', case: 'Backer cash' };
 let vaultSel = null;
 const vIc = (k, c = '#F4F1EA', sz = 22) => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${VAULT_IC[k]}</svg>`;
 function buyVault(id) {
@@ -5389,7 +5454,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 426, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 427, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -8436,6 +8501,7 @@ $('scrim').addEventListener('click', e => {
   if (bo && !bo.disabled) { const id = bo.dataset.buy, o = OFFERS[id]; if (!o) return;
     if (o.money) { payFrom = sheetKey && !sheetKey.startsWith('pay:') ? sheetKey : 'shop'; return openTab('pay:' + id); }
     if (id === 'hypeRefill' && hypeLeftToFill() <= 60000) { sfx('denied'); toast('Your Hype is already full'); return; }
+    if (id === 'fanFrenzy' && Math.max(0, (S.frenzyUntil || 0) - Date.now()) + 30 * 60000 > hypeCap() * 1000) { sfx('denied'); toast(`Fan Frenzy stacks up to ${hypeCap() / 3600}h, like Hype`); return; }
     if (o.boost && bLeft(o.boost) + o.dur * 1000 > hypeCap() * 1000) { sfx('denied'); toast(`Boosts stack up to ${hypeCap() / 3600}h, like Hype`); return; }   // Build 425
     const art = { boost2: ART.boost(2), boost5: ART.boost(5), skip15: ART.clock(0), skip1: ART.clock(4), monitors: ART.monitors(), nightOwl: ART.moon(), hypeRefill: ART.bolt(), fanFrenzy: ART.frenzy() }[id] || '';
     const pill = { skip15: '+15m', skip1: '+1h', boost2: '20m', boost5: '5m', fanFrenzy: '30m' }[id];
@@ -9197,7 +9263,7 @@ function spawnBacker() {
 function backerLeave() { const el = backerEl; backerEl = null; backerOffer = null; if (!el) return; el.classList.add('leave'); setTimeout(() => el.remove(), 400); }
 function openBacker() {
   if (!backerEl) return;
-  if (!backerOffer) { const uo = backerEl._uo || 0; backerOffer = backerEl._gem ? { gems: Math.round(BACKER_GEMS * (ev() === 'gems' ? 2 : 1) * (1 + uo)), uo } : { cash: Math.max(50, Math.round(skipValue(BACKER_CASH_SECS) * upgFx().fanVal * vaultFx('case') * (1 + uo))), uo }; }   // the amount is fixed when you look at it
+  if (!backerOffer) { const uo = backerEl._uo || 0; backerOffer = backerEl._gem ? { gems: Math.round(vaultFx('pouch') * (ev() === 'gems' ? 2 : 1) * (1 + uo)), uo } : { cash: Math.max(50, Math.round(skipValue(BACKER_CASH_SECS) * upgFx().fanVal * vaultFx('case') * (1 + uo))), uo }; }   // the amount is fixed when you look at it
   if (!backerEl._met) { backerEl._met = true; S.stats.fans = (S.stats.fans || 0) + 1; S.stats.backer = (S.stats.backer || 0) + 1; }
   openTab('backer');
 }
@@ -10291,7 +10357,7 @@ function openTab(tab) {
         <span class="gbody">${sparks(n > 3 ? 3 : 2, n * 7)}<span class="art">${ART.gems(n)}</span><span class="amount"><b><span>${amount}</span></b></span></span>
         <span class="price">${o.money}</span></button>`; };
     const boostCard = (id, art, amount, label, ribbon) => { const o = OFFERS[id];   // Build 243: framed like the skip packs, Eatventure style
-      const on = bLeft(o.boost) > 0;
+      const on = o.boost ? bLeft(o.boost) > 0 : (id === 'fanFrenzy' && frenzyOn());
       return `<button class="card gemcard boostcard ${on ? 'on' : ''}" data-buy="${id}" aria-label="${label}, ${amount}, ${o.gems} gems">
         ${ribbon ? `<span class="rib small${ribbon.length > 10 ? ' long' : ''}">${ribbon}</span>` : ''}
         <span class="wall arrows"></span>
@@ -11295,6 +11361,8 @@ const proTitles = (id, p, me) => { if (!id && !me) return '';
 // Build 420: tap a Studio Sprint name for the same player card as the Charts
 document.addEventListener('click', e => { const t = e.target.closest('[data-sprp]'); if (!t || !SPB.rows) return; const r = SPB.rows[+t.dataset.sprp]; if (!r) return;
   Charts.view = r.mine ? 'me' : Object.assign({}, r, { profile: cleanProfile(r.profile) }); chartPop(); });
+const kfmt = n => n >= 1e6 ? (Math.floor(n / 1e5) / 10).toString().replace(/\.0$/, '') + 'M' : n >= 1000 ? (Math.floor(n / 100) / 10).toString().replace(/\.0$/, '') + 'K' : String(n);
+new MutationObserver(() => { document.querySelectorAll('#sheet .bof-it i, #sheet .gemcard:not(.boostcard) .amount b > span, #sheet .spec-items i').forEach(el => { const t = el.textContent.trim(); if (/^\d{1,3}(,\d{3})+$|^\d{4,}$/.test(t)) el.textContent = kfmt(+t.replace(/,/g, '')); }); }).observe(document.getElementById('sheet') || document.body, { childList: true, subtree: true });
 function chartPop() { const me = Charts.view === 'me', r = Charts.view; if (!r) return;
   const al = me ? S.albums || 0 : r.albums, t = titleOf(al, me ? S.maxLoc : (r.profile && r.profile.loc) || 0);
   profPop(me ? cleanName(S.name) : r.name, `${fmtN(al)} album${al === 1 ? '' : 's'} \u00b7 <span style="color:${t[3]}">${t[2]}</span>`, me ? null : r.profile, me, chartPopFoot());
@@ -13087,9 +13155,24 @@ const EVQ = c => `<svg width="34" height="40" viewBox="0 0 34 40" aria-hidden="t
 const evX = () => `<button class="evx" data-close aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M4 3h5.2L20 21h-5.2zM14.8 3H20L9.2 21H4z"/></svg></button>`;
 const evHead = (k) => { const B = BOXES[k]; return `<div class="evh"><h2>${B.name.replace(' Style', '')}</h2><small>${B.rolls} Items</small>${evX()}</div>`; };
 const evCell = (rc, art, name, p, tag) => `<div class="evc"><div class="evc-card" style="--rc:${rc}"><span class="evc-art">${art}${tag ? `<i>${tag}</i>` : ''}</span><b>${name}</b></div>${p != null ? `<em>${p}%</em>` : ''}</div>`;
+// Build 427: an item's own card from the blueprint list (same card art and stats as the Style tab, view only)
+function bpItemCard(it) { let el = $('bpItemPop'); if (!el) { el = document.createElement('div'); el.id = 'bpItemPop'; document.body.appendChild(el); el.addEventListener('click', e => { if (e.target === el || e.target.closest('[data-bpix]')) { el.hidden = true; $('bpListPop').hidden = false; } }); }
+  const [rn, rc] = RARITY[it.rar]; el.className = 'bpk'; el.hidden = false;
+  el.innerHTML = `<div class="lb-mc bp-mc pet-mc itc-mc bpi-mc" role="dialog" aria-label="${esc(it.name)}" style="--rc:${rc}"><div class="lb-mc-h"><b>${esc(it.name)}</b><small>${rn}</small><button class="lb-x gx" data-bpix aria-label="Close">${GAME_X}</button></div>
+    <div class="pet-hero itc-hero">${itemArt(it, 120)}</div><span class="plv-b">1</span><p class="plv-st">+${Math.round(itBonus(it, 1) * 100).toLocaleString('en-US')}% All Profit</p></div>`; }
+function bpListPop(r, p, k) {
+  const list = ITEMS.filter(i => i.rar === r && (r !== 'ultimate' || k !== 'event' || i.ev === boxTheme('event')));
+  if (!list.length) return; const each = +(p / list.length).toFixed(4), rc = RARITY[r][1];
+  let el = $('bpListPop'); if (!el) { el = document.createElement('div'); el.id = 'bpListPop'; document.body.appendChild(el); el.addEventListener('click', e => { if (e.target === el || e.target.closest('[data-bppx]')) el.hidden = true; }); }
+  el.className = 'bpk'; el.hidden = false;
+  el.innerHTML = `<div class="bpk-card" role="dialog" aria-label="${RARITY[r][0]} Blueprint"><div class="bpk-h"><b>${RARITY[r][0]} Blueprint</b><button class="bp-x" data-bppx aria-label="Close">${XSVG}</button></div>
+    <div class="bpk-row n${list.length}">${list.map(it => `<div class="evc"><div class="evc-card" style="--rc:${rc}" data-bpitem="${it.id}" role="button" tabindex="0" aria-label="${esc(it.name)}"><span class="evc-art">${itemArt(it, 54)}</span><b>${RARITY[r][0]}</b></div><em>${each}%</em></div>`).join('')}</div></div>`; }
+document.addEventListener('click', e => { const t = e.target.closest('[data-bpitem]'); if (!t) return; e.stopPropagation(); const it = itemById(t.dataset.bpitem); if (!it) return;
+  sfx('tap'); $('bpListPop').hidden = true; bpItemCard(it); }, true);
+document.addEventListener('click', e => { const b = e.target.closest('[data-bppeek]'); if (!b) return; e.stopPropagation(); const [r, p, k] = b.dataset.bppeek.split('|'); bpListPop(r, +p, k); }, true);
 function evCells(k) {
   if (k === 'pet') return BOXES.pet.odds.map(([r, p]) => evCell(RARITY[r][1], petEgg(r, 46), RARITY[r][0], p)).join('');
-  let out = boxOdds(k).map(([r, p]) => (r === 'ultimate' || r === 'mythic') ? evCell(RARITY[r][1], EVQ(RARITY[r][1]), `<small>Blueprint</small>${RARITY[r][0]}`, p).replace('class="evc-card"', 'class="evc-card bp"') : evCell(RARITY[r][1], EVQ(RARITY[r][1]), RARITY[r][0], p)).join('');   // Build 425: Ultimates and Mythics always come as blueprints
+  let out = boxOdds(k).map(([r, p]) => (r === 'ultimate' || r === 'mythic') ? evCell(RARITY[r][1], EVQ(RARITY[r][1]), `<small>Blueprint</small>${RARITY[r][0]}`, p).replace('class="evc-card"', 'class="evc-card bp"').replace('<span class="evc-art">', `<button class="evc-i" data-bppeek="${r}|${p}|${k}" aria-label="Which ${RARITY[r][0]}s">i</button><span class="evc-art">`) : evCell(RARITY[r][1], EVQ(RARITY[r][1]), RARITY[r][0], p)).join('');   // Build 425: Ultimates and Mythics always come as blueprints
   const L = PET_BOXLOOT[k];
   if (L) out += L.eggs.map(([r, p]) => evCell(RARITY[r][1], petEgg(r, 46), RARITY[r][0], p)).join('') + (L.food ? evCell('#CBCBCB', petFoodImg(46), 'Pet Food', L.food[0], `x${L.food[1]}-${L.food[2]}`) : '');
   return out;
