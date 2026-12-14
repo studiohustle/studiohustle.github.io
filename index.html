@@ -3863,6 +3863,8 @@ html .evc-card { height: 90px; box-sizing: border-box; } html .evc-card:not(.bp)
 /* Skip: still there, but quiet */
 html .tut.maya #tutSkip { height: 24px; color: #C9C5DA; font: 600 11px var(--body); letter-spacing: 0; text-transform: none; }
 .sbtn > .nt-tag { top: auto; bottom: -7px; }
+/* Build 430: gold tutorial outline (purple vanished on purple buttons) */
+html .tut-ptr { background: rgba(255,201,74,.12); box-shadow: 0 0 0 3px #FFC94A, 0 0 0 5px rgba(120,80,0,.25), 0 0 20px 8px rgba(255,201,74,.55); }
 </style>
 </head>
 <body>
@@ -5399,6 +5401,7 @@ const ITEMS = (() => { const list = [
   { id: 'spring', rar: 'vip', slot: 'top', name: 'Spring Jacket', gift: true, bonus: 0, perk: 'VIP · April', look: { style: 'spring', puffy: true, body: '#6CC3EE', sleeve: '#FFFFFF', trim: '#FFFFFF' } },
   { id: 'luckyjkt', rar: 'vip', slot: 'top', name: 'Lucky Jacket', gift: true, bonus: 0, perk: 'VIP · March', look: { style: 'lucky', puffy: true, body: '#2FA35A', sleeve: '#FFFFFF', trim: '#FFFFFF' } },
   { id: 'valentine', rar: 'vip', slot: 'top', name: 'Valentine Jacket', gift: true, bonus: 0, perk: 'VIP · February', look: { style: 'valentine', puffy: true, body: '#E2416A', sleeve: '#FFD9E4', trim: '#FFFFFF' } },
+  { id: 'goat2026', rar: 'goat', slot: 'top', name: 'GOAT Jacket', gift: true, bonus: 0, perk: 'GOAT · 2026', look: { style: 'goat', puffy: true, body: '#5A3A24', sleeve: '#F3E9D2', trim: '#F3E9D2', badge: '#FFC93D', stripe: '#C8A46A', yr: '26' } },
   { id: 'newyear', rar: 'vip', slot: 'top', name: 'New Year Jacket', gift: true, bonus: 0, perk: 'VIP · January', look: { style: 'newyear', puffy: true, body: '#1D2552', sleeve: '#E6EAF4', trim: '#F2C94C' } },
   { id: 'santacoat', rar: 'vip', slot: 'top', name: 'Santa Coat', gift: true, bonus: 0, perk: 'VIP · December', look: { style: 'santa', puffy: true, thick: 3, body: '#D62B2B', trim: '#FFFFFF', zip: '#FFFFFF' } },
   { id: 'backstage', rar: 'legendary', slot: 'top', name: 'Backstage Jacket', album: 35, bonus: 0.25, look: { style: 'varsity', body: '#1C1A2E', sleeve: '#FFD93D', trim: '#FFD93D' } },
@@ -5494,7 +5497,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 429, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 430, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -5556,7 +5559,7 @@ function ntApply() {
 document.addEventListener('click', e => { if (!S || !S.ntNew) return; for (const k in NT_EL) if (S.ntNew[k] && e.target.closest(NT_EL[k])) { delete S.ntNew[k]; save(); ntApply(); } }, true);
 function ntSpot(el) {
   let s = $('ntSpot'); if (!s) { s = document.createElement('div'); s.id = 'ntSpot'; s.hidden = true; s.setAttribute('aria-hidden', 'true'); $('app').appendChild(s); }
-  const on = !!el && S.ntut === 1 && tutActive() && $('scrim').hidden && !storyBusy && el.getBoundingClientRect().width > 0;
+  const on = !!el && S.ntut === 1 && (tutActive() || !!(tipNow && tipNow.nt)) && $('scrim').hidden && !storyBusy && el.getBoundingClientRect().width > 0;
   s.hidden = !on; $('app').classList.toggle('nt-dim', on); if (!on) return;
   const a = $('app').getBoundingClientRect(), r = el.getBoundingClientRect(), p = 7;
   Object.assign(s.style, { left: r.left - a.left - p + 'px', top: r.top - a.top - p + 'px', width: r.width + 2 * p + 'px', height: r.height + 2 * p + 'px',
@@ -5565,7 +5568,19 @@ function ntSpot(el) {
 // after the core steps: one short pointer when a feature first matters, never two at once, with a pause between them.
 // move1 / album1 keep their old ids so players who already saw them don't see them again.
 const TIPS = [
-  { id: 'ntAll', text: () => say('celebrating', 'You made it! Events, the Charts, the Vault and more are open now. Explore at your own pace.'), show: () => S.ntut === 1 && ntStage() >= 3, noTarget: true, info: 'Continue' },
+  { id: 'ntAll', nt: true, text: () => say('celebrating', "You made it to the next map! New things are open now. Let's take a quick look."), show: () => S.ntut === 1 && ntStage() >= 3, noTarget: true, info: 'Show me' },
+  ...[['crate', 'celebrating', 'New! Free Gifts. A crate fills up every few hours. Tap it to open your first one!', () => $('crateBtn'), ['crate']],
+      ['hype', 'celebrating', 'New! Hype doubles your income for a while. Tap it to turn it on!', () => $('hypeBtn').querySelector('.orb') || $('hypeBtn'), ['hype']],
+      ['shop', 'explaining', 'New! The Shop has boosts, Time Skips and boxes for gems. Take a look!', () => $('shopBtn'), []],
+      ['style', 'celebrating', 'New! Style. Outfits boost your profit, so dress up!', () => tabTile('style'), []],
+      ['vault', 'celebrating', 'New! The Vault has upgrades that never reset. The Remote makes Hype stronger.', () => tabTile('vault'), ['vault']],
+      ['pass', 'celebrating', 'New! The Backstage Pass gives free rewards as you play. Check it out!', () => $('passBtn'), []],
+      ['charts', 'explaining', 'New! The Charts show how you rank against other artists.', () => $('chartsBtn'), ['charts']],
+      ['events', 'explaining', 'New! Events run all the time with their own rewards. Take a look!', () => $('eventsBtn'), []],
+      ['labels', 'explaining', 'New! Labels are teams of artists. Join one to earn rewards together!', () => $('labelsBtn'), []],
+    ].map(([k, pose, line, target, also]) => ({ id: 'nt_' + k, nt: true, also, text: () => say(pose, line), target,
+      show: () => S.ntut === 1 && !!(S.ntNew || {})[k] && ntStage() >= +Object.keys(NT_KEYS).find(g => NT_KEYS[g].includes(k)) && (k !== 'shop' || !!$('shopBtn')),
+      done: () => !(S.ntNew || {})[k] })),
   { id: 'hype', text: () => say('explaining', 'Hype doubles your income for a while. Make it stronger with the Remote in the Vault.'), show: () => S.stats.lifetime > 2000 && !(S.hypeUntil > Date.now()), target: () => $('hypeBtn').querySelector('.orb'), done: () => S.hypeUntil > Date.now() || sheetKey === 'hype', info: 'Got it' },
   { id: 'remote', text: () => { const open = !$('scrim').hidden;
       if (open && sheetKey === 'vitem') return say('celebrating', 'Tap Free to unlock it!');
@@ -5598,7 +5613,7 @@ const TIP_GAP = 25000;   // a tip stays until you act on it, tap Got it, or skip
 let tutTapped = 0;   // taps on a station this session (the first step waits for one)
 const tutActive = () => S && S.tut != null && S.tut < TUT.length;
 let tipNow = null, tipEnd = 0, mayaShownAt = 0;
-function endTip() { if (!tipNow) return; S.coach = Object.assign({}, S.coach, { [tipNow.id]: true }); tipNow = null; tipEnd = Date.now(); save(); }
+function endTip() { if (!tipNow) return; S.coach = Object.assign({}, S.coach, { [tipNow.id]: true }); (tipNow.also || []).forEach(a => { S.coach[a] = true; }); tipNow = null; tipEnd = Date.now(); save(); }
 // Got it / Continue: only for informational lines, and never from the same tap that brought the line up
 const infoOf = st => typeof st.info === 'function' ? st.info() : st.info;
 function mayaOk() {
@@ -5671,14 +5686,14 @@ function updateTut() {
       S.tut++; tutShownAt = 0; if (S.ntut === 1) track('tut-step/' + S.tut); if (S.tut >= TUT.length) tipEnd = Date.now() - TIP_GAP + 1200; save(); return updateTut(); }
     if (!$('scrim').hidden && sheetKey !== step.inSheet) return hide();
   } else {
-    if (storyBusy) return hide();
+    if (storyBusy || !$('boxPop').hidden) return hide();   // Build 430: never talk over a box reveal
     if (!tipNow && S.dex && S.dex.point && $('scrim').hidden) tipNow = DEX_TIP;   // Build 288: Maya points at Events after the reveal
     if (S.tipsOff && !(tipNow && tipNow.force)) return hide();
     const seen = S.coach || {}, now = Date.now();
     if (tipNow) {   // the tip stays until you act on it (or tap Got it / Skip tips); it waits behind open panels and comes back after
       if (tipNow.done && tipNow.done()) { endTip(); return hide(); }
     } else {
-      if (!$('scrim').hidden || now - tipEnd < TIP_GAP) return hide();
+      if (!$('scrim').hidden || now - tipEnd < (S.ntut === 1 && TIPS.some(c => c.nt && !seen[c.id] && c.show()) ? 3500 : TIP_GAP)) return hide();
       const c = TIPS.find(c => !seen[c.id] && !(S.ntut === 1 && ntStage() < 3 && NT_LATE.includes(c.id)) && c.show()); if (!c) return hide();
       tipNow = c;
     }
@@ -5900,8 +5915,8 @@ const OFFERS = {
   skip1: { name: 'Time Skip · 1 hour', sub: 'Instant cash', gems: 30, skip: 3600 },
   boost2: { name: 'Income x2 · 20 min', sub: 'Double income for 20 minutes', gems: 35, boost: 2, dur: 1200 },   // Build 239
   boost5: { name: 'Income x5 · 5 min', sub: '5x income for 5 minutes', gems: 60, boost: 5, dur: 300 },
-  hypeRefill: { name: 'Hype Refill', sub: 'Fill your Hype to the max', gems: 40 },
-  fanFrenzy: { name: 'Fan Frenzy', sub: 'Fans to tap for 30 minutes', gems: 20 },
+  hypeRefill: { name: 'Hype Refill', sub: 'Fill your Hype to the max', get gems() { return Math.max(1, Math.ceil(hypeLeftToFill() / 3600000 - .02)) * 20; } },   // 20 gems per hour of Hype missing (3h empty = 60)
+  fanFrenzy: { name: 'Fan Frenzy', sub: 'Fans to tap for 30 minutes', gems: 40 },
   gems100: { name: 'Handful of Gems', sub: '80 gems', money: '$0.99', gemsOut: 80 },
   gems550: { name: 'Bag of Gems', get sub() { return gemPackSub(500, 4.99); }, money: '$4.99', gemsOut: 500 },
   gems1200: { name: 'Chest of Gems', get sub() { return gemPackSub(1200, 9.99); }, money: '$9.99', gemsOut: 1200 },
@@ -6068,7 +6083,7 @@ const valueX = (gemsWorth, price) => Math.floor(gemsWorth / (price * 80) * 10) /
 const valueTag = (gemsWorth, price) => { const x = valueX(gemsWorth, price); return x >= 1.1 ? x.toFixed(1) + 'x value' : ''; };
 // the outfit counts at the real gem price of the one it would give (or the 400 gems paid when every eligible outfit is owned)
 const dealOutfit = () => ITEMS.filter(i => i.gems && !S.owned[i.id] && !topTier(i)).sort((x, y) => (y.oldGems || y.gems) - (x.oldGems || x.gems))[0];
-const dealWorth = d => d.gems + d.skipH * 30 + (d.frenzyMin || 0) / 30 * 20 + (d.outfit ? 400 : 0);
+const dealWorth = d => d.gems + d.skipH * 30 + (d.frenzyMin || 0) / 30 * 40 + (d.outfit ? 400 : 0);
 const dealValue = d => valueX(dealWorth(d), d.price);
 const dealSub = d => [d.gems.toLocaleString('en-US') + ' gems', d.skipH ? `${d.skipH}x Skip 1 hour` : '', d.frenzyMin ? `${d.frenzyMin / 30}x Fan Frenzy` : '',
   d.outfit ? '2 Big Style Boxes' : ''].filter(Boolean);
@@ -9327,6 +9342,7 @@ const SPARKS = n => Array.from({ length: n }, (_, i) => `<i style="--d:${(i * 0.
 const PLAY_IC = '<svg width="22" height="18" viewBox="0 0 22 18" aria-hidden="true"><rect x="1.5" y="1.5" width="19" height="15" rx="3.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 5.5 L14.5 9 L9 12.5 Z" fill="currentColor"/></svg>';
 const backerRate = () => 1 + (ev() === 'fans' ? 1 : ev() === 'friday' ? 0.5 : 0);
 function backerTick(dt) {
+  if (S.ntut === 1 && ntStage() < 3) return;   // Build 430: new players meet the Backer after the first map, with Maya's tip
   if (backerEl) { if (Date.now() > backerEl._until && sheetKey !== 'backer') backerLeave(); return; }
   if (document.hidden || !S.onboarded || (S.tut != null && S.tut < TUT.length) || !$('scrim').hidden) return;
   backerAcc += dt * backerRate();
@@ -9488,7 +9504,7 @@ function plaqueRow(cl, eu) {
 }
 const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // Common ~+2% · Rare +3–5% · Epic +6–10% · Legendary +12–18% · Mythic +25% and up
-const RARITY = { vip: ['VIP', '#549688'], seasonal: ['Seasonal', '#B5562F'], founder: ['Founder', '#549688'], common: ['Common', '#CBCBCB'], rare: ['Rare', '#9DD284'], epic: ['Epic', '#A16FF2'], legendary: ['Legendary', '#D9A05B'], ultimate: ['Ultimate', '#CF544F'], mythic: ['Mythic', '#8BAAF8'], signature: ['Signature', '#A35BEA'] };
+const RARITY = { goat: ['GOAT', '#C99A2E'], vip: ['VIP', '#549688'], seasonal: ['Seasonal', '#B5562F'], founder: ['Founder', '#549688'], common: ['Common', '#CBCBCB'], rare: ['Rare', '#9DD284'], epic: ['Epic', '#A16FF2'], legendary: ['Legendary', '#D9A05B'], ultimate: ['Ultimate', '#CF544F'], mythic: ['Mythic', '#8BAAF8'], signature: ['Signature', '#A35BEA'] };
 const topTier = it => it && (it.rar === 'ultimate' || it.rar === 'mythic');
 // Build 286: Ultimates and Mythics from boxes arrive as blueprints (no boost, can't be worn). Build an Ultimate once you own all 3 box Legendaries of its slot;
 // build a Mythic once you've built all 3 Ultimates of its slot. The server checks the same thing (sbox_build).
@@ -11432,7 +11448,7 @@ const GOAT_CROWN = '<svg width="14" height="11" viewBox="0 0 22 18" aria-hidden=
 const HH_STAR = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="hhStar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3ECFF"/><stop offset=".55" stop-color="#C4A6FF"/><stop offset="1" stop-color="#9B6BFF"/></linearGradient></defs><path d="M12 1.5l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 8.7l7.1-.6z" fill="url(#hhStar)" stroke="#3D2690" stroke-width="2.2" stroke-linejoin="round"/></svg>';
 const yrLeft = () => { const ms = Date.UTC(new Date().getUTCFullYear() + 1, 0, 1) - Date.now(), d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5); return d >= 1 ? d + 'd ' + h + 'h' : h + 'h ' + Math.floor(ms % 36e5 / 6e4) + 'm'; };
 // Build 417: special titles under the name: Head Hustler (the creator) and GOAT of each year
-const OG_IDS = [];   // filled at launch: alpha testers with 20+ hours (Nov 30 promise)
+const OG_IDS = ['9645b180-2c6a-4c67-97a4-9f7bded57466', '9133502b-b9fe-4519-aa66-a0f27e66601c', '40010cbe-83f6-45a0-8a21-d1211abb9973', 'b6edaa2b-ba54-4d09-b8eb-cfc12e0a99aa'];   // OG Tester (20+ hours before launch): Chris1, Booboo, DJ Yummm, IntricatePlays. Open until launch, then closed for good
 const OG_IC = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#2A2733" stroke="#14122A" stroke-width="1.6"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#4A4560" stroke-width="1"/><circle cx="12" cy="12" r="3.6" fill="#FFC93D" stroke="#9A6A00" stroke-width=".8"/><circle cx="12" cy="12" r="1" fill="#14122A"/></svg>';
 const DEX_IC = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 6.8L21 9.6l-5.2 4.3 1.8 7.1L12 17l-5.6 4 1.8-7.1L3 9.6l6.6-.8z" fill="#5FD3C6" stroke="#1F6B63" stroke-width="2" stroke-linejoin="round"/></svg>';
 // Build 423: one title at a time, rarest first. Only four exist: Head Hustler (the creator), GOAT of a year, Dex's Protégé, OG
