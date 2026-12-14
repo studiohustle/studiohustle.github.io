@@ -3846,6 +3846,23 @@ html .evc-card:not(.bp) b { padding-top: 4.5px; }
 html .evc-card:not(.bp) b { padding-top: 3.5px; }
 html .evc-card.bp b { bottom: 8px; }
 html .evc-card { height: 90px; box-sizing: border-box; } html .evc-card:not(.bp) .evc-art { flex: none; height: 64px; }
+/* Build 429: brand-new player tutorial. Buttons appear by stage; the spotlight dims everything but the step's target. */
+#app[data-nt="0"] :is(#goalsBtn, #crateBtn),
+#app[data-nt="0"] :is(#shopBtn, #buyGems, #hypeBtn, .tab[data-tab="style"]), #app[data-nt="1"] :is(#shopBtn, #buyGems, #hypeBtn, .tab[data-tab="style"]),
+#app[data-nt="0"] :is(#vaultTab, #passBtn, #chartsBtn, #eventsBtn, #labelsBtn, #evTab), #app[data-nt="1"] :is(#vaultTab, #passBtn, #chartsBtn, #eventsBtn, #labelsBtn, #evTab),
+#app[data-nt="2"] :is(#vaultTab, #passBtn, #chartsBtn, #eventsBtn, #labelsBtn, #evTab) { display: none !important; }
+#app[data-nt="0"] .tabs, #app[data-nt="1"] .tabs { grid-template-columns: 58px 58px; column-gap: 18px; }
+#app[data-nt="2"] .tabs { grid-template-columns: 58px 120px 58px 58px; }
+#ntSpot { position: absolute; z-index: 15; pointer-events: none; box-shadow: 0 0 0 200vmax rgba(12,8,28,.62); transition: left .25s ease, top .25s ease, width .25s ease, height .25s ease; }
+#ntSpot[hidden] { display: none; }
+#app.nt-dim #tut { z-index: 16; }
+#app.nt-dim #tutPtr { z-index: 16; }
+.nt-tag { position: absolute; top: -9px; left: 50%; transform: translateX(-50%); z-index: 6; padding: 3px 6px 2px; border-radius: 7px; background: #36B37E; box-shadow: 0 2px 0 #23865C; color: #fff; font: 400 9px/1 var(--display); white-space: nowrap; pointer-events: none; animation: ntPop .4s ease-out; }
+:is(#goalsBtn, #crateBtn, #shopBtn, #hypeBtn, #vaultTab, #passBtn, #chartsBtn, #eventsBtn, #labelsBtn, .tab[data-tab="style"]):has(> .nt-tag) { overflow: visible; }
+@keyframes ntPop { from { transform: translateX(-50%) scale(.4); opacity: 0; } to { transform: translateX(-50%) scale(1); opacity: 1; } }
+/* Skip: still there, but quiet */
+html .tut.maya #tutSkip { height: 24px; color: #C9C5DA; font: 600 11px var(--body); letter-spacing: 0; text-transform: none; }
+.sbtn > .nt-tag { top: auto; bottom: -7px; }
 </style>
 </head>
 <body>
@@ -4014,7 +4031,7 @@ html .evc-card { height: 90px; box-sizing: border-box; } html .evc-card:not(.bp)
   <div class="tut-ptr" id="tutPtr" hidden></div>
   <div class="tut maya" id="tut" hidden>
     <div class="mport" id="mayaPort"><img id="mayaImg" alt="" draggable="false"></div>
-    <div class="mcard" id="mayaCard" role="status"><span class="mname">Maya</span><p id="tutText"></p><div class="mfoot"><button id="tutSkip">Skip tips</button><button id="mayaOk" class="mok" hidden>Got it</button></div><i class="mtail" aria-hidden="true"></i></div>
+    <div class="mcard" id="mayaCard" role="status"><span class="mname">Maya</span><p id="tutText"></p><div class="mfoot"><button id="tutSkip">Skip</button><button id="mayaOk" class="mok" hidden>Got it</button></div><i class="mtail" aria-hidden="true"></i></div>
   </div>
   <div class="scrim" id="scrim" hidden>
     <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div><div class="more-cue" aria-hidden="true"></div>
@@ -5477,7 +5494,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 428, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 429, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -5491,12 +5508,19 @@ const stBtn = st => st && els[st.id] && els[st.id].b;
 const say = (pose, text) => ({ pose, text });   // Maya's pose for a line: 'explaining' | 'thinking' | 'celebrating'
 const TUT = [
   { text: () => say('explaining', 'Hey, superstar! I\u2019m Maya, your manager. You bring the sound\u2060\u2014\u2060I\u2019ll help you build the career. Let\u2019s make your first track!'), noTarget: true, done: () => false, info: 'Let\u2019s do it' },   // intro: waits for the button
-  { text: () => say('explaining', `Let's get your first track going! Tap the ${tutFirst().name} to earn. Hold it to keep going.`), target: () => stBtn(tutFirst()), done: () => tutTapped > 0 },   // your own tap, not crew income
+  { text: () => S.ntut === 1 && tutShownAt && Date.now() - tutShownAt > 20000 ? say('thinking', `Tap the ${tutFirst().name}! Press and hold it to keep the music going.`)
+      : say('explaining', S.ntut === 1 ? `Tap the ${tutFirst().name} to make your first track!` : `Let's get your first track going! Tap the ${tutFirst().name} to earn. Hold it to keep going.`), target: () => stBtn(tutFirst()), done: () => tutTapped > 0 },   // your own tap, not crew income
   { text: () => { if ($('pop').hidden) return say('celebrating', `Nice work! Tap the ${(def(S.selected) || tutFirst()).name} again to see its upgrades.`);
       const st = def(S.selected) || tutFirst(), c = buyPlan(st).cost;
       return S.cash >= c ? say('explaining', 'Tap Upgrade. Higher levels earn more.') : say('thinking', `Let's earn ${fmt(c)} first, then tap Upgrade.`); },
     target: () => $('pop').hidden ? stBtn(def(S.selected) || tutFirst()) : $('upBtn'), done: () => S.stats.upgrades > tutBase().upgrades },
-  { text: () => { const st = tutLocked(); return S.cash >= st.unlock ? say('explaining', `You're ready! Tap ${st.name} to unlock it.`) : say('thinking', `Let's save ${fmt(st.unlock)} to unlock ${st.name}. Keep earning!`); },
+  { text: () => { const st = tutLocked(); if (S.cash >= st.unlock) return say('explaining', `You're ready! Tap ${st.name} to unlock it.`);
+      if (ntSkipOffer()) return say('celebrating', "Short on cash? Gems can skip the wait. This one's on me!");
+      if (S.ntut === 1 && Date.now() - Math.max(lastStTap, tutShownAt) > 20000) return say('thinking', 'Tap and hold a station to earn faster!');
+      return say('thinking', `Let's save ${fmt(st.unlock)} to unlock ${st.name}. Keep earning!`); },
+    info: () => ntSkipOffer() ? 'Free Skip' : null,
+    okAct: () => { if (!ntSkipOffer()) return false; const st = tutLocked(), v = Math.max(skipValue(900), st.unlock - S.cash);
+      S.ntSkip = 1; earn(v); sfx('reward'); toast('Time Skip: +' + fmt(v)); track('tut-free-skip'); save(); render(); return true; },
     target: () => stBtn(tutLocked()), skip: () => !tutLocked(), done: () => S.stats.unlocks > tutBase().unlocks },
   { text: () => { const st = tutHire(); if (sheetKey !== 'crew' || $('scrim').hidden) return say('explaining', "Let's get you some help! Open Crew to hire someone who keeps a station earning without tapping.");
       return S.cash >= crewCostOf(st) ? say('explaining', `Tap ${fmt(crewCostOf(st))} to hire. Your crew keeps earning while you're away, too.`) : say('thinking', `We need ${fmt(crewCostOf(st))} to hire your first crew member. Keep earning!`); },
@@ -5505,10 +5529,43 @@ const TUT = [
   { text: () => LOCATIONS[S.loc + 1] ? say('explaining', `Our next stop is the ${LOCATIONS[S.loc + 1].name}! Max every station to get there. You can track it in Career.`)
       : say('explaining', "We've reached the stadium! Track the rest of your tour in Career."),
     target: () => tabTile('career'), done: () => sheetKey === 'career', info: 'Continue' },
+  // Build 429: new players only (it sits last so saves that already finished the steps never see it)
+  { text: () => say('celebrating', goalsClaimable() ? 'New! Goals pay gems for hitting milestones. Tap to claim your first one.' : 'New! Goals pay gems for hitting milestones. Take a look!'),
+    target: () => $('goalsBtn'), skip: () => S.ntut !== 1, done: () => sheetKey === 'goals' },
 ];
+// ---- Build 429: brand-new players see the screen fill in as they learn. Stage 0: stations, Crew, Career. 1 (first hire): Goals, Gifts.
+// 2 (core steps done): Shop, Style, Hype. 3 (first map): everything. Players from before this build never have S.ntut, so nothing changes for them.
+const NT_KEYS = { 1: ['goals', 'crate'], 2: ['shop', 'style', 'hype'], 3: ['vault', 'pass', 'charts', 'events', 'labels'] };
+const NT_EL = { goals: '#goalsBtn', crate: '#crateBtn', shop: '#shopBtn', style: '.tab[data-tab="style"]', hype: '#hypeBtn', vault: '#vaultTab', pass: '#passBtn', charts: '#chartsBtn', events: '#eventsBtn', labels: '#labelsBtn' };
+const NT_LATE = ['remote', 'vault', 'pass', 'events', 'charts', 'album1'];   // tips that wait for the first map
+let lastStTap = 0;
+const ntStage = () => S.ntut !== 1 || (S.maxLoc || 0) >= 1 || (S.loc || 0) >= 1 || (S.albums || 0) > 0 ? 3 : S.tut >= TUT.length ? 2 : (S.stats.hires || 0) > 0 ? 1 : 0;
+const ntQuiet = () => S && S.ntut === 1 && ntStage() < 2;   // no pop-ups (daily reward, feedback) during the core steps
+const ntSkipOffer = () => { const st = tutLocked(); return S.ntut === 1 && !S.ntSkip && !!st && S.cash < st.unlock && tutShownAt && Date.now() - tutShownAt > 8000 && S.cash < st.unlock * .7; };
+function ntApply() {
+  const app = $('app'); if (!S) return;
+  if (S.ntut === 1) { const g = ntStage();
+    if (g > (S.ntSt || 0)) { S.ntNew = S.ntNew || {}; for (let i = (S.ntSt || 0) + 1; i <= g; i++) (NT_KEYS[i] || []).forEach(k => { S.ntNew[k] = 1; }); S.ntSt = g; save(); }
+    if (app.dataset.nt !== String(g)) app.dataset.nt = g;
+  } else if (app.dataset.nt) delete app.dataset.nt;
+  const nw = S.ntNew || {};
+  for (const k in NT_EL) { const el = document.querySelector(NT_EL[k]); if (!el) continue; const tag = el.querySelector(':scope > .nt-tag');
+    if (nw[k] && !tag) { const t = document.createElement('span'); t.className = 'nt-tag'; t.textContent = 'NEW!'; t.setAttribute('aria-hidden', 'true'); el.appendChild(t); }
+    else if (!nw[k] && tag) tag.remove(); }
+}
+document.addEventListener('click', e => { if (!S || !S.ntNew) return; for (const k in NT_EL) if (S.ntNew[k] && e.target.closest(NT_EL[k])) { delete S.ntNew[k]; save(); ntApply(); } }, true);
+function ntSpot(el) {
+  let s = $('ntSpot'); if (!s) { s = document.createElement('div'); s.id = 'ntSpot'; s.hidden = true; s.setAttribute('aria-hidden', 'true'); $('app').appendChild(s); }
+  const on = !!el && S.ntut === 1 && tutActive() && $('scrim').hidden && !storyBusy && el.getBoundingClientRect().width > 0;
+  s.hidden = !on; $('app').classList.toggle('nt-dim', on); if (!on) return;
+  const a = $('app').getBoundingClientRect(), r = el.getBoundingClientRect(), p = 7;
+  Object.assign(s.style, { left: r.left - a.left - p + 'px', top: r.top - a.top - p + 'px', width: r.width + 2 * p + 'px', height: r.height + 2 * p + 'px',
+    borderRadius: (Math.max(10, parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0) + p) + 'px' });
+}
 // after the core steps: one short pointer when a feature first matters, never two at once, with a pause between them.
 // move1 / album1 keep their old ids so players who already saw them don't see them again.
 const TIPS = [
+  { id: 'ntAll', text: () => say('celebrating', 'You made it! Events, the Charts, the Vault and more are open now. Explore at your own pace.'), show: () => S.ntut === 1 && ntStage() >= 3, noTarget: true, info: 'Continue' },
   { id: 'hype', text: () => say('explaining', 'Hype doubles your income for a while. Make it stronger with the Remote in the Vault.'), show: () => S.stats.lifetime > 2000 && !(S.hypeUntil > Date.now()), target: () => $('hypeBtn').querySelector('.orb'), done: () => S.hypeUntil > Date.now() || sheetKey === 'hype', info: 'Got it' },
   { id: 'remote', text: () => { const open = !$('scrim').hidden;
       if (open && sheetKey === 'vitem') return say('celebrating', 'Tap Free to unlock it!');
@@ -5543,9 +5600,10 @@ const tutActive = () => S && S.tut != null && S.tut < TUT.length;
 let tipNow = null, tipEnd = 0, mayaShownAt = 0;
 function endTip() { if (!tipNow) return; S.coach = Object.assign({}, S.coach, { [tipNow.id]: true }); tipNow = null; tipEnd = Date.now(); save(); }
 // Got it / Continue: only for informational lines, and never from the same tap that brought the line up
+const infoOf = st => typeof st.info === 'function' ? st.info() : st.info;
 function mayaOk() {
   if (Date.now() - mayaShownAt < 450) return;
-  if (tutActive()) { if (TUT[S.tut].info) { S.tut++; tutShownAt = 0; if (S.tut >= TUT.length) tipEnd = Date.now() - TIP_GAP + 1200; save(); } }
+  if (tutActive()) { const st = TUT[S.tut], inf = infoOf(st); if (inf && st.okAct && st.okAct()) { mayaShownAt = Date.now(); } else if (inf) { S.tut++; tutShownAt = 0; if (S.ntut === 1) track('tut-step/' + S.tut); if (S.tut >= TUT.length) tipEnd = Date.now() - TIP_GAP + 1200; save(); } }
   else if (tipNow && tipNow.info) endTip();
   updateTut();
 }
@@ -5602,14 +5660,15 @@ function placeMaya(app, room, r, step) {
 }
 function updateTut() {
   const tip = $('tut'), ptr = $('tutPtr');
-  const hide = () => { tip.hidden = true; ptr.hidden = true; document.querySelectorAll('.tut-target').forEach(t => t.classList.remove('tut-target')); };
+  ntApply();
+  const hide = () => { tip.hidden = true; ptr.hidden = true; ntSpot(null); document.querySelectorAll('.tut-target').forEach(t => t.classList.remove('tut-target')); };
   $('app').classList.toggle('tut-on', !tip.hidden);
   let step;
   if (!S.onboarded) return hide();
   if (tutActive()) {
     step = TUT[S.tut];
     if ((step.skip && step.skip()) || step.done() || (step.timeout && tutShownAt && Date.now() - tutShownAt > step.timeout)) {
-      S.tut++; tutShownAt = 0; if (S.tut >= TUT.length) tipEnd = Date.now() - TIP_GAP + 1200; save(); return updateTut(); }
+      S.tut++; tutShownAt = 0; if (S.ntut === 1) track('tut-step/' + S.tut); if (S.tut >= TUT.length) tipEnd = Date.now() - TIP_GAP + 1200; save(); return updateTut(); }
     if (!$('scrim').hidden && sheetKey !== step.inSheet) return hide();
   } else {
     if (storyBusy) return hide();
@@ -5620,7 +5679,7 @@ function updateTut() {
       if (tipNow.done && tipNow.done()) { endTip(); return hide(); }
     } else {
       if (!$('scrim').hidden || now - tipEnd < TIP_GAP) return hide();
-      const c = TIPS.find(c => !seen[c.id] && c.show()); if (!c) return hide();
+      const c = TIPS.find(c => !seen[c.id] && !(S.ntut === 1 && ntStage() < 3 && NT_LATE.includes(c.id)) && c.show()); if (!c) return hide();
       tipNow = c;
     }
     if (!$('scrim').hidden && ![].concat(tipNow.inSheet || []).includes(sheetKey)) return hide();
@@ -5635,11 +5694,11 @@ function updateTut() {
   const app = $('app').getBoundingClientRect(), r = el ? el.getBoundingClientRect() : null, room = $('roomWrap').getBoundingClientRect();
   const line = typeof step.text === 'function' ? step.text() : step.text, said = typeof line === 'string' ? say('explaining', line) : line;
   if ($('tutText').textContent !== said.text) { $('tutText').textContent = said.text; mayaShownAt = Date.now(); }
-  const ok = $('mayaOk'); ok.hidden = !step.info; if (step.info && ok.textContent !== step.info) ok.textContent = step.info;
+  const inf = infoOf(step), ok = $('mayaOk'); ok.hidden = !inf; if (inf && ok.textContent !== inf) ok.textContent = inf;
   mayaPose(said.pose);
   tip.classList.toggle('over-sheet', !$('scrim').hidden);
   tip.hidden = false; ptr.hidden = !el;
-  step._el = el; placeMaya(app, room, r, step);
+  step._el = el; placeMaya(app, room, r, step); ntSpot(el);
   if (!el) return;
   // the glow takes the exact shape of the target, so it is always centered on it
   // glows on room stations live inside the room, under the corner buttons and clipped at its edges;
@@ -7060,7 +7119,7 @@ function tapStation(st) {
     } else { sfx('denied'); toast('Need ' + fmt(unlockCost(st)) + ' to unlock ' + st.name); }
     render(); return;
   }
-  tutTapped++;
+  tutTapped++; lastStTap = Date.now();
   if (S.crew[st.id] && !panMoved && !boostWasHeld) { boostTapSt = st.id; boostTapUntil = Date.now() + BOOST_TAP_MS; }
   const wasOpen = popOpen && S.selected === st.id;
   S.selected = st.id;
@@ -7188,7 +7247,7 @@ function watchAd(onDone) {
   }, 1000);
 }
 $('mayaOk').addEventListener('click', mayaOk);
-$('tutSkip').addEventListener('click', () => { const was = S.tut; S.tut = TUT.length; S.tipsOff = true; tipNow = null; save(); updateTut(); track('tutorial-skipped/' + (was < TUT.length ? was : 'tip')); });
+$('tutSkip').addEventListener('click', () => { const was = S.tut; if (S.ntut === 1) { S.ntut = 2; S.ntNew = {}; } S.tut = TUT.length; S.tipsOff = true; tipNow = null; save(); updateTut(); track('tutorial-skipped/' + (was < TUT.length ? was : 'tip')); });
 $('goalsBtn').addEventListener('click', () => openTab(dailyReady() && !goalsClaimable() ? 'daily' : 'goals'));   // opens on whichever tab has something to claim
 $('passBtn').addEventListener('click', () => openTab('pass'));
 $('shopBtn').addEventListener('click', () => openTab('shop'));
@@ -8304,7 +8363,7 @@ function closeSheet() {
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.tab === 'studio'));
   if (pendingArrive) { pendingArrive = false; return showArrival(); }
   if (pendingWelcome) { pendingWelcome = false; return openTab('welcome'); }
-  if (pendingDaily) { pendingDaily = false; if (dailyReady()) return openTab('daily'); }
+  if (pendingDaily && !ntQuiet()) { pendingDaily = false; if (dailyReady()) return openTab('daily'); }
   if (storyPending()) return void setTimeout(dexCheck, 320);   // Build 288
   if (giftReady() && $('boxPop').hidden) setTimeout(() => { if ($('scrim').hidden && $('boxPop').hidden) giftPop(); }, 350);
   else if (LB_RWQ.length) setTimeout(lbRwNext, 350);
@@ -8382,7 +8441,9 @@ $('scrim').addEventListener('click', e => {
     if (raw.length < 2) { sfx('denied'); toast('Pick a name with at least 2 letters'); $('welcomeName').focus(); return; }
     const clean = cleanName(raw);
     if (clean !== raw.slice(0, 16)) { sfx('denied'); toast("That name isn't allowed. Try another"); return; }
-    S.name = clean; S.country = $('welcomeCountry').value || null; S.onboarded = true; save(); track('onboarded');
+    S.name = clean; S.country = $('welcomeCountry').value || null; S.onboarded = true;
+    if (!(S.albums > 0) && !(S.loc > 0) && !(S.maxLoc > 0) && !((S.stats.lifetime || 0) > 1000)) { S.ntut = 1; S.ntSt = 0; }   // Build 429: brand-new player
+    save(); track('onboarded');
     sfx('bling'); closeSheet(); toast('Welcome, ' + clean + '!'); syncChart(true); return;
   }
   const fbo = e.target.closest('[data-fb]');
@@ -10779,7 +10840,7 @@ function render() {
     starPulse = false; }
   $('upBtn').disabled = !plan.n || S.cash < plan.cost; $('upBtn').classList.toggle('short', !!plan.n && S.cash < plan.cost);   /* can't afford: red price */
   $('upBtn').setAttribute('aria-label', `Upgrade ${st.name} by ${plan.n} level${plan.n > 1 ? 's' : ''} for ${fmt(plan.cost)}`);
-  if (!TEST && !S.fbPrompted && S.stats.playSec > 2700 && $('scrim').hidden && S.onboarded) { S.fbPrompted = true; if ((S.evHist || []).some(e => e.tier > 0)) S.fbPrompted2 = true; save(); openTab('feedback'); }
+  if (!TEST && !S.fbPrompted && S.stats.playSec > 2700 && $('scrim').hidden && S.onboarded && !(S.ntut === 1 && ntStage() < 3)) { S.fbPrompted = true; if ((S.evHist || []).some(e => e.tier > 0)) S.fbPrompted2 = true; save(); openTab('feedback'); }
   else if (!TEST && S.fbPrompted && !S.fbPrompted2 && (S.evHist || []).some(e => e.tier > 0) && $('scrim').hidden && S.onboarded) { S.fbPrompted2 = true; save(); openTab('feedback'); }   // one more time after their first event
   if (TEST) $('testChip').textContent = `TEST · ${S.test.speed}x${S.test.hype ? ' · Hype' : ''}`;
   funnelCheck();
@@ -11341,7 +11402,7 @@ const stRow = () => `<div class="sec st-sec"><h3>What\u2019s new</h3><div class=
   <span class="st-t"><b>Studio Times</b><span>v${buildTxt(ST.build)} \u00b7 ${ST.date}</span><em>${ST.hero[0]} + ${ST.items.length} more</em></span><button class="hire" data-st-open>Read${stUnread() ? '<span class="bang">!</span>' : ''}</button></div></div>`;
 document.addEventListener('click', e => { if (e.target.closest('[data-st-open]')) { sfx('tap'); stOpen(); } });
 setTimeout(function stAuto(n = 0) { if (n > 90 || (S && !stUnread())) return;   // wait (up to ~3 min) for a quiet moment: no tutorial, sheet, box or arrival
-  const free = S && S.onboarded && !tutActive() && !isEv() && !S.arrival && $('scrim').hidden && $('boxPop').hidden && !$('evbp') && !document.querySelector('.loading, .ld-scr');
+  const free = S && S.onboarded && !tutActive() && !(S.ntut === 1 && ntStage() < 3) && !isEv() && !S.arrival && $('scrim').hidden && $('boxPop').hidden && !$('evbp') && !document.querySelector('.loading, .ld-scr');
   if (free) return stOpen(); setTimeout(() => stAuto(n + 1), 2000); }, 4000);
 function stOpen() {
   const old = $('evbp'); if (old) old.remove();
@@ -13335,7 +13396,7 @@ function start(data) {
     if (S.arrival) { if ($('scrim').hidden) showArrival(); else pendingArrive = true; }
     if (!S.onboarded && S.name && S.name !== 'New Artist') S.onboarded = true;
     if (!S.onboarded) { if (dailyReady()) pendingDaily = true; if ($('scrim').hidden) openTab('welcome'); else pendingWelcome = true; }
-    else if (dailyReady()) { if ($('scrim').hidden) openTab('daily'); else pendingDaily = true; }
+    else if (dailyReady()) { if ($('scrim').hidden && !ntQuiet()) openTab('daily'); else pendingDaily = true; }
     else if (giftReady() && $('scrim').hidden) giftPop();
     else if (saveReady() && $('scrim').hidden) setTimeout(() => { if ($('scrim').hidden && $('boxPop').hidden) savePop(); }, 1200);
     if (S.onboarded) setTimeout(() => syncChart(true), 1500);
