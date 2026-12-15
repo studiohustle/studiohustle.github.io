@@ -3899,6 +3899,8 @@ html .vnote { margin-top: 26px; }
 /* Build 436: keep the game's standard 6px ledge; face 28px + 6px ledge = the pill's 34px */
 html .sty-edit { height: 28px; margin-bottom: 6px; box-shadow: inset 0 0 0 1.5px rgba(90,50,170,.3), 0 6px 0 #7B54D6 !important; }
 html .sty-edit:active { transform: translateY(5px); box-shadow: 0 1px 0 #7B54D6 !important; }
+/* Build 437: profile names never get "..." at normal lengths; fitNames() shrinks them instead */
+html .pp .evbp-h > b { min-width: 0; flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 </style>
 </head>
 <body>
@@ -5532,7 +5534,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 436, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 437, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -11500,6 +11502,12 @@ document.addEventListener('click', e => { const t = e.target.closest('[data-sprp
   Charts.view = r.mine ? 'me' : Object.assign({}, r, { profile: cleanProfile(r.profile) }); chartPop(); });
 const kfmt = n => n >= 1e6 ? (Math.floor(n / 1e5) / 10).toString().replace(/\.0$/, '') + 'M' : n >= 1000 ? (Math.floor(n / 100) / 10).toString().replace(/\.0$/, '') + 'K' : String(n);
 new MutationObserver(() => { document.querySelectorAll('#sheet .bof-it i, #sheet .gemcard:not(.boostcard) .amount b > span, #sheet .spec-items i').forEach(el => { const t = el.textContent.trim(); if (/^\d{1,3}(,\d{3})+$|^\d{4,}$/.test(t)) el.textContent = kfmt(+t.replace(/,/g, '')); }); }).observe(document.getElementById('sheet') || document.body, { childList: true, subtree: true });
+function fitNames(root = document) {
+  root.querySelectorAll('.pp .evbp-h > b').forEach(b => { if (b.dataset.fit === b.textContent) return; b.dataset.fit = b.textContent;
+    b.style.fontSize = ''; const base = parseFloat(getComputedStyle(b).fontSize) || 24; let f = base;
+    while (b.scrollWidth > b.clientWidth + 1 && f > base * .55) { f -= .5; b.style.fontSize = f + 'px'; } });
+}
+new MutationObserver(ms => { if (ms.some(m => m.addedNodes.length)) requestAnimationFrame(() => fitNames()); }).observe(document.body, { childList: true, subtree: true });
 function chartPop() { const me = Charts.view === 'me', r = Charts.view; if (!r) return;
   const al = me ? S.albums || 0 : r.albums, t = titleOf(al, me ? S.maxLoc : (r.profile && r.profile.loc) || 0);
   profPop(me ? cleanName(S.name) : r.name, `${fmtN(al)} album${al === 1 ? '' : 's'} \u00b7 <span style="color:${t[3]}">${t[2]}</span>`, me ? null : r.profile, me, chartPopFoot());
