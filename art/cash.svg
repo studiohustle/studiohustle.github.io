@@ -1,21 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 44 44">
-  <title>Studio Hustle — Refined Cash Icon</title>
+  <title>Studio Hustle — Studio Hustle Coin — Rich Gold Dollar</title>
   <defs>
-    <radialGradient id="face" gradientUnits="userSpaceOnUse" cx="15" cy="12" r="32">
-      <stop offset="0" stop-color="#AEFFBB"/>
-      <stop offset=".52" stop-color="#87F49A"/>
-      <stop offset="1" stop-color="#50D66C"/>
-    </radialGradient>
-    <clipPath id="coin"><circle cx="22" cy="22" r="19"/></clipPath>
+    <linearGradient id="creaseFade" gradientUnits="userSpaceOnUse" x1="6" y1="20.7" x2="21.6" y2="4.9">
+      <stop offset="0" stop-color="#9E4D20" stop-opacity="0"/>
+      <stop offset=".12" stop-color="#9E4D20" stop-opacity=".18"/>
+      <stop offset=".28" stop-color="#9E4D20" stop-opacity=".42"/>
+      <stop offset=".72" stop-color="#9E4D20" stop-opacity=".42"/>
+      <stop offset=".9" stop-color="#9E4D20" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#9E4D20" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="coin"><circle cx="22" cy="22" r="20.5"/></clipPath>
   </defs>
-  <circle cx="22" cy="22" r="20.5" fill="#14122A"/>
   <g clip-path="url(#coin)">
-    <circle cx="22" cy="22" r="19" fill="#39AA53"/>
-    <circle cx="21.5" cy="20.4" r="18.7" fill="url(#face)"/>
-    <path d="M37.1 11.8C40.5 24.1 31.1 36.5 16.1 35.4C10.8 35 6.7 32.5 4 29.1C7.7 40.6 28.1 45.1 37.8 31C41.7 25.4 41.7 18.1 37.1 11.8Z" fill="#42BF5F" opacity=".48"/>
-    <circle cx="21.6" cy="20.8" r="16.7" fill="none" stroke="#A7FFB5" stroke-width=".7"/>
-    <path d="M6.1 25.2A16.7 16.7 0 0 1 33.1 8.7" fill="none" stroke="#57D872" stroke-width=".42" stroke-linecap="round"/>
-    <path d="M10.1 16.4C11 12.5 14.1 9.4 17 9.1C19.1 8.9 19.5 10.5 17.9 12C15.4 14.2 13.6 17.3 11.9 18C10.6 18.5 9.8 17.9 10.1 16.4Z" fill="#D3FFDA" opacity=".8"/>
+    <circle cx="22" cy="22" r="20.5" fill="#A76518"/>
+    <circle cx="22" cy="22" r="20.25" fill="#B97918"/>
+    <circle cx="21.8" cy="21.2" r="19.6" fill="#EA9C43"/>
+    <path d="M4.7 23.8L22.8 39.2C17.2 39.2 11.4 36.4 7.5 32.2C5.1 29.7 4.2 26.5 4.7 23.8Z" fill="#C86E2C" opacity=".28"/>
+    <path d="M39.1 23.8C39.8 29.3 36.8 34.3 32.1 36.7C35.3 36.1 38.1 33.5 39.3 30.2C40 28.1 39.9 25.8 39.1 23.8Z" fill="#B96825" opacity=".30"/>
+    <path d="M6 20.7C6.4 12.4 12.9 6.2 21.6 4.9" fill="none" stroke="#9E4D20" stroke-width=".75" stroke-linecap="round" opacity=".42"/>
+    <circle cx="21.6" cy="20.8" r="17.5" fill="none" stroke="#F4CE59" stroke-width="3.2"/>
   </g>
-  <path transform="translate(15.5 29.2) scale(.02 -.02)" fill="#14122A" d="M441 2V-54Q441 -90 405 -90H260Q224 -90 224 -54V0H87Q51 0 51 36V153Q51 189 87 189H356Q369 189 375.5 197.5Q382 206 382 218Q382 235 375.5 243.0Q369 251 356 252L206 273Q136 284 93.5 319.5Q51 355 51 439V544Q51 622 96.5 666.5Q142 711 224 718V774Q224 810 260 810H405Q441 810 441 774V720H538Q574 720 574 684V565Q574 529 538 529H305Q278 529 278 499Q278 470 305 467L454 447Q501 440 536.0 422.5Q571 405 590.5 371.0Q610 337 610 281V176Q610 99 565.5 54.5Q521 10 441 2Z"/>
+  <path transform="translate(15.5 29.2) scale(.02 -.02)" fill="#F4CD50" stroke="#B97918" stroke-width=".22" stroke-linejoin="round" paint-order="stroke" d="M441 2V-54Q441 -90 405 -90H260Q224 -90 224 -54V0H87Q51 0 51 36V153Q51 189 87 189H356Q369 189 375.5 197.5Q382 206 382 218Q382 235 375.5 243.0Q369 251 356 252L206 273Q136 284 93.5 319.5Q51 355 51 439V544Q51 622 96.5 666.5Q142 711 224 718V774Q224 810 260 810H405Q441 810 441 774V720H538Q574 720 574 684V565Q574 529 538 529H305Q278 529 278 499Q278 470 305 467L454 447Q501 440 536.0 422.5Q571 405 590.5 371.0Q610 337 610 281V176Q610 99 565.5 54.5Q521 10 441 2Z"/>
 </svg>
