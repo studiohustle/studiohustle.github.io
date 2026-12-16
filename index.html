@@ -3901,6 +3901,30 @@ html .sty-edit { height: 28px; margin-bottom: 6px; box-shadow: inset 0 0 0 1.5px
 html .sty-edit:active { transform: translateY(5px); box-shadow: 0 1px 0 #7B54D6 !important; }
 /* Build 437: profile names never get "..." at normal lengths; fitNames() shrinks them instead */
 html .pp .evbp-h > b { min-width: 0; flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Build 439: floating Vault item card (Eatventure layout) */
+.vpop-bg { position: absolute; inset: 0; z-index: 25; background: rgba(14,10,30,.55); display: grid; place-items: center; padding: 16px; animation: vpopIn .16s ease-out; }
+@keyframes vpopIn { from { opacity: 0; } to { opacity: 1; } }
+.vpop { position: relative; width: min(332px, 100%); background: #fff; border-radius: 24px; padding: 18px 18px 22px; box-shadow: 0 10px 0 rgba(0,0,0,.12); }
+.vpop h3 { margin: 2px 0 16px; padding: 0 56px; text-align: center; font: 400 22px var(--display); color: #14122A; }
+.vpop .bp-x { position: absolute; top: 12px; right: 12px; }
+.vpop-row { display: grid; grid-template-columns: 112px minmax(0, 1fr); column-gap: 16px; align-items: start; }
+.vpop-row .vtile { cursor: default; width: 112px; padding: 8px 6px; box-shadow: 0 5px 0 #DCD6EE; }
+.vpop-row .vtile .vart { width: 84px; height: 84px; } .vpop-row .vtile b { font-size: 15px; }
+.vpop-row p { margin: 0; padding-top: 4px; min-height: 104px; font: 700 16px/1.32 var(--body); color: #8A84A3; text-wrap: pretty; }
+.vpop-row p b { color: #14122A; font-weight: 800; }
+.vpop-stat { margin-top: 16px; background: #F1EEF8; border-radius: 16px; padding: 10px 12px 12px; text-align: center; }
+.vpop-stat span { display: block; font: 600 13px var(--body); color: #8A84A3; }
+.vpop-stat b { font: 400 28px var(--display); color: #14122A; } .vpop-stat i { font-style: normal; color: #9C97B4; margin: 0 7px; } .vpop-stat em { font-style: normal; color: #2E9E5B; }
+.vpop-up { margin: 14px 0 7px; text-align: center; font: 600 14px var(--body); color: #8A84A3; }
+.vpop .vbtn { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 0 auto; width: 50%; height: 48px; border: 0; border-radius: 14px; background: #A77BFF; color: #fff; font: 400 22px var(--display); box-shadow: 0 6px 0 #7B54D6; cursor: pointer; }
+.vpop .vbtn img { width: 24px !important; height: 20px !important; }
+.vpop .vbtn:active { transform: translateY(5px); box-shadow: 0 1px 0 #7B54D6; }
+.vpop .vbtn:disabled { background: #C9C4DC; box-shadow: 0 6px 0 #A8A2C0; cursor: default; }
+#app:has(.vpop-bg) .tut-ptr { z-index: 27; } #app:has(.vpop-bg) #tut { z-index: 26; }
+/* Build 439: more room between the picture and the text, on every Vault card */
+.vpop-row { column-gap: 22px; }
+.vpop-row .vtile { box-sizing: border-box; }
+.vpop-row { column-gap: 19px; }
 </style>
 </head>
 <body>
@@ -5534,7 +5558,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 438, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 439, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -5623,7 +5647,7 @@ const TIPS = [
       if (open && sheetKey === 'vitem') return say('celebrating', 'Tap Free to unlock it!');
       return say('celebrating', open && sheetKey === 'vault' ? 'Your first Remote level is free! Tap the Remote for stronger Hype.' : 'Your first Remote level is free! Open the Vault to make Hype stronger.'); },
     show: () => vLv('remote') === 0 && (!!(S.coach || {}).hype || (S.stats.hypes || 0) > 0),
-    target: () => { const open = !$('scrim').hidden; if (open && sheetKey === 'vitem') return vaultSel === 'remote' ? $('sheet').querySelector('.vbuy') : null;
+    target: () => { const open = !$('scrim').hidden; if (open && sheetKey === 'vitem') return vaultSel === 'remote' ? document.querySelector('.vpop .vbuy') : null;
       return open && sheetKey === 'vault' ? $('sheet').querySelector('[data-vopen="remote"]') : tabTile('vault'); },
     inSheet: ['vault', 'vitem'], done: () => vLv('remote') >= 1 },
   { id: 'vault', text: () => say('celebrating', 'The Vault! Spend gems on upgrades that never reset. The Remote makes Hype stronger, and Gem Finder brings more gems.'),
@@ -5835,9 +5859,9 @@ const GOALS = [
   { id: 'build5', tier: 3, text: 'Build 5 blueprints', target: 5, val: () => st('bpBuilt'), gems: 500 },
   { id: 'vault100', tier: 2, text: 'Upgrade the Vault 100 times', target: 100, val: () => vsum(), gems: 100 },
   { id: 'vault200', tier: 3, text: 'Upgrade the Vault 200 times', target: 200, val: () => vsum(), gems: 400 },
-  { id: 'gems5k', tier: 2, text: 'Spend 5,000 gems', target: 5000, val: () => st('gemsSpent'), gems: 100 },
-  { id: 'gems50k', tier: 3, text: 'Spend 50,000 gems', target: 50000, val: () => st('gemsSpent'), gems: 500 },
-  { id: 'gems250k', tier: 3, text: 'Spend 250,000 gems', target: 250000, val: () => st('gemsSpent'), gems: 1500 },
+  { id: 'gems5k', tier: 2, text: 'Spend 2,500 gems', target: 2500, val: () => st('gemsSpent'), gems: 100 },
+  { id: 'gems50k', tier: 3, text: 'Spend 25,000 gems', target: 25000, val: () => st('gemsSpent'), gems: 500 },
+  { id: 'gems250k', tier: 3, text: 'Spend 100,000 gems', target: 100000, val: () => st('gemsSpent'), gems: 1500 },
   { id: 'sprint5', tier: 2, text: 'Finish top 5 in a Studio Sprint', target: 1, val: () => st('sprintTop5'), gems: 80 },
   { id: 'sprint5x10', tier: 3, text: 'Finish top 5 in 10 Studio Sprints', target: 10, val: () => st('sprintTop5'), gems: 400 },
   { id: 'don100', tier: 2, text: 'Donate 100 Style Tokens to your label', target: 100, val: () => st('donated'), gems: 50 },
@@ -8405,6 +8429,7 @@ function grant(id) {
   sfx(o.gemsOut ? 'gems' : 'bling'); save(); render();
 }
 function closeSheet() {
+  vpopClose();
   if (sheetKey === 'labels') LB.tab = 'home';   // Build 380: the label screen always reopens on Members
   const albumDone = !!document.querySelector('#sheet .album-pop');   // Build 308: starting the next run after an album gets confetti, like opening a new map
   styleModal = null; floatClose();
@@ -8579,7 +8604,7 @@ $('scrim').addEventListener('click', e => {
   if (e.target.closest('[data-tut-replay]')) { startTutorial(); track('tutorial-replay'); return; }
   const vb = e.target.closest('[data-vault]'); if (vb) return buyVault(vb.dataset.vault);
   const vo = e.target.closest('[data-vopen]'); if (vo) { vaultSel = vo.dataset.vopen; return openTab('vitem'); }
-  if (e.target.closest('[data-vback]') || (e.target === $('scrim') && sheetKey === 'vitem')) { backNav = true; return openTab('vault'); }
+  if (e.target.closest('[data-vback]') || e.target.hasAttribute('data-vpopbg') || (e.target === $('scrim') && sheetKey === 'vitem')) { backNav = true; return openTab('vault'); }
   if (e.target.closest('[data-backer-ad]')) { if (!backerOffer) return; backerEl && (backerEl._until = Date.now() + 60000); watchAd(() => payBacker()); return; }
   const tset = e.target.closest('[data-test-set]');
   if (tset) { const k = tset.dataset.testSet; tset.disabled = true; testCall('test_set', { item: k, enabled: !TESTG[k] }).then(r => { if (r) { TESTG = r.data; applyAutoCrew(); toast(`${k === 'golden_mic' ? 'Golden Mic' : 'Auto Crew'} ${TESTG[k] ? 'on' : 'off'} (test)`); } else toast("Couldn't reach the server"); render(); openTab('testaccess'); }); return; }
@@ -10145,7 +10170,24 @@ document.addEventListener('click', async e => {
   await frLoad(); if (ok && sheetKey === 'charts') { Charts.tab = 'friends'; await loadChart(); }
   if (sheetKey === 'charts' || sheetKey === 'profile' || sheetKey === 'labels') openTab(sheetKey);
 });
+const VDESC = { tip: n => `<b>${n}</b> chance a second bonus coin pops out`, piggy: n => `Bonus coins are worth <b>${n}</b>`, remote: n => `Hype boosts your income <b>${n}</b>`,
+  gem: n => `<b>${n}</b> chance the Backer offers gems instead of cash`, pouch: n => `Every Backer gem offer has <b>${n}</b>`, night: n => `Crew keep earning <b>${n}</b> longer while you're away`,
+  tv: n => `Each Hype ad lasts <b>${n}</b>`, cap: n => `Hype stacks up to <b>${n}</b>`, ot: n => `Away earnings are worth <b>${n}</b>`, case: n => `Backer cash offers are <b>${n}</b> bigger`,
+  seed: n => `New maps and events start with cash for <b>${n}</b> on your first station` };
+const vpopClose = () => document.querySelectorAll('.vpop-bg').forEach(e => e.remove());
+function vaultPop() {
+  vpopClose(); const v = VAULT.find(x => x.id === vaultSel); if (!v) return;
+  const L = vLv(v.id), c = vaultCost(v), now = v.show(v.fx(L), L), nxt = c != null ? v.show(v.fx(L + 1), L + 1) : null;
+  const what = L && VDESC[v.id] ? VDESC[v.id](now) : esc(v.what) + '.';
+  const d = document.createElement('div'); d.className = 'vpop-bg'; d.dataset.vpopbg = '';
+  d.innerHTML = `<div class="vpop" role="dialog" aria-label="${esc(v.name)}"><h3>${esc(v.name)}</h3><button class="bp-x" data-vback aria-label="Close">${XSVG}</button>
+    <div class="vpop-row"><div class="vtile"><span class="vart">${vArt(v.icon, 84)}</span><b>${c == null ? 'MAX' : L ? 'Level ' + L : 'Locked'}</b></div><p>${what}</p></div>
+    <div class="vpop-stat"><span>${VLABEL[v.id]}</span><b>${now}${nxt ? `<i>\u203A</i><em>${nxt}</em>` : ''}</b></div>
+    ${c == null ? '<p class="vpop-up">Maxed out</p>' : `<p class="vpop-up">${L ? 'Upgrade' : 'Unlock'}</p><button class="vbtn vbuy${S.gems < c ? ' short' : ''}" data-vault="${v.id}" ${S.gems < c ? 'disabled' : ''}>${c ? GEM_MINI + c : 'Free'}</button>`}</div>`;
+  $('scrim').appendChild(d);   // inside the scrim so the scrim's click handler (buy, close) sees its taps
+}
 function openTab(tab) {
+  vpopClose();
   if (tab === 'labels' && S.lbSeen !== dayKey()) { S.lbSeen = dayKey(); save(); }
   const inShop = !$('scrim').hidden && (['shop', 'inv'].includes(sheetKey) || (sheetKey === 'style' && (tab === 'sbox' || tab === 'sbox-odds')) || (sheetKey === 'labels' && tab === 'sbox-odds')) || (sheetKey === 'pass' && tab.startsWith('pay:'));
   if (inShop && SHOP_FLOAT(tab)) floatNext = true;              // open as a floating card over the Shop
@@ -10172,8 +10214,8 @@ function openTab(tab) {
       return `<div class="row"><span class="ric">${svgIc(st.icon, '#F4F1EA', 20)}</span><span class="rt"><b>${st.crew}</b><span>${unlocked ? 'Runs ' + st.name + ' for you' : 'Unlock ' + st.name + ' first'}</span></span>${right}</div>`;
     }).join('');
     openSheet(`<div class="sheet-head"><h2>Crew</h2>${closeBtn()}</div>${crewTabs('crew')}<div class="pscroll">${rows}</div>`);
-  } else if (tab === 'vault') {
-    S.vaultSeen = true;
+  } else if (tab === 'vault' || tab === 'vitem') {
+    S.vaultSeen = true; const _vsc = $('sheet').querySelector('.pscroll'), _vtop = _vsc && ['vault', 'vitem'].includes(sheetKey) ? _vsc.scrollTop : 0;
     const tiles = VAULT.map(v => {
       const L = vLv(v.id), c = vaultCost(v), can = c != null && S.gems >= c;
       return `<button class="vtile ${L ? '' : 'locked'}" data-vopen="${v.id}" aria-label="${v.name}">${can ? `<span class="vcan">${UP}</span>` : ''}
@@ -10181,7 +10223,9 @@ function openTab(tab) {
     }).join('');
     openSheet(`<div class="sheet-head"><h2>Vault</h2>${closeBtn()}</div><div class="pscroll"><div class="vgrid">${tiles}</div>
       <p class="vnote">Permanent upgrades. They never reset, not on new maps and not when you drop an album.</p></div>`);
-  } else if (tab === 'vitem') {
+    { const sc = $('sheet').querySelector('.pscroll'); if (sc && _vtop) sc.scrollTop = _vtop; }
+    if (tab === 'vitem') vaultPop();
+  } else if (tab === 'vitem-old') {
     const v = VAULT.find(x => x.id === vaultSel); if (!v) return openTab('vault');
     const L = vLv(v.id), c = vaultCost(v), now = v.show(v.fx(L), L), nxt = c != null ? v.show(v.fx(L + 1), L + 1) : null;
     openSheet(`<div class="sheet-head"><h2>${v.name}</h2>${headBtns('data-vback')}</div>
