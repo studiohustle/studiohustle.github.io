@@ -3925,6 +3925,31 @@ html .pp .evbp-h > b { min-width: 0; flex: 1 1 auto; white-space: nowrap; overfl
 .vpop-row { column-gap: 22px; }
 .vpop-row .vtile { box-sizing: border-box; }
 .vpop-row { column-gap: 19px; }
+/* Build 442: rank and weekly XP goal as matching pills */
+.lb-pills { display: inline-grid; grid-auto-rows: 26px; gap: 5px; justify-self: start; align-self: flex-start; }
+.lb-pill { display: flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px 0 6px; border-radius: 9px; box-sizing: border-box; white-space: nowrap; }
+.lb-pill em { font: 800 12.5px/1 var(--body); font-style: normal; }
+.lb-pill-r { background: #EEEDF5; color: #3B3856; }
+.lb-pill-r .crk { width: 18px !important; height: 18px; display: inline-flex; margin: 0 !important; } .lb-pill-r .crk svg { width: 18px; height: 18px; margin: 0; }
+.lb-pill-r .crk-r, .lb-pill-r .crk-n { display: none !important; }
+.lb-pill-r .v2any { width: 18px; height: 18px; flex: none; margin: 0; }
+.lb-pill-x { background: #EFE9FF; color: #6A44C9; }
+.lb-pill-x svg { width: 18px; height: 15px; flex: none; }
+.lb-goalt { color: #6A44C9; font-weight: 800; }
+.lb-vgoal { display: flex; justify-content: center; margin: 10px 0 0; }
+/* Build 442: pink gem cards get a deep-pink ledge instead of the old green one */
+html #sheet .card.green.gemcard:not(.boostcard) { --edge: #8E2253; }
+/* Build 442: Labels stay hidden for new players until their first album */
+#app[data-nt="3"] #labelsBtn { display: none !important; }
+/* Build 442: style icons sit after the label name, sized to the title */
+.v2row .v2h { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.v2row .v2h > b { font: 800 17px var(--body); color: #14122A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.v2row .v2th { min-height: 0; margin: 0; gap: 4px; flex: none; }
+.v2row .v2th .tgi { width: 20px; height: 20px; border-radius: 6px; box-shadow: 0 1.5px 0 rgba(0,0,0,.25); }
+.v2row .v2th .tgi svg { width: 13px; height: 13px; }
+.v2row .lb-pills { margin-top: 4px; }
+/* Build 442: the name line runs across the top of the card, over the Join button's column (the button sits lower) */
+.lb-drow .v2h { margin-right: calc(-84px - 12px); position: relative; z-index: 1; }
 </style>
 </head>
 <body>
@@ -5558,7 +5583,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 440, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 442, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -5599,11 +5624,11 @@ const TUT = [
 ];
 // ---- Build 429: brand-new players see the screen fill in as they learn. Stage 0: stations, Crew, Career. 1 (first hire): Goals, Gifts.
 // 2 (core steps done): Shop, Style, Hype. 3 (first map): everything. Players from before this build never have S.ntut, so nothing changes for them.
-const NT_KEYS = { 1: ['goals', 'crate'], 2: ['shop', 'style', 'hype'], 3: ['vault', 'pass', 'charts', 'events', 'labels'] };
+const NT_KEYS = { 1: ['goals', 'crate'], 2: ['shop', 'style', 'hype'], 3: ['vault', 'pass', 'charts', 'events'], 4: ['labels'] };
 const NT_EL = { goals: '#goalsBtn', crate: '#crateBtn', shop: '#shopBtn', style: '.tab[data-tab="style"]', hype: '#hypeBtn', vault: '#vaultTab', pass: '#passBtn', charts: '#chartsBtn', events: '#eventsBtn', labels: '#labelsBtn' };
 const NT_LATE = ['remote', 'vault', 'pass', 'events', 'charts', 'album1'];   // tips that wait for the first map
 let lastStTap = 0;
-const ntStage = () => S.ntut !== 1 || (S.maxLoc || 0) >= 1 || (S.loc || 0) >= 1 || (S.albums || 0) > 0 ? 3 : S.tut >= TUT.length ? 2 : (S.stats.hires || 0) > 0 ? 1 : 0;
+const ntStage = () => S.ntut !== 1 || (S.albums || 0) > 0 ? 4 : (S.maxLoc || 0) >= 1 || (S.loc || 0) >= 1 ? 3 : S.tut >= TUT.length ? 2 : (S.stats.hires || 0) > 0 ? 1 : 0;
 const ntQuiet = () => S && S.ntut === 1 && ntStage() < 2;   // no pop-ups (daily reward, feedback) during the core steps
 const ntSkipOffer = () => { const st = tutLocked(); return S.ntut === 1 && !S.ntSkip && !!st && S.cash < st.unlock && tutShownAt && Date.now() - tutShownAt > 8000 && S.cash < st.unlock * .7; };
 function ntApply() {
@@ -5638,7 +5663,7 @@ const TIPS = [
       ['pass', 'celebrating', 'New! The Backstage Pass gives free rewards as you play. Check it out!', () => $('passBtn'), []],
       ['charts', 'explaining', 'New! The Charts show how you rank against other artists.', () => $('chartsBtn'), ['charts']],
       ['events', 'explaining', 'New! Events run all the time with their own rewards. Take a look!', () => $('eventsBtn'), []],
-      ['labels', 'explaining', 'New! Labels are teams of artists. Join one to earn rewards together!', () => $('labelsBtn'), []],
+      ['labels', 'celebrating', 'New! Your first album unlocked Labels. Team up with friends for rewards and a big profit boost!', () => $('labelsBtn'), []],
     ].map(([k, pose, line, target, also]) => ({ id: 'nt_' + k, nt: true, also, text: () => say(pose, line), target,
       show: () => S.ntut === 1 && !!(S.ntNew || {})[k] && ntStage() >= +Object.keys(NT_KEYS).find(g => NT_KEYS[g].includes(k)) && (k !== 'shop' || !!$('shopBtn')),
       done: () => !(S.ntNew || {})[k] })),
@@ -7744,7 +7769,7 @@ let lbRwAt = 0;
 setInterval(() => { if (!document.hidden && S && S.onboarded && Date.now() - lbRwAt > 9 * 60000) { lbRwAt = Date.now(); lbRewardsCheck(); } }, 60000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && S && S.onboarded && Date.now() - lbRwAt > 60000) { lbRwAt = Date.now(); lbRewardsCheck(); } });
 function lbRwNext() { if (!LB_RWQ.length || tutActive() || !$('boxPop').hidden || !$('scrim').hidden) return; const f = LB_RWQ.shift(); f(); }
-const LB_XP_SOURCES = [['Drop an album', '+100 XP'], ['Finish a set of daily tasks', '+30 XP'], ['Play the long event', 'up to +600 XP'], ['Send a labelmate Hype', '+10 XP']];
+const LB_XP_SOURCES = [['Drop an album', '+100 XP'], ['Finish a set of daily tasks', '+30 XP'], ['Send a labelmate Hype', '+10 XP']];
 // Build 261 prototype: duplicates give Style Tokens; tokens are donated to your label at 1 token = 1 Label XP (no daily limit).
 // The server keeps the token balance (SRV_BOX): it rolls boxes, credits duplicates and deducts donations, so an edited save can't mint tokens.
 const TK_IC = (sz = 22) => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#B18CFF" stroke="#1B1830" stroke-width="2"/><circle cx="12" cy="12" r="6.2" fill="#8F66F5"/><path d="M12 7.6 l1.3 2.9 3.1.3 -2.4 2 .8 3 -2.8-1.6 -2.8 1.6 .8-3 -2.4-2 3.1-.3z" fill="#fff"/></svg>`;
@@ -7762,6 +7787,16 @@ const LB = { st: null, list: null, chart: null, status: 'idle', err: '', tab: 'h
 // Build 326: labels ask for a rank, not an album count. The server still stores albums (each album rank is just a count).
 const LB_MINS = [0, ...TITLES.filter(t => t[0] > 0 && !t[1]).map(t => t[0])];   // 0, Signed 1, Silver 3 ... Mythic 500
 const lbRk = n => LB_MINS.includes(n) ? titleOf(n, 99)[2] : n + ' albums';   // an odd old value still reads honestly
+const LB_GOALS = [0, 500, 1000, 1500, 2000, 3000, 5000];
+const LB_BOLT = '<svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="currentColor"/></svg>';
+function lbGoalNote(g) {   // what a label can reach at this goal in a 4-week stretch
+  if (!g) return 'Set a goal and it shows on your label card so players know what you expect.';
+  const top = lbXpAt(LB_MAX), n = Math.ceil(top / (4 * g));
+  if (n <= 10) return n === 10 ? `A full label of 10 needs about ${fmtN(g)} each to reach Level&nbsp;${LB_MAX}.` : `A label of ${n} needs about ${fmtN(g)} each to reach Level&nbsp;${LB_MAX}.`;
+  let L = 1; while (L < LB_MAX && lbXpAt(L + 1) <= 40 * g) L++;
+  return `At ${fmtN(g)} each, a full label of 10 reaches about Level&nbsp;${L}.`;
+}
+const lbPills = d => `<span class="lb-pills"><span class="lb-pill lb-pill-r">${d.min_albums ? `${rankEmblem(d.min_albums, 99, 18)}<em>${lbRk(d.min_albums)}+</em>` : '<i class="v2any"></i><em>Any rank</em>'}</span>${d.week_goal ? `<span class="lb-pill lb-pill-x">${LB_BOLT}<em>${fmtN(d.week_goal)} XP / week</em></span>` : ''}</span>`;
 const lbReq = (n, sz = 14) => n ? `<span class="lb-req">${LB_MINS.includes(n) ? rankEmblem(n, 99, sz) : ''}<b>${lbRk(n)}+</b></span>` : '';
 const lbNeed = n => `Needs ${lbRk(n)}`;
 const LB_HYPES = 3;   // Hypes a day, each to a different labelmate; reset at local midnight
@@ -8017,7 +8052,7 @@ function lbModal() {
     return `<div class="lb-modal" data-lbmodalbg><div class="lb-mc lbinfo" role="dialog" aria-label="Label info"><div class="lb-mc-h"><b>Label Info</b><button class="lb-x gx fx" data-lbmodalx aria-label="Close">${GAME_X}</button></div>${lbAbout(M)}<div class="lb-mc-scroll">
       <div class="lb-mc-row"><span>Label settings${lbIsOwner() ? '' : ' <small>owner only</small>'}</span><button class="lb-ibtn" data-lbsettings aria-label="Label settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
       <div class="lb-mc-row"><span>Label code: <b>${M.code}</b></span><button class="lb-ibtn" data-lbcopy aria-label="Copy label code"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></div>
-      <div class="lb-mc-row lb-mc-meta"><span>${M.open ? 'Open' : 'Private'} · ${M.min_albums ? `${lbReq(M.min_albums)} to join` : 'Any rank can join'}</span></div>
+      <div class="lb-mc-row lb-mc-meta"><span>${M.open ? 'Open' : 'Private'} · ${M.min_albums ? `${lbReq(M.min_albums)} to join` : 'Any rank can join'}${M.week_goal ? ` · <b class="lb-goalt">${fmtN(M.week_goal)} XP a week</b>` : ''}</span></div>
       <div class="lb-mc-txt">
         <p>Everything you already do earns Label XP: albums <b>+100</b>, daily tasks <b>+30</b>, Hype <b>+10</b>.</p>
         ${SRV_BOX ? '<p>You can also donate Style Tokens from duplicate outfits: <b>1 token = 1 XP</b>.</p>' : ''}
@@ -8056,6 +8091,8 @@ function lbModal() {
       <div class="lb-set"><label for="lbSetDesc" class="lb-setl">Description <span class="tgcount" id="lbDescN">${(C.descr || '').length}/${LB_DESC_MAX}</span></label><textarea id="lbSetDesc" class="lb-desc-in" maxlength="${LB_DESC_MAX}" placeholder="What is your label about?" ${ro ? 'disabled' : ''}>${esc(C.descr || '')}</textarea></div>
       <div class="lb-set"><label class="lb-setl">Tags <span class="tgcount">${C.tags.length}/3 selected</span></label><p class="tgnote">Pick up to 3.</p><div class="tgpick">${Object.keys(LB_TAGS).map(k => `<button class="tg ${C.tags.includes(k) ? 'on' : ''}" data-lbtag="${k}" ${ro ? 'disabled' : ''}><i style="background:${LB_TAGS[k][1]}"><svg viewBox="0 0 24 24">${LB_TAGS[k][2]}</svg></i>${LB_TAGS[k][0]}</button>`).join('')}</div></div>
       <div class="lb-set"><label>Rank needed to join</label><div class="lb-step lb-rstep"><button class="lb-ibtn" data-lbstep="-1" ${ro || !C.min ? 'disabled' : ''} aria-label="Lower rank">−</button><span class="lb-rpick">${C.min ? rankEmblem(C.min, 99, 36) : ''}<b>${C.min ? lbRk(C.min) : 'Any rank'}</b><small>${C.min ? `${C.min} album${C.min === 1 ? '' : 's'}+` : 'No minimum'}</small></span><button class="lb-ibtn" data-lbstep="1" ${ro || C.min >= LB_MINS[LB_MINS.length - 1] ? 'disabled' : ''} aria-label="Higher rank">+</button></div></div>
+      <div class="lb-set"><label>Weekly XP goal</label><div class="lb-step lb-rstep lb-gstep"><button class="lb-ibtn" data-lbgstep="-1" ${ro || !C.goal ? 'disabled' : ''} aria-label="Lower goal">−</button><span class="lb-rpick"><b>${C.goal ? fmtN(C.goal) + ' XP' : 'No goal'}</b><small>${C.goal ? 'per member, per week' : 'Members play at their own pace'}</small></span><button class="lb-ibtn" data-lbgstep="1" ${ro || C.goal >= LB_GOALS[LB_GOALS.length - 1] ? 'disabled' : ''} aria-label="Higher goal">+</button></div>
+        <p class="lb-set-note">${lbGoalNote(C.goal)}</p></div>
       <div class="lb-set"><label>Who can join</label><div class="segtabs lb-tabs2">${[[true, 'Open'], [false, 'Private']].map(([v, l]) => `<button class="stab ${C.open === v ? 'on' : ''}" data-lbsetopen="${v}" ${ro ? 'disabled' : ''}>${l}</button>`).join('')}</div>
         <p class="lb-set-note">${C.open ? (C.min ? `Anyone ${lbRk(C.min)} or higher can join from the Labels list.` : 'Anyone can join from the Labels list.') : `Only players with your label code${C.min ? ` (and ${lbRk(C.min)} or higher)` : ''} can join.`}</p></div>
       ${ro ? '' : `<div class="lb-mc-row"><span>New label code <small>old code stops working</small></span><button class="lb-btn2 sm" data-lbnewcode>Reset</button></div>
@@ -8108,9 +8145,8 @@ function lbCharts() {
 function lbDiscover() {   // Build 242: simpler "not in a label" screen
   const free = !(LB.st && LB.st.created > 0), list = LB.list || [];
   const row = (d, inv) => `<div class="crow lb-drow v2row ${inv ? 'lb-inv' : ''}" data-lbview="${esc(d.id)}" role="button">${lbBadge({ color: d.color, glyph: d.glyph }, 56)}
-      <span class="v2"><b>${esc(d.name)}</b><span class="v2m">${inv ? esc(cleanName(d.from || 'A member')) + ' invited you' : `Level ${d.level} · ${d.members}/10 members`}</span>
-        <span class="v2r">${d.min_albums ? `${rankEmblem(d.min_albums, 99, 22)}<em>${lbRk(d.min_albums)}+</em>` : '<i class="v2any"></i><em class="any">Any rank</em>'}</span>
-        <span class="v2t">${lbTags(d).map(lbTagDot).join('')}</span></span>
+      <span class="v2"><span class="v2h"><b>${esc(d.name)}</b>${lbTags(d).length ? `<span class="v2t v2th">${lbTags(d).map(lbTagDot).join('')}</span>` : ''}</span><span class="v2m">${inv ? esc(cleanName(d.from || 'A member')) + ' invited you' : `Level ${d.level} · ${d.members}/10 members`}</span>
+        ${lbPills(d)}</span>
       ${inv ? `<button class="hire" data-lbjoin="${esc(d.id)}" ${d.members >= 10 ? 'disabled' : ''}>${d.members >= 10 ? 'Full' : 'Join'}</button><button class="lb-dec" data-lbdecline="${esc(d.id)}" aria-label="Decline">${LB_X}</button>`
         : !inv && (S.albums || 0) < d.min_albums ? `<button class="hire lb-locked" disabled>Locked</button>` : `<button class="hire" data-lbjoin="${esc(d.id)}">Join</button>`}</div>`;
   return `<div class="lb-disc">
@@ -8181,7 +8217,7 @@ async function lbAct(fn, body, done) {
   await lbLoad(true); lbRefresh(); return r;
 }
 document.addEventListener('click', async e => {
-  const t = e.target.closest('[data-lbretry],[data-lbkick],[data-lbkickgo],[data-lbkickno],[data-lbmodal],[data-lbmodalx],[data-lbdongo],[data-lbdoninfo],[data-lbhypehint],[data-lbclaim],[data-lbsettings],[data-lbstep],[data-lbsetopen],[data-lbtag],[data-lbctag],[data-lbsetglyph],[data-lbsetcolor],[data-lbsave],[data-lbnewcode],[data-lbtab],[data-lbmember],[data-lbhype],[data-lbcopy],[data-lbleave],[data-lbleavego],[data-lbcreate],[data-lbinvite],[data-lbfind],[data-lbjoin],[data-lbglyph],[data-lbcolor],[data-lbopen],[data-lbmake],[data-lbback],[data-lbreport],[data-lbsendreport]');
+  const t = e.target.closest('[data-lbretry],[data-lbkick],[data-lbkickgo],[data-lbkickno],[data-lbmodal],[data-lbmodalx],[data-lbdongo],[data-lbdoninfo],[data-lbhypehint],[data-lbclaim],[data-lbsettings],[data-lbstep],[data-lbgstep],[data-lbsetopen],[data-lbtag],[data-lbctag],[data-lbsetglyph],[data-lbsetcolor],[data-lbsave],[data-lbnewcode],[data-lbtab],[data-lbmember],[data-lbhype],[data-lbcopy],[data-lbleave],[data-lbleavego],[data-lbcreate],[data-lbinvite],[data-lbfind],[data-lbjoin],[data-lbglyph],[data-lbcolor],[data-lbopen],[data-lbmake],[data-lbback],[data-lbreport],[data-lbsendreport]');
   if (!t) { if (e.target.matches('[data-lbmodalbg]')) { LB.modal = null; openTab('labels'); } return; }
   const D = t.dataset, sn = $('lbSetName'); if (sn && LB.set) LB.set.name = sn.value.slice(0, 18); const sd = $('lbSetDesc'); if (sd && LB.set) LB.set.descr = sd.value.slice(0, LB_DESC_MAX);
   const nm = $('lbName'); if (nm) LB.create.name = nm.value.trim().slice(0, 18); const nd = $('lbNewDesc'); if (nd) LB.create.descr = nd.value.slice(0, LB_DESC_MAX);
@@ -8201,7 +8237,8 @@ document.addEventListener('click', async e => {
   if (D.lbclaim !== undefined) { if (t.disabled) return;
     return lbAct('lb_claim', {}, d => { const r = lbPay(d.season, d.level); if (SRV_BOX && d.inv && sboxState().synced) sboxState().inv = Object.assign({ small: 0, big: 0, event: 0, label: 0 }, d.inv); toast(`Level ${d.level} reward: ${r.t}`); sfx('reward'); }); }
   if (D.lbcopy !== undefined) { const c = (lbL() || {}).code || ''; try { await navigator.clipboard.writeText(c); toast('Label code ' + c + ' copied'); } catch (er) { toast('Label code: ' + c); } return; }
-  if (D.lbsettings !== undefined) { const M = lbL(); LB.set = { name: M.name, min: M.min_albums, open: M.open, descr: M.descr || '', tags: lbTags(M), color: M.color, glyph: M.glyph }; LB.modal = 'settings'; return openTab('labels'); }
+  if (D.lbsettings !== undefined) { const M = lbL(); LB.set = { name: M.name, min: M.min_albums, goal: M.week_goal || 0, open: M.open, descr: M.descr || '', tags: lbTags(M), color: M.color, glyph: M.glyph }; LB.modal = 'settings'; return openTab('labels'); }
+  if (D.lbgstep) { if (t.disabled) return; const i = Math.max(0, LB_GOALS.indexOf(LB.set.goal)); LB.set.goal = LB_GOALS[Math.max(0, Math.min(LB_GOALS.length - 1, i + +D.lbgstep))]; return openTab('labels'); }
   if (D.lbstep) { if (t.disabled) return; const i = Math.max(0, LB_MINS.findIndex(v => v >= LB.set.min)); LB.set.min = LB_MINS[Math.max(0, Math.min(LB_MINS.length - 1, i + +D.lbstep))]; return openTab('labels'); }
   if (D.lbtag) { if (t.disabled) return; const T = LB.set.tags, i = T.indexOf(D.lbtag); if (i >= 0) T.splice(i, 1); else if (T.length >= 3) { sfx('tap'); return toast('Pick up to 3 tags. Tap one to remove it'); } else T.push(D.lbtag);
     const pn = document.querySelector('.lb-mc-scroll') || document.querySelector('.lb-mc'), sc = pn ? pn.scrollTop : 0; openTab('labels'); const p2 = document.querySelector('.lb-mc-scroll') || document.querySelector('.lb-mc'); if (p2) p2.scrollTop = sc; return; }
@@ -8211,7 +8248,7 @@ document.addEventListener('click', async e => {
   if (D.lbsetopen) { if (t.disabled) return; LB.set.open = D.lbsetopen === 'true'; return openTab('labels'); }
   if (D.lbsave !== undefined) { const n = LB.set.name.trim(), renamed = n !== lbL().name;
     if (renamed && S.gems < 500) return toast('Renaming costs 500 gems');
-    return lbAct('lb_settings', { name: n, open: LB.set.open, min_albums: LB.set.min, descr: LB.set.descr.trim(), tags: LB.set.tags, color: LB.set.color, glyph: LB.set.glyph }, d => { if (d.renamed) { S.gems -= 500; bumpRev(); save(); render(); }
+    return lbAct('lb_settings', { name: n, open: LB.set.open, min_albums: LB.set.min, week_goal: LB.set.goal, descr: LB.set.descr.trim(), tags: LB.set.tags, color: LB.set.color, glyph: LB.set.glyph }, d => { if (d.renamed) { S.gems -= 500; bumpRev(); save(); render(); }
       LB.modal = 'info'; toast(d.renamed ? 'Label renamed' : 'Label settings saved'); sfx('reward'); }); }
   if (D.lbnewcode !== undefined) return lbAct('lb_newcode', {}, () => toast('New label code made. The old one stops working'));
   if (D.lbkick !== undefined) { LB.modal = 'kick'; LB.kickAt = Date.now() + 3000; openTab('labels');
@@ -8282,7 +8319,7 @@ function lbPage() {
   const why = d.mine ? '' : inLabel ? 'Leave your label to join another' : d.members >= 10 ? 'This label is full' : !d.open && !d.invited ? 'Private: join with the label code or an invite' : short ? `${lbNeed(d.min_albums)} · ${d.min_albums - (S.albums || 0)} more album${d.min_albums - (S.albums || 0) === 1 ? '' : 's'}` : '';
   return openSheet(`<div class="sheet-head"><h2>Label</h2>${back}</div>
     <div class="lb-vhead">${lbBadge({ color: d.color, glyph: d.glyph }, 64)}<span class="rt"><b>${esc(d.name)}</b><span>Level ${d.level}<br>Label All Profit <em>x${lbMult(d.level)}</em></span></span>${d.mine ? `<button class="hire lb-vjoin" data-tab-go="labels">Open</button>` : `<button class="hire lb-vjoin" data-lbjoin="${esc(d.id)}" ${canJoin ? '' : 'disabled'}>${d.invited && canJoin ? 'Accept' : 'Join'}</button>`}</div>${!d.mine && why ? `<p class="cnote lb-vwhy">${why}</p>` : ''}${lbAbout(d)}
-    <div class="lb-pm-stats lb-vstats"><div><b>${d.members}/10</b><span>Members</span></div><div><b>${lbXpShort(d.week_xp)}</b><span>XP this week</span></div><div><b>${d.open ? 'Open' : 'Private'}</b><span>${d.min_albums ? lbReq(d.min_albums) : 'Any rank'}</span></div></div>
+    <div class="lb-pm-stats lb-vstats"><div><b>${d.members}/10</b><span>Members</span></div><div><b>${lbXpShort(d.week_xp)}</b><span>XP this week</span></div><div><b>${d.open ? 'Open' : 'Private'}</b><span>${d.min_albums ? lbReq(d.min_albums) : 'Any rank'}</span></div></div>${d.week_goal ? `<p class="lb-vgoal"><span class="lb-pill lb-pill-x">${LB_BOLT}<em>Weekly goal: ${fmtN(d.week_goal)} XP per member</em></span></p>` : ''}
     <div class="lb-lhead lb-vlh"><b>Members</b><span>Season XP</span></div>
     <div class="lb-mlist">${(d.roster || []).map((m, i) => `<div class="lb-m"><span class="lb-mr">${i + 1}</span>
       <span class="rt"><b><span class="nm">${esc(cleanName(m.name))}</span><i class="ondot ${isOnline(m) ? 'on' : ''}"></i></b><span>${m.role === 'owner' ? '<em>Owner</em> · ' : ''}${m.albums} albums</span></span>
