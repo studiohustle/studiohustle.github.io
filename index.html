@@ -3984,6 +3984,26 @@ html .sheet.lbfull .cr-foot > * { margin: 0 !important; }
 html .sheet.lbfull .cr-foot .cr-note { color: rgba(255,255,255,.78) !important; opacity: 1 !important; }
 html #sheet .sec.cr-sec { padding-top: 0 !important; border-top: 0 !important; margin-top: -4px !important; }
 html #sheet .sec.cr-sec > h3 { margin-top: 0 !important; }
+/* Build 446: "keep tapping here" — the ring pulses and a hand taps the station */
+html .tut-ptr.tap { animation: tapRing 1s ease-in-out infinite; }
+@keyframes tapRing { 0%, 100% { box-shadow: 0 0 0 3px #FFC94A, 0 0 0 5px rgba(120,80,0,.25), 0 0 16px 6px rgba(255,201,74,.45); } 50% { box-shadow: 0 0 0 5px #FFC94A, 0 0 0 7px rgba(120,80,0,.25), 0 0 30px 14px rgba(255,201,74,.75); } }
+.tut-ptr .tap-hand { display: none; }
+.tut-ptr.tap .tap-hand { display: block; position: absolute; right: 8%; bottom: -14px; width: 40px; height: 46px; transform-origin: 30% 10%; animation: tapHand 1s ease-in-out infinite; filter: drop-shadow(0 3px 0 rgba(0,0,0,.25)); }
+.tut-ptr.tap .tap-hand svg { width: 100%; height: 100%; display: block; }
+@keyframes tapHand { 0%, 100% { transform: translate(0, 0) scale(1); } 40% { transform: translate(-3px, -9px) scale(1.04); } 55% { transform: translate(0, 0) scale(.92); } }
+@media (prefers-reduced-motion: reduce) { html .tut-ptr.tap, .tut-ptr.tap .tap-hand { animation: none; } }
+/* Build 446: glove sits bottom-left of the station, pointing up at it */
+.tut-ptr.tap .tap-hand { right: auto; left: 6%; bottom: -22px; width: 42px; height: 49px; transform-origin: 50% 90%; animation: tapGlove 1s ease-in-out infinite; }
+@keyframes tapGlove { 0%, 100% { transform: rotate(-18deg) translate(0, 0); } 40% { transform: rotate(-18deg) translate(0, -8px); } 55% { transform: rotate(-18deg) translate(0, 1px) scale(.93); } }
+.tut-ptr.tap .tap-hand { left: 7%; bottom: 4px; width: 46px; height: 54px; z-index: 2; }
+/* Build 446: rounder cartoon glove, pointing up-right at the station */
+.tut-ptr.tap .tap-hand { left: 6%; bottom: 2px; width: 42px; height: 57px; transform-origin: 40% 95%; animation: tapGlove2 1s ease-in-out infinite; }
+@keyframes tapGlove2 { 0%, 100% { transform: translate(0, 0); } 40% { transform: translate(3px, -9px); } 55% { transform: translate(0, 1px) scale(.93); } }
+.tut-ptr.tap .tap-hand { left: 4%; bottom: 0; width: 46px; height: 63px; }
+.tut-ptr.tap .tap-hand { left: 4%; bottom: 2px; width: 48px; height: 60px; }
+.tut-ptr.tap .tap-hand { left: 3%; bottom: 0; width: 44px; height: 54px; filter: drop-shadow(0 3px 0 rgba(0,0,0,.22)); }
+.tut-ptr.tap .tap-hand img { width: 100%; height: 100%; display: block; object-fit: contain; }
+.tut-ptr.tap .tap-hand { width: 52px; height: 63px; left: 2%; bottom: -2px; }
 </style>
 </head>
 <body>
@@ -5617,7 +5637,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 445, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 446, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -5632,22 +5652,27 @@ const say = (pose, text) => ({ pose, text });   // Maya's pose for a line: 'expl
 const TUT = [
   { text: () => say('explaining', 'Hey, superstar! I\u2019m Maya, your manager. You bring the sound\u2060\u2014\u2060I\u2019ll help you build the career. Let\u2019s make your first track!'), noTarget: true, done: () => false, info: 'Let\u2019s do it' },   // intro: waits for the button
   { text: () => S.ntut === 1 && tutShownAt && Date.now() - tutShownAt > 20000 ? say('thinking', `Tap the ${tutFirst().name}! Press and hold it to keep the music going.`)
-      : say('explaining', S.ntut === 1 ? `Tap the ${tutFirst().name} to make your first track!` : `Let's get your first track going! Tap the ${tutFirst().name} to earn. Hold it to keep going.`), target: () => stBtn(tutFirst()), done: () => tutTapped > 0 },   // your own tap, not crew income
+      : say('explaining', S.ntut === 1 ? `Tap the ${tutFirst().name} to make your first track!` : `Let's get your first track going! Tap the ${tutFirst().name} to earn. Hold it to keep going.`), target: () => stBtn(tutFirst()), tap: () => true, done: () => tutTapped > 0 },   // your own tap, not crew income
   { text: () => { if ($('pop').hidden) return say('celebrating', `Nice work! Tap the ${(def(S.selected) || tutFirst()).name} again to see its upgrades.`);
       const st = def(S.selected) || tutFirst(), c = buyPlan(st).cost;
-      return S.cash >= c ? say('explaining', 'Tap Upgrade. Higher levels earn more.') : say('thinking', `Let's earn ${fmt(c)} first, then tap Upgrade.`); },
-    target: () => $('pop').hidden ? stBtn(def(S.selected) || tutFirst()) : $('upBtn'), done: () => S.stats.upgrades > tutBase().upgrades },
+      return S.cash >= c ? say('explaining', 'Tap Upgrade. Higher levels earn more.') : say('thinking', `Keep tapping the ${st.name} to earn ${fmt(c)}, then tap Upgrade.`); },
+    target: () => { const st = def(S.selected) || tutFirst(); return $('pop').hidden || S.cash < buyPlan(st).cost ? stBtn(st) : $('upBtn'); },
+    tap: () => { const st = def(S.selected) || tutFirst(); return $('pop').hidden || S.cash < buyPlan(st).cost; },
+    done: () => S.stats.upgrades > tutBase().upgrades },
   { text: () => { const st = tutLocked(); if (S.cash >= st.unlock) return say('explaining', `You're ready! Tap ${st.name} to unlock it.`);
       if (ntSkipOffer()) return say('celebrating', "Short on cash? Gems can skip the wait. This one's on me!");
       if (S.ntut === 1 && Date.now() - Math.max(lastStTap, tutShownAt) > 20000) return say('thinking', 'Tap and hold a station to earn faster!');
-      return say('thinking', `Let's save ${fmt(st.unlock)} to unlock ${st.name}. Keep earning!`); },
+      return say('thinking', `Keep tapping the ${tutFirst().name} to save ${fmt(st.unlock)} for ${st.name}!`); },
     info: () => ntSkipOffer() ? 'Free Skip' : null,
     okAct: () => { if (!ntSkipOffer()) return false; const st = tutLocked(), v = Math.max(skipValue(900), st.unlock - S.cash);
       S.ntSkip = 1; earn(v); sfx('reward'); toast('Time Skip: +' + fmt(v)); track('tut-free-skip'); save(); render(); return true; },
-    target: () => stBtn(tutLocked()), skip: () => !tutLocked(), done: () => S.stats.unlocks > tutBase().unlocks },
-  { text: () => { const st = tutHire(); if (sheetKey !== 'crew' || $('scrim').hidden) return say('explaining', "Let's get you some help! Open Crew to hire someone who keeps a station earning without tapping.");
+    target: () => S.cash >= tutLocked().unlock ? stBtn(tutLocked()) : stBtn(tutFirst()), tap: () => S.cash < tutLocked().unlock,
+    skip: () => !tutLocked(), done: () => S.stats.unlocks > tutBase().unlocks },
+  { text: () => { const st = tutHire(); if ((sheetKey !== 'crew' || $('scrim').hidden) && S.cash < crewCostOf(st)) return say('thinking', `Keep tapping the ${tutFirst().name} to earn ${fmt(crewCostOf(st))} for your first hire!`);
+      if (sheetKey !== 'crew' || $('scrim').hidden) return say('explaining', "Let's get you some help! Open Crew to hire someone who keeps a station earning without tapping.");
       return S.cash >= crewCostOf(st) ? say('explaining', `Tap ${fmt(crewCostOf(st))} to hire. Your crew keeps earning while you're away, too.`) : say('thinking', `We need ${fmt(crewCostOf(st))} to hire your first crew member. Keep earning!`); },
-    target: () => (sheetKey === 'crew' && !$('scrim').hidden) ? ($('sheet').querySelector(`[data-hire="${(tutHire() || {}).id}"]`)) : tabTile('crew'),
+    target: () => (sheetKey === 'crew' && !$('scrim').hidden) ? ($('sheet').querySelector(`[data-hire="${(tutHire() || {}).id}"]`)) : S.cash < crewCostOf(tutHire()) ? stBtn(tutFirst()) : tabTile('crew'),
+    tap: () => (sheetKey !== 'crew' || $('scrim').hidden) && S.cash < crewCostOf(tutHire()),
     inSheet: 'crew', skip: () => !tutHire(), done: () => S.stats.hires > tutBase().hires },
   { text: () => LOCATIONS[S.loc + 1] ? say('explaining', `Our next stop is the ${LOCATIONS[S.loc + 1].name}! Max every station to get there. You can track it in Career.`)
       : say('explaining', "We've reached the stadium! Track the rest of your tour in Career."),
@@ -5793,6 +5818,12 @@ function placeMaya(app, room, r, step) {
   $('mayaImg').style.top = (geo.pt - vt - 6) + 'px';
   Object.assign(card.style, { left: geo.cl - app.left + 'px', top: geo.ct - app.top + 'px' });
 }
+const TAP_HAND_OLD = '<span class="tap-hand"><svg viewBox="0 0 40 46"><path d="M15 5.5c0-2 1.6-3.5 3.5-3.5S22 3.5 22 5.5V20l2-.4c1.9-.4 3.6.9 3.8 2.8l.1.6 1.4-.3c1.9-.4 3.6.9 3.8 2.8l.1.6.6-.1c2-.3 3.8 1.2 3.8 3.2V33c0 6.6-5.4 11-12 11h-3.4c-3.9 0-7.5-2-9.6-5.3L3.7 30.4c-1-1.6-.5-3.7 1.1-4.6 1.4-.8 3.2-.5 4.3.7L15 32V5.5z" fill="#fff" stroke="#14122A" stroke-width="2.6" stroke-linejoin="round"/></svg></span>';
+const TAP_HAND = '<span class="tap-hand"><svg viewBox="0 0 49 57"><g fill="#14122A" stroke="#14122A" stroke-width="5.4" stroke-linejoin="round"><rect x="17" y="3" width="11" height="27" rx="5.5"/><rect x="9" y="22" width="31" height="23" rx="10"/><circle cx="32" cy="24.5" r="5.5"/><circle cx="37" cy="29" r="5"/><ellipse cx="10.5" cy="31" rx="5" ry="7.5" transform="rotate(-28 10.5 31)"/><rect x="11.5" y="42" width="26" height="11" rx="3.5"/></g><g fill="#fff"><rect x="17" y="3" width="11" height="27" rx="5.5"/><rect x="9" y="22" width="31" height="23" rx="10"/><circle cx="32" cy="24.5" r="5.5"/><circle cx="37" cy="29" r="5"/><ellipse cx="10.5" cy="31" rx="5" ry="7.5" transform="rotate(-28 10.5 31)"/><rect x="11.5" y="42" width="26" height="11" rx="3.5"/></g><path d="M12 40 Q24 46 38 38 L38 42 L12 42 Z" fill="#E4E0F2"/><rect x="11.5" y="42" width="26" height="11" rx="3.5" fill="#fff" stroke="#14122A" stroke-width="2.6"/><path d="M14 47.5h20" stroke="#D9D4EA" stroke-width="2.4" stroke-linecap="round"/><path d="M20 33v5M25 33v5M30 33v5" stroke="#14122A" stroke-width="2" stroke-linecap="round"/><path d="M19.5 7.5v7" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".9"/><path d="M17.5 26.5c3 1.4 6.5 1.4 10 0" fill="none" stroke="#14122A" stroke-width="1.8" stroke-linecap="round"/></svg></span>';
+const TAP_HAND2 = '<span class="tap-hand"><svg viewBox="8 0 66 90"><g transform="translate(82 0) scale(-1 1)"><defs><clipPath id="tapgc"><path d="M18 16 C18 9 23 6 28 7 C33 8 35 12 37 17 C40 25 44 33 50 39 C57 41 63 47 64 55 C66 64 62 74 53 78 C45 82 33 82 26 77 C19 73 15 66 17 60 C18 55 20 52 24 50 C21 46 21 41 24 38 C22 32 19 25 18 16 Z"/></clipPath></defs><path d="M18 16 C18 9 23 6 28 7 C33 8 35 12 37 17 C40 25 44 33 50 39 C57 41 63 47 64 55 C66 64 62 74 53 78 C45 82 33 82 26 77 C19 73 15 66 17 60 C18 55 20 52 24 50 C21 46 21 41 24 38 C22 32 19 25 18 16 Z" fill="#fff" stroke="#fff" stroke-width="10" stroke-linejoin="round"/><path d="M18 16 C18 9 23 6 28 7 C33 8 35 12 37 17 C40 25 44 33 50 39 C57 41 63 47 64 55 C66 64 62 74 53 78 C45 82 33 82 26 77 C19 73 15 66 17 60 C18 55 20 52 24 50 C21 46 21 41 24 38 C22 32 19 25 18 16 Z" fill="#C9CBDA"/><g clip-path="url(#tapgc)"><path d="M18 16 C18 9 23 6 28 7 C33 8 35 12 37 17 C40 25 44 33 50 39 C57 41 63 47 64 55 C66 64 62 74 53 78 C45 82 33 82 26 77 C19 73 15 66 17 60 C18 55 20 52 24 50 C21 46 21 41 24 38 C22 32 19 25 18 16 Z" fill="#fff" transform="translate(3 -2.4)"/></g><path d="M18 16 C18 9 23 6 28 7 C33 8 35 12 37 17 C40 25 44 33 50 39 C57 41 63 47 64 55 C66 64 62 74 53 78 C45 82 33 82 26 77 C19 73 15 66 17 60 C18 55 20 52 24 50 C21 46 21 41 24 38 C22 32 19 25 18 16 Z" fill="none" stroke="#14122A" stroke-width="3.6" stroke-linejoin="round"/><path d="M24 38 C29 35.5 34 36 37 38.5" fill="none" stroke="#14122A" stroke-width="2.8" stroke-linecap="round"/><path d="M24 50 C29 48.5 33 49.5 35.5 52" fill="none" stroke="#14122A" stroke-width="2.8" stroke-linecap="round"/><path d="M17 60 C20.5 58 24.5 59.5 25.5 63 C26 65.5 24 67 22 66" fill="none" stroke="#14122A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M47 45 C51.5 47 53.5 50.5 53.5 54 M46.5 56 C50.5 58 52 61.5 51.5 65 M41 66 C44.5 67.5 46 70 45.5 73" fill="none" stroke="#14122A" stroke-width="2.6" stroke-linecap="round"/></g></svg></span>';
+const TAP_HAND3 = '<span class="tap-hand"><svg viewBox="4 0 64 88"><g transform="rotate(28 36 44)"><defs><clipPath id="tapgc"><rect x="21" y="5" width="13" height="40" rx="6.5"/><rect x="15" y="31" width="36" height="41" rx="15"/><circle cx="48" cy="38" r="8.5"/><circle cx="51" cy="50.5" r="8.5"/><circle cx="48" cy="63" r="8.5"/><rect x="19" y="68" width="30" height="13" rx="4"/></clipPath></defs><g fill="#fff" stroke="#fff" stroke-width="13" stroke-linejoin="round"><rect x="21" y="5" width="13" height="40" rx="6.5"/><rect x="15" y="31" width="36" height="41" rx="15"/><circle cx="48" cy="38" r="8.5"/><circle cx="51" cy="50.5" r="8.5"/><circle cx="48" cy="63" r="8.5"/><rect x="19" y="68" width="30" height="13" rx="4"/></g><g fill="#14122A" stroke="#14122A" stroke-width="7" stroke-linejoin="round"><rect x="21" y="5" width="13" height="40" rx="6.5"/><rect x="15" y="31" width="36" height="41" rx="15"/><circle cx="48" cy="38" r="8.5"/><circle cx="51" cy="50.5" r="8.5"/><circle cx="48" cy="63" r="8.5"/><rect x="19" y="68" width="30" height="13" rx="4"/></g><g fill="#C9CBDA"><rect x="21" y="5" width="13" height="40" rx="6.5"/><rect x="15" y="31" width="36" height="41" rx="15"/><circle cx="48" cy="38" r="8.5"/><circle cx="51" cy="50.5" r="8.5"/><circle cx="48" cy="63" r="8.5"/><rect x="19" y="68" width="30" height="13" rx="4"/></g><g clip-path="url(#tapgc)"><g fill="#fff" transform="translate(2.6 -2)"><rect x="21" y="5" width="13" height="40" rx="6.5"/><rect x="15" y="31" width="36" height="41" rx="15"/><circle cx="48" cy="38" r="8.5"/><circle cx="51" cy="50.5" r="8.5"/><circle cx="48" cy="63" r="8.5"/><rect x="19" y="68" width="30" height="13" rx="4"/></g></g><path d="M21 71.5 H47" stroke="#14122A" stroke-width="2.6" stroke-linecap="round"/><path d="M21.5 76 H46.5" stroke="#D9DAE6" stroke-width="2.4" stroke-linecap="round"/><path d="M41 44.3 C45 43.6 49 44 52.5 45.5 M42 56.8 C46 56.3 50 56.8 53 58" fill="none" stroke="#14122A" stroke-width="2.6" stroke-linecap="round"/><path d="M22 33 C25 34.5 29.5 34.6 33.5 33" fill="none" stroke="#14122A" stroke-width="2.4" stroke-linecap="round"/><path d="M14.5 52 C14.5 45.5 22 44.5 30 46.5 L40.5 48.8 C46 50 46 57.5 40.5 58.3 L28 59 C20 59.3 14.5 58 14.5 52 Z" fill="#fff" stroke="#14122A" stroke-width="3" stroke-linejoin="round"/><path d="M17.5 56 C22 57.5 30 57.6 38 57" fill="none" stroke="#C9CBDA" stroke-width="2.4" stroke-linecap="round"/></g></svg></span>';
+const TAP_HAND4 = '<span class="tap-hand"><svg viewBox="4 0 64 80"><g transform="rotate(28 36 40)"><defs><clipPath id="tapgc"><rect x="21" y="5" width="13" height="40" rx="6.5"/><rect x="15" y="31" width="36" height="41" rx="15"/><circle cx="48" cy="38" r="8.5"/><circle cx="51" cy="50.5" r="8.5"/><circle cx="48" cy="63" r="8.5"/></clipPath></defs><g fill="#fff" stroke="#fff" stroke-width="13" stroke-linejoin="round"><rect x="21" y="5" width="13" height="40" rx="6.5"/><rect x="15" y="31" width="36" height="41" rx="15"/><circle cx="48" cy="38" r="8.5"/><circle cx="51" cy="50.5" r="8.5"/><circle cx="48" cy="63" r="8.5"/></g><g fill="#14122A" stroke="#14122A" stroke-width="7" stroke-linejoin="round"><rect x="21" y="5" width="13" height="40" rx="6.5"/><rect x="15" y="31" width="36" height="41" rx="15"/><circle cx="48" cy="38" r="8.5"/><circle cx="51" cy="50.5" r="8.5"/><circle cx="48" cy="63" r="8.5"/></g><g fill="#C9CBDA"><rect x="21" y="5" width="13" height="40" rx="6.5"/><rect x="15" y="31" width="36" height="41" rx="15"/><circle cx="48" cy="38" r="8.5"/><circle cx="51" cy="50.5" r="8.5"/><circle cx="48" cy="63" r="8.5"/></g><g clip-path="url(#tapgc)"><g fill="#fff" transform="translate(2.6 -2)"><rect x="21" y="5" width="13" height="40" rx="6.5"/><rect x="15" y="31" width="36" height="41" rx="15"/><circle cx="48" cy="38" r="8.5"/><circle cx="51" cy="50.5" r="8.5"/><circle cx="48" cy="63" r="8.5"/></g></g><path d="M42.5 42.5 C47 43 50.3 45.6 50.8 49.2 M42 55 C46.5 55.6 49.6 58.2 50 61.8" fill="none" stroke="#14122A" stroke-width="2.6" stroke-linecap="round"/><path d="M14.5 52 C14.5 45.5 22 44.5 30 46.5 L40.5 48.8 C46 50 46 57.5 40.5 58.3 L28 59 C20 59.3 14.5 58 14.5 52 Z" fill="#fff" stroke="#14122A" stroke-width="3" stroke-linejoin="round"/></g></svg></span>';
+const TAP_HAND5 = '<span class="tap-hand"><img src="art/tap-glove.webp" alt="" draggable="false"></span>';
 function updateTut() {
   const tip = $('tut'), ptr = $('tutPtr');
   ntApply();
@@ -5834,6 +5865,7 @@ function updateTut() {
   tip.classList.toggle('over-sheet', !$('scrim').hidden);
   tip.hidden = false; ptr.hidden = !el;
   step._el = el; placeMaya(app, room, r, step); ntSpot(el);
+  { const tap = !!(el && step.tap && step.tap()); ptr.classList.toggle('tap', tap); if (tap && !ptr.querySelector('.tap-hand')) ptr.insertAdjacentHTML('beforeend', TAP_HAND5); }
   if (!el) return;
   // the glow takes the exact shape of the target, so it is always centered on it
   // glows on room stations live inside the room, under the corner buttons and clipped at its edges;
@@ -10352,18 +10384,20 @@ const VDESC = { tip: n => `<b>${n}</b> chance a second bonus coin pops out`, pig
   seed: n => `New maps and events start with cash for <b>${n}</b> on your first station` };
 const vpopClose = () => document.querySelectorAll('.vpop-bg').forEach(e => e.remove());
 function vaultPop() {
-  vpopClose(); const v = VAULT.find(x => x.id === vaultSel); if (!v) return;
+  const v = VAULT.find(x => x.id === vaultSel); if (!v) return vpopClose();
+  let d = $('scrim').querySelector('.vpop-bg'); const keep = !!d && d.dataset.vid === v.id;   // after an upgrade the same card just updates, with no fade
+  if (!keep) { vpopClose(); d = null; }
   const L = vLv(v.id), c = vaultCost(v), now = v.show(v.fx(L), L), nxt = c != null ? v.show(v.fx(L + 1), L + 1) : null;
   const what = L && VDESC[v.id] ? VDESC[v.id](now) : esc(v.what) + '.';
-  const d = document.createElement('div'); d.className = 'vpop-bg'; d.dataset.vpopbg = '';
+  if (!d) { d = document.createElement('div'); d.className = 'vpop-bg'; d.dataset.vpopbg = ''; d.dataset.vid = v.id; }
   d.innerHTML = `<div class="vpop" role="dialog" aria-label="${esc(v.name)}"><h3>${esc(v.name)}</h3><button class="bp-x" data-vback aria-label="Close">${XSVG}</button>
     <div class="vpop-row"><div class="vtile"><span class="vart">${vArt(v.icon, 84)}</span><b>${c == null ? 'MAX' : L ? 'Level ' + L : 'Locked'}</b></div><p>${what}</p></div>
     <div class="vpop-stat"><span>${VLABEL[v.id]}</span><b>${now}${nxt ? `<i>\u203A</i><em>${nxt}</em>` : ''}</b></div>
     ${c == null ? '<p class="vpop-up">Maxed out</p>' : `<p class="vpop-up">${L ? 'Upgrade' : 'Unlock'}</p><button class="vbtn vbuy${S.gems < c ? ' short' : ''}" data-vault="${v.id}" ${S.gems < c ? 'disabled' : ''}>${c ? GEM_MINI + c : 'Free'}</button>`}</div>`;
-  $('scrim').appendChild(d);   // inside the scrim so the scrim's click handler (buy, close) sees its taps
+  if (!keep) $('scrim').appendChild(d);   // inside the scrim so the scrim's click handler (buy, close) sees its taps
 }
 function openTab(tab) {
-  vpopClose();
+  if (tab !== 'vitem') vpopClose();
   if (tab === 'labels' && S.lbSeen !== dayKey()) { S.lbSeen = dayKey(); save(); }
   const inShop = !$('scrim').hidden && (['shop', 'inv'].includes(sheetKey) || (sheetKey === 'style' && (tab === 'sbox' || tab === 'sbox-odds')) || (sheetKey === 'labels' && tab === 'sbox-odds')) || (sheetKey === 'pass' && tab.startsWith('pay:'));
   if (inShop && SHOP_FLOAT(tab)) floatNext = true;              // open as a floating card over the Shop
