@@ -4010,6 +4010,30 @@ html .sheet.evhub.float.evsmall .evh-head h2 { font-size: 20px; overflow: hidden
 html .sheet.evhub.float.evsmall .evh-head > div:not(.evh-x) { min-width: 0; flex: 1; }
 /* Build 447: the Event Difficulty X matches the standard window X (40px, same tint) */
 html .sheet.evhub .evh-head .close { width: 40px; height: 40px; flex: none; background: rgba(255,255,255,.16); }
+/* Build 448: Encore Chests */
+html .lb-mc-rw .enc-card { margin: 30px 2px 4px; }
+.enc-card .bt { display: flex; flex-direction: column; gap: 2px; } .enc-card .bt small { font: 700 12px var(--body); color: #6E6A88; }
+.enc-card .enc-items { display: flex; gap: 6px; flex-wrap: wrap; }
+.enc-card .enc-items .lb-chip { margin: 0; }
+.enc-card .bx { width: 44px; height: 40px; } .enc-card .bx .enc-art { display: block; }
+.lb-top-rw.enc .enc-ic { position: relative; display: block; line-height: 0; }
+.lb-top-rw.enc .enc-ic i { position: absolute; right: -8px; bottom: -4px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: #14122A; color: #fff; font: 400 12px/20px var(--display); font-style: normal; text-align: center; }
+.lb-top-bar.enc i { background: linear-gradient(90deg, #F2B81C, #FFD95A); }
+.lb-top-bar.enc span { color: #3A2A00; }
+.lb-don-max { background: #F1ECFF; border-radius: 14px; padding: 12px 14px; font: 600 14px/1.35 var(--body); color: #4A4470; text-align: center; margin: 4px 0 12px; }
+.lb-don-max b { display: block; font: 400 17px var(--display); color: #6A44C9; margin-bottom: 4px; }
+.lb-big.gray { background: #D9D5E6; color: #8A86A3; box-shadow: 0 5px 0 #BDB8CF; }
+/* Build 448: three overlapped rewards (Big Box, Small Box, gems), like the Pass's eggs */
+.enc-trio { position: relative; display: block; width: calc(58px * var(--k, 1)); height: calc(44px * var(--k, 1)); }
+.enc-trio > span { position: absolute; display: block; line-height: 0; }
+.enc-trio .t1 { left: 0; bottom: calc(6px * var(--k, 1)); transform: rotate(-12deg); }
+.enc-trio .t2 { right: 0; bottom: calc(7px * var(--k, 1)); transform: rotate(12deg); }
+.enc-trio .t3 { left: 50%; bottom: 0; transform: translateX(-50%); z-index: 2; filter: drop-shadow(0 2px 0 rgba(0,0,0,.18)); }
+.enc-card .bx { width: 58px; height: 44px; }
+.enc-card .bx > i { z-index: 3; }
+html .lb-mc-rw .enc-card { margin: 26px 2px 4px; }
+.enc-card .bt small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lb-top-bar.enc i { background: #A77BFF; } .lb-top-bar.enc span { color: #fff; }
 </style>
 </head>
 <body>
@@ -5634,7 +5658,7 @@ const ITEMS = (() => { const list = [
   { id: 'spotlight', rar: 'mythic', slot: 'top', name: 'Spotlight Jacket', gems: 600, bonus: 0.3, look: { style: 'spotlight', puffy: true, body: '#F6F3FC', trim: '#9FE6FF' } },
   { id: 'halo', rar: 'mythic', slot: 'hat', name: 'Halo Snapback', gems: 400, bonus: 0.2, look: { style: 'halo', color: '#F6F3FC', brim: '#9FE6FF' } },
   { id: 'prism', rar: 'mythic', slot: 'face', name: 'Prism Visors', gems: 300, bonus: 0.15, look: { style: 'visor' } },
-  { id: 'lucky', rar: 'legendary', slot: 'neck', name: 'Lucky Necklace', gems: 250, bonus: 0.12, perk: 'Crates pay 2x', look: { color: '#FFD93D', charm: '#3DBE5A' } },
+  { id: 'lucky', rar: 'legendary', slot: 'neck', name: 'Lucky Necklace', gems: 250, bonus: 0.12, perk: 'Free crates pay 2x cash (always on)', perkShort: 'Free crates 2x cash', look: { color: '#FFD93D', charm: '#3DBE5A' } },
 ];
   // Build 159 gear: every bonus-giving item adds to one All Profit pool (best item per slot, whatever you wear).
   // Bonus = rarity value x slot weight (top 1, hat 0.75, necklace 0.6, glasses 0.5). Gem price = the tier's top price x slot weight, to the nearest 10.
@@ -5643,7 +5667,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 447, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 448, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -7909,7 +7933,7 @@ const lbHypesLeft = () => Math.max(0, LB_HYPES - lbSent().length);
 // or (once a day, until Labels is opened) Hype left to send to labelmates / Label Tuesday
 const lbAlert = () => { if (!S.onboarded || PREVIEW_LOCK || PLAYTEST || !LB.st) return false; const inL = !!lbL(), seen = S.lbSeen === dayKey();
   if (!inL) return !!(LB.invites || []).length;
-  return !!LB.st.claim || (!seen && ((lbHypesLeft() > 0 && (LB.st.members || []).length >= 2) || ev() === 'tuesday')); };
+  return !!LB.st.claim || !!(LB.st.me && LB.st.me.enc_ready > 0) || (!seen && ((lbHypesLeft() > 0 && (LB.st.members || []).length >= 2) || ev() === 'tuesday')); };
 const lbSeason = () => { const d = new Date(); return d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0'); };
 const lbSeasonEnd = () => { const d = new Date(); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1); };
 const lbTwo = ms => { const t = Math.max(0, ms), d = Math.floor(t / 864e5), h = Math.floor(t % 864e5 / 36e5), m = Math.floor(t % 36e5 / 6e4); return d ? d + 'd ' + h + 'h' : h + 'h ' + m + 'm'; };   // two units only
@@ -8021,13 +8045,15 @@ function lbHead() {
       <div class="lb-top-name">${lbBadge({ color: M.color, glyph: M.glyph }, 34)}<b>${esc(M.name)}</b>${lbI('info')}</div>
       <div class="lb-top-mult">Label All Profit <b>x${lbMult(L)}</b></div>
       <div class="lb-top-lv">Level ${L}</div>
-      <div class="lb-top-bar"><i style="width:${Math.max(8, pct)}%"></i><span>${L >= LB_MAX ? 'Max level' : `${fmtN(M.xp - a)}/${fmtN(b - a)} XP`}</span></div>
+      ${L >= LB_MAX ? (E => `<div class="lb-top-bar enc"><i style="width:${Math.max(8, Math.round(E.into / ENC_STEP * 100))}%"></i><span>Merch Bag ${fmtN(E.into)}/${fmtN(ENC_STEP)} XP</span></div>`)(encOf(M))
+        : `<div class="lb-top-bar"><i style="width:${Math.max(8, pct)}%"></i><span>${fmtN(M.xp - a)}/${fmtN(b - a)} XP</span></div>`}
       <div class="lb-top-season">Season ends in <b>${lbLeft()}</b></div>
     </div>
     <div class="lb-top-r">
-      ${cl ? `<div class="lb-top-rw ready">${lbI('rewards', 'sm')}${lbRewardIc(LB_REWARD(cl).ic, 34)}<small>Level ${cl} · ready${LB.st.claims > 1 ? ` (${LB.st.claims})` : ''}</small></div>`
+      ${!cl && L >= LB_MAX ? (E => `<div class="lb-top-rw enc ${E.ready ? 'ready' : ''}">${lbI('rewards', 'sm')}<span class="enc-ic">${ENC_TRIO(1.15)}</span><small>${E.ready ? `Merch Bag${E.ready > 1 ? 's' : ''} ready` : 'Next: Merch Bag'}</small></div>
+      <button class="cta lb-claim" data-lbenc ${E.ready ? '' : 'disabled'}>${E.ready > 1 ? `Claim ${E.ready}` : 'Claim'}</button>`)(encOf(M)) : cl ? `<div class="lb-top-rw ready">${lbI('rewards', 'sm')}${lbRewardIc(LB_REWARD(cl).ic, 34)}<small>Level ${cl} · ready${LB.st.claims > 1 ? ` (${LB.st.claims})` : ''}</small></div>`
         : `<div class="lb-top-rw">${lbI('rewards', 'sm')}${lbRewardIc(nr.ic, 34)}<small>Next: Level ${next}</small></div>`}
-      <button class="cta lb-claim" data-lbclaim ${cl ? '' : 'disabled'}>Claim</button>
+      ${!cl && L >= LB_MAX ? '' : `<button class="cta lb-claim" data-lbclaim ${cl ? '' : 'disabled'}>Claim</button>`}
     </div></div>`;
 }
 function lbIconTabs() {
@@ -8040,7 +8066,7 @@ function lbMembers() {
   return `<div class="lb-lhead"><b>Members ${ms.length}/10</b><span>Season XP</span></div>
     ${(() => {   // Build 263: Donate and Hype sit side by side in one row above the list (either one alone takes the full row)
       const tiles = [];
-      if (SRV_BOX) { const tk = sboxState().tokens; tiles.push(`<button class="lb-act don ${tk ? 'on' : 'spent'}" data-lbmodal="donate">${tk >= 10 ? '<span class="bang">!</span>' : ''}${TK_IC(30)}<span><b>Donate</b><span>${tk ? `<em>${fmtN(tk)}</em> token${tk === 1 ? '' : 's'} ready` : '0 tokens'}</span></span></button>`); }
+      if (SRV_BOX) { const tk = sboxState().tokens, mx = lbLevel(lbL().xp) >= LB_MAX; tiles.push(`<button class="lb-act don ${tk && !mx ? 'on' : 'spent'}" data-lbmodal="donate">${tk >= 10 && !mx ? '<span class="bang">!</span>' : ''}${TK_IC(30)}<span><b>Donate</b><span>${mx ? 'Label maxed' : tk ? `<em>${fmtN(tk)}</em> token${tk === 1 ? '' : 's'} ready` : '0 tokens'}</span></span></button>`); }
       const solo = ms.length < 2;   // Build 265: the Hype tile is always there; alone it waits for labelmates
       tiles.push(`<button class="lb-act hype ${left && !solo ? 'on' : 'spent'}" data-lbhypehint><span class="lb-act-ic">${LB_IC.bolt}</span><span><b>Send Hype</b><span>${solo ? 'No labelmates yet' : left ? `<em>${left}/${LB_HYPES}</em> left today` : `Back in ${lbHypeLeft()}`}</span></span></button>`);
       return tiles.length ? `<div class="lb-acts">${tiles.join('')}</div>` : ''; })()}
@@ -8141,7 +8167,8 @@ function lbModal() {
     return `<div class="lb-modal" data-lbmodalbg><div class="lb-mc lb-don" role="dialog" aria-label="Donate Style Tokens"><div class="lb-mc-h"><b>Donate Tokens</b><button class="lb-i lb-don-i" data-lbdoninfo aria-label="How it works"><span>i</span></button><button class="lb-x gx fx" data-lbmodalx aria-label="Close">${GAME_X}</button></div>
       <div class="lb-don-rate"><span class="lb-don-tk">${TK_IC(28)}<b>1</b></span><span class="lb-don-eq">=</span><span class="lb-don-xp"><b>1</b> Label XP</span></div>
       <div class="lb-don-bal"><span>Your tokens</span>${TK_IC(22)}<b>${fmtN(tk)}</b></div>
-      ${tk > 0 ? `<button class="lb-big blue" data-lbdongo="${tk}">Donate all · +${fmtN(tk)} XP</button>`
+      ${lbLevel(lbL().xp) >= LB_MAX ? `<p class="lb-don-max"><b>Your label is maxed!</b>Donations are closed until next season. Spend your tokens leveling up your outfits.</p><button class="lb-big gray" disabled>Label maxed</button>`
+        : tk > 0 ? `<button class="lb-big blue" data-lbdongo="${Math.min(tk, Math.max(0, lbXpAt(LB_MAX) - lbL().xp))}">Donate${tk > lbXpAt(LB_MAX) - lbL().xp ? '' : ' all'} · +${fmtN(Math.min(tk, Math.max(0, lbXpAt(LB_MAX) - lbL().xp)))} XP</button>`
         : `<p class="lb-don-none">Duplicates from any box give tokens</p>`}
       ${LB.donInfo ? `<p class="lb-don-note">Duplicates from any box give tokens. Play still earns up to ${lbCap()} XP a day.</p>` : ''}</div></div>`;
   }
@@ -8176,7 +8203,7 @@ function lbModal() {
       ${lbGoal(M)}
       <div class="lb-rl">${Array.from({ length: LB_MAX - 1 }, (_, i) => i + 2).map(l => { const r = LB_REWARD(l), step = LB_MULT.find(([x]) => x === l), st = l <= L ? 'got' : l === L + 1 ? 'next' : '';
         return `<div class="lb-rr ${st}"><span class="lb-rr-l"><b>Level ${l}</b><span class="lb-rr-x">${st === 'next' ? `Next · ${fmtN(M.xp - lbXpAt(L))}/${fmtN(lbXpAt(l) - lbXpAt(L))} XP` : st === 'got' ? `${LB_IC.check} Reached` : fmtN(lbXpAt(l)) + ' XP'}</span></span>
-          ${step ? `<span class="lb-chip lb-mc2"><b>x${step[1]}</b><small>All Profit</small></span>` : `${r.k === 'box' ? `<button class="sb-i lb-rr-i" data-sbox-odds="${r.box}" aria-label="Chances">i</button>` : ''}<span class="lb-chip lb-chip2">${lbRewardIc(r.ic, 30)}<b>${fmtN(r.n || 1)}</b></span>`}</div>`; }).join('')}</div>
+          ${step ? `<span class="lb-chip lb-mc2"><b>x${step[1]}</b><small>All Profit</small></span>` : `${r.k === 'box' ? `<button class="sb-i lb-rr-i" data-sbox-odds="${r.box}" aria-label="Chances">i</button>` : ''}<span class="lb-chip lb-chip2">${lbRewardIc(r.ic, 30)}<b>${fmtN(r.n || 1)}</b></span>`}</div>`; }).join('')}${encCard(M)}</div>
       <div class="lb-mc-foot">Season ends in <b>${lbLeft()}</b></div></div></div>`;
   }
   if (LB.modal === 'member') {
@@ -8208,10 +8235,26 @@ function lbModal() {
   }
   return '';
 }
+const ENC_STEP = 3000, ENC_MAX = Infinity, ENC_RW = [['box:big:2', 2], ['box:small:5', 5], ['gems', 150]];
+const ENC_ART = (sz = 34) => `<svg class="enc-art" viewBox="0 0 64 56" width="${sz}" height="${Math.round(sz * 56 / 64)}"><path d="M8 24h48v24a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5z" fill="#7A4FE0" stroke="#14122A" stroke-width="3" stroke-linejoin="round"/><path d="M6 22c0-9 8-16 26-16s26 7 26 16v4H6z" fill="#9B6BFF" stroke="#14122A" stroke-width="3" stroke-linejoin="round"/><path d="M8 34h48" stroke="#14122A" stroke-width="3"/><path d="M8 30h48v6H8z" fill="#F2C94C" stroke="#14122A" stroke-width="2.6"/><rect x="25" y="25" width="14" height="16" rx="4" fill="#FFE27A" stroke="#14122A" stroke-width="2.6"/><path d="M32 28.5l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z" fill="#14122A"/><path d="M14 13l2 3M50 13l-2 3" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".7"/><circle cx="56" cy="8" r="2.6" fill="#FFE27A"/><circle cx="8" cy="6" r="2" fill="#FFE27A"/></svg>`;
+// what the label has earned past Level 40: over = XP past the top, earned = chests (capped), into = progress to the next, ready = mine to claim
+function encOf(M) {
+  const top = lbXpAt(LB_MAX), over = Math.max(0, (M && M.xp || 0) - top), earned = Math.min(ENC_MAX, Math.floor(over / ENC_STEP));
+  const me = (LB.st && LB.st.me) || {}, ready = Math.max(0, me.enc_ready != null ? me.enc_ready : 0);
+  return { on: lbLevel(M.xp) >= LB_MAX, over, earned, into: earned >= ENC_MAX ? ENC_STEP : over - earned * ENC_STEP, ready, done: earned >= ENC_MAX };
+}
+const ENC_TRIO = (k = 1) => `<span class="enc-trio" style="--k:${k}"><span class="t1">${boxArt('big', Math.round(30 * k))}</span><span class="t2">${boxArt('small', Math.round(28 * k))}</span><span class="t3">${lbRewardIc('gems', Math.round(24 * k))}</span></span>`;
+const encRw = () => `<span class="enc-items">${ENC_RW.map(([ic, n]) => `<span class="lb-chip lb-chip2">${lbRewardIc(ic, 26)}<b>${fmtN(n)}</b></span>`).join('')}</span>`;
+function encCard(M) {
+  const E = encOf(M);
+  return `<div class="pbonus enc-card ${E.on ? 'on' : ''}"><span class="grib">All month</span>
+    <div class="bt"><b>Merch Bags</b><small>Every ${fmtN(ENC_STEP)} XP: 2 Big, 5 Small, 150 gems</small></div>
+    <div class="brow"><span class="bx">${ENC_TRIO()}</span><span class="bbar"><i style="width:${E.on ? Math.round(E.into / ENC_STEP * 100) : 0}%"></i><span>${!E.on ? `Reach Level ${LB_MAX}` : E.done ? 'All 10 earned!' : `${fmtN(E.into)} / ${fmtN(ENC_STEP)} XP`}</span></span><button class="hire" data-lbenc ${E.ready > 0 ? '' : 'disabled'}>${E.ready > 1 ? `Claim ${E.ready}` : 'Claim'}</button></div></div>`;
+}
 function lbCharts() {
   if (!LB.chart) return '<p class="cnote">Loading the Label Charts…</p>';
   const rows = LB.chart.map((r, i) => { const rw = i < 3 && lbWeekRw(i + 1); return `<div class="crow ${r.mine ? 'me' : ''}"><span class="cr">${i + 1}</span>${lbBadgeOf(r)}
-      <span class="rt"><b><span class="nm">${esc(r.name)}</span></b><span>Level ${r.level}</span></span>${rw ? `<span class="lb-cprize">${lbRewardIc(rw[0][0].replace(/:\d+$/, ':1'), 30)}</span>` : ''}<span class="ca lb-ca">${lbXpShort(r.week_xp)}<small>XP this week</small></span></div>`; }).join('');
+      <span class="rt"><b><span class="nm">${esc(r.name)}</span></b><span>Level ${r.level}</span></span>${rw ? `<span class="lb-cprize">${lbRewardIc(rw[0][0].replace(/:\d+$/, ':1'), 30)}</span>` : ''}<span class="ca lb-ca">${lbXpShort(r.week_xp)}<small>${Date.now() >= Date.UTC(2026, 11, 21) ? 'Play XP' : 'XP'} this week</small></span></div>`; }).join('');
   return `<p class="cnote lb-wkn">New week in <b>${lbWeekLeft()}</b>${lbI('weekrw', 'sm')}</p><div class="clist lb-clist">${rows}</div>`;
 }
 function lbDiscover() {   // Build 242: simpler "not in a label" screen
@@ -8289,7 +8332,7 @@ async function lbAct(fn, body, done) {
   await lbLoad(true); lbRefresh(); return r;
 }
 document.addEventListener('click', async e => {
-  const t = e.target.closest('[data-lbretry],[data-lbkick],[data-lbkickgo],[data-lbkickno],[data-lbmodal],[data-lbmodalx],[data-lbdongo],[data-lbdoninfo],[data-lbhypehint],[data-lbclaim],[data-lbsettings],[data-lbstep],[data-lbgstep],[data-lbsetopen],[data-lbtag],[data-lbctag],[data-lbsetglyph],[data-lbsetcolor],[data-lbsave],[data-lbnewcode],[data-lbtab],[data-lbmember],[data-lbhype],[data-lbcopy],[data-lbleave],[data-lbleavego],[data-lbcreate],[data-lbinvite],[data-lbfind],[data-lbjoin],[data-lbglyph],[data-lbcolor],[data-lbopen],[data-lbmake],[data-lbback],[data-lbreport],[data-lbsendreport]');
+  const t = e.target.closest('[data-lbretry],[data-lbkick],[data-lbkickgo],[data-lbkickno],[data-lbmodal],[data-lbmodalx],[data-lbdongo],[data-lbdoninfo],[data-lbhypehint],[data-lbclaim],[data-lbenc],[data-lbsettings],[data-lbstep],[data-lbgstep],[data-lbsetopen],[data-lbtag],[data-lbctag],[data-lbsetglyph],[data-lbsetcolor],[data-lbsave],[data-lbnewcode],[data-lbtab],[data-lbmember],[data-lbhype],[data-lbcopy],[data-lbleave],[data-lbleavego],[data-lbcreate],[data-lbinvite],[data-lbfind],[data-lbjoin],[data-lbglyph],[data-lbcolor],[data-lbopen],[data-lbmake],[data-lbback],[data-lbreport],[data-lbsendreport]');
   if (!t) { if (e.target.matches('[data-lbmodalbg]')) { LB.modal = null; openTab('labels'); } return; }
   const D = t.dataset, sn = $('lbSetName'); if (sn && LB.set) LB.set.name = sn.value.slice(0, 18); const sd = $('lbSetDesc'); if (sd && LB.set) LB.set.descr = sd.value.slice(0, LB_DESC_MAX);
   const nm = $('lbName'); if (nm) LB.create.name = nm.value.trim().slice(0, 18); const nd = $('lbNewDesc'); if (nd) LB.create.descr = nd.value.slice(0, LB_DESC_MAX);
@@ -8306,6 +8349,14 @@ document.addEventListener('click', async e => {
   if (D.lbmember) { if (e.target.closest('[data-lbhype]')) return; LB.view = D.lbmember; LB.modal = 'member'; return openTab('labels'); }
   if (D.lbhype) { if (t.disabled) return; const m = (LB.st.members || []).find(x => x.uid === D.lbhype);
     return lbAct('lb_hype', { who: D.lbhype, tz: lbTz() }, () => { toast(`Sent ${cleanName(m ? m.name : 'them')} 10 minutes of Hype`); sfx('reward'); }); }
+  if (D.lbenc !== undefined) { if (t.disabled) return;
+    return lbAct('lb_bag', {}, d => { S.lbPaid = S.lbPaid || {}; let g = 0;
+      for (let i = d.claimed - d.n + 1; i <= d.claimed; i++) { const id = 'bag:' + d.season + ':' + i; if (!S.lbPaid[id]) { S.lbPaid[id] = 1; g += 150; } }
+      if (g) { S.gems += g; owe('gems'); }
+      boxGive('big', 2 * d.n, 'label'); boxGive('small', 5 * d.n, 'label');   // the server already added these
+      if (SRV_BOX && d.inv && sboxState().synced) sboxState().inv = Object.assign({ small: 0, big: 0, event: 0, label: 0 }, d.inv);
+      bumpRev(); save(); if (LB.st && LB.st.me) LB.st.me.enc_ready = 0;
+      toast(`${d.n > 1 ? d.n + ' Merch Bags' : 'Merch Bag'}: +${2 * d.n} Big Boxes, +${5 * d.n} Small Boxes, +${fmtN(150 * d.n)} gems`); sfx('reward'); }); }
   if (D.lbclaim !== undefined) { if (t.disabled) return;
     return lbAct('lb_claim', {}, d => { const r = lbPay(d.season, d.level); if (SRV_BOX && d.inv && sboxState().synced) sboxState().inv = Object.assign({ small: 0, big: 0, event: 0, label: 0 }, d.inv); toast(`Level ${d.level} reward: ${r.t}`); sfx('reward'); }); }
   if (D.lbcopy !== undefined) { const c = (lbL() || {}).code || ''; try { await navigator.clipboard.writeText(c); toast('Label code ' + c + ' copied'); } catch (er) { toast('Label code: ' + c); } return; }
@@ -9720,7 +9771,7 @@ function styleCard(it, still) {
         const tier = topTier(it) ? tierCls(it) : ['epic', 'legendary', 'signature'].includes(it.rar) ? it.rar : '', best = own && it.bonus && bestInSlot(it.slot) === it;
         return `<${still ? 'div' : 'button'} class="item ${own ? 'own' : 'locked'} ${bp ? 'bp' : ''} ${rdy ? 'rdy' : ''} ${tier} ${it.album ? 'album' : ''}" ${still ? '' : `data-item="${it.id}"`} style="--rc:${rc}" aria-label="${it.name}${own ? (on ? ', wearing' : '') : bp ? (rdy ? ', blueprint, ready to build' : ', blueprint, ' + bpLine(it)) : it.album ? ', unlocks with album ' + it.album : ', ' + it.gems + ' gems'}">
           ${on ? '<span class="eq">Wearing</span>' : ''}${rdy && !still ? '<span class="bpdot"></span>' : ''}${best ? '<span class="bestb" title="This item gives your bonus for this slot">Bonus</span>' : ''}<span class="art ${own ? 'glow' : ''}">${own && tier ? '<i class="spk" style="left:14%;top:12%"></i><i class="spk" style="left:78%;top:30%;animation-delay:-1.2s;--k:.7"></i>' : ''}${itemArt(it, 78)}</span>
-          ${own && it.bonus ? `<span class="ilv">${itLv(it)}</span>` : ''}<span class="nm">${it.name}${it.bonus ? ` <em>+${Math.round((own ? itBonus(it) : it.bonus) * 100).toLocaleString('en-US')}%</em>` : ''}${it.perk ? `<em class="perk">${it.perk}</em>` : ''}</span>
+          ${own && it.bonus ? `<span class="ilv">${itLv(it)}</span>` : ''}<span class="nm">${it.name}${it.bonus ? ` <em>+${Math.round((own ? itBonus(it) : it.bonus) * 100).toLocaleString('en-US')}%</em>` : ''}${it.perk ? `<em class="perk">${it.perkShort || it.perk}</em>` : ''}</span>
           <span class="bar" style="background:${own ? rc : bp ? '#fff' : '#8C86A6'}">${bar}</span></${still ? 'div' : 'button'}>`;
 }
 let bpInfo = false, bpPeek = null;
