@@ -3950,6 +3950,38 @@ html #sheet .card.green.gemcard:not(.boostcard) { --edge: #8E2253; }
 .v2row .lb-pills { margin-top: 4px; }
 /* Build 442: the name line runs across the top of the card, over the Join button's column (the button sits lower) */
 .lb-drow .v2h { margin-right: calc(-84px - 12px); position: relative; z-index: 1; }
+/* Build 443: Switch Career */
+.cr-card { display: flex; align-items: center; gap: 12px; background: #fff; border-radius: 16px; padding: 12px; box-shadow: 0 4px 0 rgba(20,18,42,.12); cursor: pointer; }
+.cr-card[data-crgo]:active { transform: translateY(2px); }
+.cr-card.cur { box-shadow: 0 0 0 3px #8B6CF0, 0 4px 0 rgba(20,18,42,.12); cursor: default; }
+.cr-av { width: 58px; height: 58px; border-radius: 50%; overflow: hidden; flex: none; position: relative; background: radial-gradient(circle at 50% 40%, var(--bgc, #8B6CF0), #3B2A8C); box-shadow: inset 0 0 0 3px rgba(255,255,255,.9), 0 0 0 2px #14122A; }
+.cr-av .dresser { position: absolute; left: 50%; top: -22px; width: 120px; height: 160px; transform: translateX(-50%) scale(.62); transform-origin: 50% 0; margin: 0; background: none; pointer-events: none; }
+.cr-av .dresser .spot { display: none; }
+.cr-t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; justify-content: center; }
+.cr-t > b { font: 800 17px var(--body); color: #14122A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cr-s { font: 700 13px var(--body); color: #6E6A88; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cr-tag { align-self: flex-start; white-space: nowrap; font: 800 11.5px var(--body); padding: 3px 8px; border-radius: 7px; }
+.cr-tag.ok { background: #E3F6E8; color: #1F8A47; } .cr-tag.warn { background: #FFF0DC; color: #C46A00; } .cr-tag.cur { background: #EFE9FF; color: #6A44C9; }
+.cr-bx { flex: none; width: 66px; height: 72px; border-radius: 14px; background: #F1EFF7; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; }
+.cr-bx .crk { width: 30px !important; height: 30px; margin: 0 !important; display: inline-flex; } .cr-bx .crk svg { width: 30px; height: 30px; margin: 0; } .cr-bx .crk-r, .cr-bx .crk-n { display: none !important; }
+.cr-bx .v2any { width: 28px; height: 28px; margin: 0; }
+.cr-bx b { font: 800 15px/1.1 var(--body); color: #14122A; } .cr-bx small { font: 700 10.5px var(--body); color: #8A86A3; }
+html .sheet.lbfull .cr-pane { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; background: #3B3466; padding: 0 !important; gap: 0 !important; }
+html .sheet.lbfull .cr-list { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 16px max(16px, env(safe-area-inset-right, 0px)) 16px max(16px, env(safe-area-inset-left, 0px)) !important; margin: 0 !important; }
+html .sheet.lbfull .cr-list > * { margin: 0 !important; flex: none; }
+.cr-foot { flex: none; padding: 4px max(16px, env(safe-area-inset-right, 0px)) max(14px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); border-top: 4px solid #262150; background: #352E5E; display: flex; flex-direction: column; gap: 10px; }
+html .sheet.lbfull .cr-foot > * { margin: 0 !important; }
+.cr-div { display: flex; align-items: center; gap: 10px; padding-top: 10px; font: 800 12px var(--body); letter-spacing: .08em; color: rgba(255,255,255,.7); text-transform: uppercase; } .cr-div:before, .cr-div:after { content: ''; flex: 1; height: 2px; background: rgba(255,255,255,.18); border-radius: 2px; }
+.cr-act { display: flex; align-items: center; gap: 12px; background: #fff; border-radius: 16px; padding: 14px; font: 800 16px var(--body); color: #14122A; box-shadow: 0 4px 0 rgba(20,18,42,.12); cursor: pointer; }
+.cr-act:active { transform: translateY(2px); } .cr-act.off { opacity: .5; }
+.cr-act i { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; flex: none; background: #8B6CF0; } .cr-act i.g { background: #2FAE57; } .cr-act i svg { width: 24px; height: 24px; }
+.cr-act small { display: block; font: 700 12.5px var(--body); color: #6E6A88; margin-top: 2px; }
+.cr-note { font: 600 13px/1.4 var(--body); color: rgba(255,255,255,.75); text-align: center; padding: 0 4px; }
+.cr-sec .cr-card { box-shadow: none; background: #F4F2FA; cursor: default; }
+.cr-sec .cr-card .hire { min-width: 84px; height: 42px; font-size: 14px; flex: none; }
+.cr-sec > p { margin-top: 10px; }
+.cr-warn { background: #FFF0DC; color: #8A4B00; border-radius: 12px; padding: 10px 12px; margin-top: 10px; font-weight: 600; }
+html .sheet.lbfull .cr-foot .cr-note { color: rgba(255,255,255,.78) !important; opacity: 1 !important; }
 </style>
 </head>
 <body>
@@ -5583,7 +5615,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 442, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 443, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -8391,7 +8423,7 @@ function openSheet(html) {
   $('sheet').classList.toggle('mvpop', nextSheetKey === 'move-confirm' || nextSheetKey === 'album-confirm');   // Build 381: floats in the middle like a card
   $('sheet').classList.toggle('std', MAIN_SHEETS.includes(nextSheetKey) || nextSheetKey === 'vitem');   // main panels share one size, so headers sit in the same place   // light panels everywhere except the Shop and Style screens
   $('sheet').classList.toggle('shopmode', ['shop', 'inv'].includes(nextSheetKey));
-  $('sheet').classList.toggle('albumfull', nextSheetKey === 'albumpop'); $('sheet').classList.toggle('lbfull', nextSheetKey === 'labels'); $('sheet').classList.toggle('stylefull', nextSheetKey === 'style'); $('sheet').classList.toggle('shopfull', ['shop', 'inv'].includes(nextSheetKey)); $('app').classList.toggle('lbopen', ['labels', 'shop', 'inv', 'style'].includes(nextSheetKey));   // full-screen screens close from the red X on the top bar
+  $('sheet').classList.toggle('albumfull', nextSheetKey === 'albumpop'); $('sheet').classList.toggle('lbfull', nextSheetKey === 'labels' || nextSheetKey === 'careers'); $('sheet').classList.toggle('stylefull', nextSheetKey === 'style'); $('sheet').classList.toggle('shopfull', ['shop', 'inv'].includes(nextSheetKey)); $('app').classList.toggle('lbopen', ['labels', 'shop', 'inv', 'style', 'careers'].includes(nextSheetKey));   // full-screen screens close from the red X on the top bar
   $('sheet').classList.toggle('evhub', ['evhub', 'evbadges', 'evboard', 'evpass', 'evdiff', 'sprint'].includes(nextSheetKey)); $('sheet').classList.toggle('evsmall', nextSheetKey === 'evdiff');
   $('sheet').classList.toggle('dailymode', nextSheetKey === 'daily');
   const flt = FLOAT_SHEETS.includes(nextSheetKey); $('sheet').classList.toggle('float', flt); $('scrim').classList.toggle('float', flt);
@@ -8563,7 +8595,12 @@ $('scrim').addEventListener('click', e => {
   }
   const fbo = e.target.closest('[data-fb]');
   if (fbo) { const d = fbDraft(); d[fbo.dataset.fb] = fbo.dataset.v; save(); fbo.parentNode.querySelectorAll('.fbo').forEach(b => b.classList.toggle('on', b === fbo)); sfx('tap'); return; }
-  { const cg = e.target.closest('[data-cloud-go]'); if (cg) { Cloud.flow = { mode: cg.dataset.cloudGo, email: (Cloud.flow || {}).email || '' }; return openTab('cloud-email'); } }
+  { const cr = e.target.closest('[data-crgo]'); if (cr) { CR.go = cr.dataset.crgo; return openTab('career-go'); } }
+  if (e.target.closest('[data-cryes]')) { careerSwitch(CR.go); return; }
+  if (e.target.closest('[data-crnew]')) { if (careersAll().length >= CAREER_MAX) { sfx('denied'); return toast('This phone holds up to 10 careers'); } return openTab('career-new'); }
+  if (e.target.closest('[data-crnewyes]')) { careerNew(); return; }
+  if (e.target.closest('[data-crload]')) { if (careersAll().length >= CAREER_MAX) { sfx('denied'); return toast('This phone holds up to 10 careers'); } Cloud.add = true; Cloud.flow = { mode: 'login', email: '' }; return openTab('cloud-email'); }
+  { const cg = e.target.closest('[data-cloud-go]'); if (cg) { Cloud.add = false; Cloud.flow = { mode: cg.dataset.cloudGo, email: (Cloud.flow || {}).email || '' }; return openTab('cloud-email'); } }
   { const cs = e.target.closest('[data-cloud-send]'); if (cs) { cloudSend($('cloudEmail').value, cs.dataset.cloudSend); return; } }
   if (e.target.closest('[data-cloud-verify]')) { cloudVerify($('otpIn').value.trim()); return; }
   if (e.target.closest('[data-cloud-resend]')) { const f = Cloud.flow; if (f) { if (Date.now() - f.sent < 60000) { sfx('denied'); return toast('Wait a minute before sending another code'); } cloudSend(f.email, f.mode); } return; }
@@ -9991,6 +10028,7 @@ async function cloudVerify(token) {
     if (!r.ok || !r.data || !r.data.access_token) throw new Error(authErr(r, "Couldn't confirm the code"));
     const d = r.data, c = cloud(), newUid = d.user && d.user.id;
     Cloud.flow = null; Cloud.busy = false;
+    if (Cloud.add && f.mode === 'login') { Cloud.add = false; return careerAdd(d, f.email); }   // Build 443: from Switch Career, the career joins this phone's list
     if (f.mode === 'link' || newUid === c.uid) {
       setSession(d); c.email = f.email; save(); track('cloud-protected'); sfx('bling');
       await backup(true, false, true); toast('Progress protected'); return openTab('settings');
@@ -10087,7 +10125,7 @@ function cloudSheet(tab) {
   const f = Cloud.flow || {}, p = Cloud.pend;
   if (tab === 'cloud-email') {
     const login = f.mode === 'login';
-    return openSheet(`<div class="sheet-head"><h2>${login ? 'Load my career' : 'Protect your progress'}</h2>${closeBtn()}</div>
+    return openSheet(`<div class="sheet-head"><h2>${Cloud.add && login ? 'Load a protected career' : login ? 'Load my career' : 'Protect your progress'}</h2>${closeBtn()}</div>
       <div class="sec"><p>${login ? 'Enter the email you protected your career with. We\'ll send it a 6-digit code.' : 'We\'ll send a 6-digit code to your email. No password, and we never send anything else.'}</p>
       <input id="cloudEmail" class="nameinput" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@email.com" value="${f.email || ''}">
       <button class="cta" data-cloud-send="${login ? 'login' : 'link'}">Send code</button></div>`);
@@ -10109,9 +10147,109 @@ function cloudSheet(tab) {
       <button class="cta pink" data-cloud-out-yes>Sign out</button><button class="ghost" data-close>Cancel</button>`);
   closeSheet();
 }
+// Build 443: Switch Career. Up to 10 careers on one device. The career being played lives in the normal save; every other
+// career's full save waits in its own slot (sh-career-<cid>), with a small preview card in sh-careers. Protected careers
+// still meet the usual cloud check when they open, so a career played on another device in between is never overwritten.
+const CAREER_MAX = 10, CAREERS_KEY = 'sh-careers', careerSlot = id => 'sh-career-' + id;
+const CR = { go: null, busy: false };
+const careerOn = () => !TEST && !PLAYTEST && !PREVIEW_LOCK;
+const careerId = () => S.cid || (S.cid = 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7));
+function careerList() { try { const a = JSON.parse(localStorage.getItem(CAREERS_KEY) || '[]'); return Array.isArray(a) ? a.filter(x => x && x.cid) : []; } catch (e) { return []; } }
+function careerPut(list) { localStorage.setItem(CAREERS_KEY, JSON.stringify(list.slice(0, 20))); }
+function careerMe() { const c = cloud(); return { cid: careerId(), uid: c.uid || null, name: S.name || 'New Artist', albums: S.albums || 0, prot: !!c.email, at: Date.now(),
+  look: { eq: Object.assign({}, S.equip || {}), bt: S.bt === 'b' ? 'b' : 'a', skin: S.skin || null, ph: S.phones || null, lk: myLook(S.bt) } }; }
+function careersAll() { const me = careerMe(); return [me, ...careerList().filter(x => x.cid !== me.cid && !(me.uid && x.uid === me.uid)).sort((a, b) => (b.at || 0) - (a.at || 0))]; }   // the one being played first
+const CAREER_BG = ['#8B6CF0', '#FF8A3D', '#2FAE57', '#2B8CE0', '#E0457B', '#F2B33D', '#1FB5A8', '#7A5CFF', '#E8604C', '#4C6FE8'];
+const crRank = n => n ? lbRk(LB_MINS.filter(m => m <= n).pop()) : 'New artist';
+function careerAv(e, me) {
+  const p = e.look || {}, bt = me ? S.bt : p.bt || 'a', lk = me ? myLook(S.bt) : p.lk || { hs: defaultHair(bt), hc: HAIR_COLORS[0] }, ph = me ? S.phones : p.ph, skin = me ? S.skin : p.skin;
+  const bg = CAREER_BG[[...String(e.cid)].reduce((a, ch) => a + ch.charCodeAt(0), 0) % CAREER_BG.length];
+  return `<span class="cr-av" style="--bgc:${bg};--skin:${skin || '#C68B5E'};--phones:${ph === 'none' || !ph ? PHONES[0] : ph};--phtrim:${phTrim(ph)}"><span class="dresser pp-art">${bigArtist(me ? S.equip : p.eq || {}, bt, lk)}</span></span>`;
+}
+const crTag = (e, me) => me ? '<span class="cr-tag cur">Playing now</span>' : e.prot ? '<span class="cr-tag ok">\u2713 Protected</span>' : '<span class="cr-tag warn">Only on this phone</span>';
+const careerRow = (e, me) => `<div class="cr-card ${me ? 'cur' : ''}" ${me ? '' : `data-crgo="${esc(e.cid)}" role="button"`}>${careerAv(e, me)}<span class="cr-t"><b>${esc(cleanName(e.name))}</b><span class="cr-s">${crRank(e.albums)}</span>${crTag(e, me)}</span>
+  <span class="cr-bx">${e.albums ? rankEmblem(e.albums, 99, 30) : '<i class="v2any"></i>'}<b>${fmtN(e.albums || 0)}</b><small>album${e.albums === 1 ? '' : 's'}</small></span></div>`;
+function careerSec() {
+  if (!careerOn()) return '';
+  const me = careerMe(), n = careersAll().length;
+  return `<div class="sec cr-sec"><h3>Your career</h3><div class="cr-card cr-mini">${careerAv(me, true)}<span class="cr-t"><b>${esc(cleanName(me.name))}</b><span class="cr-s">${crRank(me.albums)} \u00b7 ${fmtN(me.albums)} album${me.albums === 1 ? '' : 's'}</span>${me.prot ? crTag(me, false) : '<span class="cr-tag warn">Only on this phone</span>'}</span><button class="hire" data-tab-go="careers">Switch</button></div>
+    <p>${n > 1 ? `${n} careers on this phone. ` : ''}Sharing this phone or want a second career? Switch any time; each one keeps its own progress.</p></div>`;
+}
+function careerSheet(tab) {
+  const all = careersAll(), full = all.length >= CAREER_MAX, me = all[0];
+  if (tab === 'career-go') {
+    const e = careerList().find(x => x.cid === CR.go); if (!e) return careerSheet('careers');
+    return openSheet(`<div class="welcome"><h2>Switch career?</h2><p>Play as <b>${esc(cleanName(e.name))}</b>? <b>${esc(cleanName(me.name))}</b> saves first and stays in your list.</p></div>
+      <button class="cta" data-cryes>Switch</button><button class="ghost" data-tab-go="careers">Cancel</button>`);
+  }
+  if (tab === 'career-new') return openSheet(`<div class="welcome"><h2>Start a new career?</h2><p>You'll start fresh in the apartment, and Maya shows you around. <b>${esc(cleanName(me.name))}</b> stays in your list.</p>
+      ${me.prot ? '' : `<p class="cr-warn"><b>${esc(cleanName(me.name))}</b> is only on this phone. Protect it with an email first so it can never be lost.</p>`}</div>
+      <button class="cta" data-crnewyes>Start new career</button>${me.prot ? '' : '<button class="ghost" data-cloud-go="link">Protect it first</button>'}<button class="ghost" data-tab-go="careers">Cancel</button>`);
+  return openSheet(`<div class="lb-fix lb-fix-s"><div class="lb-ftitle"><b>Switch Career</b></div><p class="lb-fsub">Tap a career to switch. Your current one saves first.</p></div>
+    <div class="lb-pane cr-pane"><div class="cr-list">${all.map((e, i) => careerRow(e, !i)).join('')}</div>
+    <div class="cr-foot"><div class="cr-div">More</div>
+      <div class="cr-act ${full ? 'off' : ''}" data-crnew role="button"><i class="g"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg></i><span>Start a new career<small>Fresh start from the apartment, with Maya</small></span></div>
+      <div class="cr-act ${full ? 'off' : ''}" data-crload role="button"><i><svg viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="12.5" rx="2.5" fill="#fff"/><path d="M4.5 7.5l7.5 6 7.5-6" fill="none" stroke="#8B6CF0" stroke-width="2" stroke-linejoin="round"/></svg></i><span>Load a protected career<small>Sign in with its email code</small></span></div>
+      <p class="cr-note">${full ? 'This phone has 10 careers, the most it can hold.' : 'Up to 10 careers on this phone. Protect each one with its own email so it is never lost.'}</p></div></div>`);
+}
+// the career being played goes into its slot; false when the phone has no room left
+function careerStash() {
+  if (neverStarted(S)) return true;   // a career that never started has nothing to keep
+  const me = careerMe(); S.last = Date.now();
+  try { localStorage.setItem(careerSlot(me.cid), JSON.stringify(S)); careerPut([me, ...careerList().filter(x => x.cid !== me.cid && !(me.uid && x.uid === me.uid))]); return true; }
+  catch (e) { try { localStorage.removeItem(careerSlot(me.cid)); } catch (x) {} return false; }
+}
+async function careerSave() {   // back up to the cloud when it can, but never hold the switch for long when offline
+  save(); try { await Promise.race([backup(true), new Promise(r => setTimeout(r, 6000))]); } catch (e) {}
+}
+async function careerSwitch(cid) {
+  if (CR.busy) return;
+  const e = careerList().find(x => x.cid === cid); let raw = null; try { raw = localStorage.getItem(careerSlot(cid)); } catch (x) {}
+  if (!e || !raw) { try { careerPut(careerList().filter(x => x.cid !== cid)); } catch (x) {} sfx('denied'); toast("That career isn't on this phone anymore"); return openTab('careers'); }
+  let n; try { n = JSON.parse(raw); } catch (x) { sfx('denied'); return toast("That career couldn't be opened"); }
+  CR.busy = true; toast('Saving your career\u2026'); await careerSave();
+  if (!careerStash()) { CR.busy = false; sfx('denied'); return toast('Not enough space on this phone to switch careers'); }
+  n.rev = Math.max(n.rev || 0, S.rev || 0) + 1; n.cid = cid;   // a higher rev makes any other open tab reload instead of writing its career back
+  track('career-switch'); leaving = true;
+  try { localStorage.setItem(KEY, JSON.stringify(n)); } catch (x) { leaving = false; CR.busy = false; sfx('denied'); return toast('Not enough space on this phone to switch careers'); }
+  try { localStorage.removeItem(careerSlot(cid)); careerPut(careerList().filter(x => x.cid !== cid)); } catch (x) {}
+  location.reload();
+}
+async function careerNew() {
+  if (CR.busy) return; if (careersAll().length >= CAREER_MAX) { sfx('denied'); return toast('This phone holds up to 10 careers'); }
+  CR.busy = true; toast('Saving your career\u2026'); await careerSave();
+  if (!careerStash()) { CR.busy = false; sfx('denied'); return toast('Not enough space on this phone for another career'); }
+  track('career-new'); leaving = true; try { localStorage.removeItem(KEY); } catch (x) {}
+  location.reload();
+}
+// a protected career signed in from the switcher joins this phone's list; the career being played is kept, never replaced
+async function careerAdd(d, email) {
+  const uid = d.user && d.user.id, c = cloud();
+  if (uid && uid === c.uid) { toast("That's the career you're playing now"); return openTab('careers'); }
+  const sess = { uid, at: d.access_token, rt: d.refresh_token, exp: Date.now() + (d.expires_in || 3600) * 1000, email };
+  const have = careerList().find(x => x.uid === uid);
+  if (have) {   // already on this phone: refresh its sign-in, then switch to it
+    try { const raw = localStorage.getItem(careerSlot(have.cid)); if (raw) { const o = JSON.parse(raw); o.cloud = Object.assign(o.cloud || {}, sess); localStorage.setItem(careerSlot(have.cid), JSON.stringify(o)); } } catch (x) {}
+    return careerSwitch(have.cid);
+  }
+  if (careersAll().length >= CAREER_MAX) { sfx('denied'); return toast('This phone holds up to 10 careers'); }
+  let row; try { row = await fetchSave(uid, d.access_token); } catch (x) { sfx('denied'); return toast(playerError(x) + ' Please try again.'); }
+  if (!row || !row.data) { sfx('denied'); toast('That email has no saved career yet'); return openTab('careers'); }
+  CR.busy = true; toast('Saving your career\u2026'); await careerSave();
+  if (!careerStash()) { CR.busy = false; sfx('denied'); return toast('Not enough space on this phone for another career'); }
+  const n = Object.assign(fresh(), { econV: 1, upgV: 1, mgV: null, hypeV: null, vaultV: null, resetV: null, stRead: 0 }, row.data), rc = row.data.cloud || {};
+  n.cloud = Object.assign(sess, { code: rc.code || null, friends: rc.friends || [], created: false, synced: -1, backedAt: Date.now(), lastUp: Date.parse(row.updated_at) });
+  if (!LOCATIONS[n.loc]) n.loc = 0;
+  if (!n.cid || n.cid === S.cid) n.cid = 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  n.last = Date.now(); n.rev = Math.max(n.rev || 0, S.rev || 0) + 1;
+  track('career-add'); leaving = true;
+  try { localStorage.setItem(KEY, JSON.stringify(n)); } catch (x) { leaving = false; CR.busy = false; sfx('denied'); return toast('Not enough space on this phone for another career'); }
+  location.reload();
+}
 async function cloudSignOut() {
   if (!(await backup(true))) { sfx('denied'); return toast("Couldn't back up first. Check your connection and try again."); }
   track('cloud-signout');
+  try { careerPut(careerList().filter(x => x.cid !== S.cid)); } catch (e) {}   // Build 443: it leaves this phone's career list too
   leaving = true; try { localStorage.removeItem(KEY); } catch (e) {}
   location.reload();
 }
@@ -10237,6 +10375,7 @@ function openTab(tab) {
     const ol = sheetKey === tab && !$('scrim').hidden && document.querySelector('#sheet .evh-list'), keep = ol ? ol.scrollTop : 0;   // claiming keeps your place in the list
     openSheet(evSheet(tab)); const nl = document.querySelector('#sheet .evh-list'); if (nl) nl.scrollTop = keep; return; }
   if (tab.startsWith('cloud-')) { nextSheetKey = tab; return cloudSheet(tab); }
+  if (tab === 'careers' || tab === 'career-go' || tab === 'career-new') { nextSheetKey = tab; return careerSheet(tab); }
   nextSheetKey = tab;
   liveSig = LIVE[tab] ? LIVE[tab]() : '';
   const tabName = ['move-confirm', 'album-confirm'].includes(tab) ? 'career' : tab.startsWith('pay:') || tab === 'inv' ? 'shop' : tab === 'vitem' ? 'vault' : tab;
@@ -10812,7 +10951,7 @@ function openTab(tab) {
       <div class="days">${cells}</div>
       <button class="cta" ${ready ? 'data-claim' : 'disabled'}>${ready ? 'Claim day ' + today : 'Come back tomorrow'}</button>`); dailyJust = 0;
   } else if (tab === 'settings') {
-    openSheet(`<div class="sheet-head"><h2>Settings</h2>${closeBtn()}</div>${stRow()}
+    openSheet(`<div class="sheet-head"><h2>Settings</h2>${closeBtn()}</div>${stRow()}${careerSec()}
       <div class="vols">${[['master', 'Master'], ['music', 'Music'], ['sfx', 'Sound effects']].map(([k, l]) => `
         <div class="vol"><label for="vol-${k}">${l}</label><input type="range" id="vol-${k}" data-vol="${k}" min="0" max="100" step="1" value="${Math.round(volOf(k) * 100)}" style="--p:${Math.round(volOf(k) * 100)}%"><output id="out-${k}">${Math.round(volOf(k) * 100)}</output></div>`).join('')}
       </div>
