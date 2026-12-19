@@ -5667,7 +5667,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 450, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 451, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -10340,6 +10340,14 @@ async function careerAdd(d, email) {
   try { localStorage.setItem(KEY, JSON.stringify(n)); } catch (x) { leaving = false; CR.busy = false; sfx('denied'); return toast('Not enough space on this phone for another career'); }
   location.reload();
 }
+const INVITE_URL = 'https://studiohustle.github.io/';
+async function inviteFriend() {
+  const code = cloud().code, text = `Come play Studio Hustle with me! \u{1F3A4}${code ? ` Add me as a friend: ${code}` : ''}`;
+  track('invite');
+  try { if (navigator.share) { await navigator.share({ title: 'Studio Hustle', text, url: INVITE_URL }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(text + ' ' + INVITE_URL); toast('Invite link copied. Paste it to a friend!'); } catch (e) { toast('Share this link: ' + INVITE_URL); }
+}
+document.addEventListener('click', e => { const a = e.target.closest('[data-social="invite"]'); if (!a) return; e.preventDefault(); e.stopPropagation(); sfx('tap'); inviteFriend(); }, true);
 async function cloudSignOut() {
   if (!(await backup(true))) { sfx('denied'); return toast("Couldn't back up first. Check your connection and try again."); }
   track('cloud-signout');
@@ -11056,7 +11064,7 @@ function openTab(tab) {
         <div class="addrow"><input id="codeInput" class="nameinput" maxlength="20" autocomplete="off" autocapitalize="characters" placeholder="Enter code"><button class="hire" data-redeem>Redeem</button></div></div>
       <div class="sec"><h3>Community</h3>
         <a class="cta discord" href="${DISCORD}" target="_blank" rel="noopener" data-discord><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5z" fill="#fff" stroke="#14122A" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="9.6" r="1.4" fill="#14122A"/><circle cx="15" cy="9.6" r="1.4" fill="#14122A"/></svg>Join our Discord</a>
-        <div class="socials">${[['ig', 'Instagram', 'https://www.instagram.com/playstudiohustle/', '<rect x="4" y="4" width="16" height="16" rx="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="16.8" cy="7.2" r="1.3" fill="currentColor"/>'], ['tt', 'TikTok', 'https://www.tiktok.com/@playstudiohustle', '<path d="M10 9.5v6.2a2.6 2.6 0 1 1-2.6-2.6M10 15.7V4h3.2a4.2 4.2 0 0 0 4.3 4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'], ['mail', 'Email us', 'mailto:' + CONTACT, '<rect x="3.5" y="6" width="17" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M4.5 7.5l7.5 5.5 7.5-5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>']].map(([k, l, u, d]) => `<a class="soc" href="${u}" target="_blank" rel="noopener" data-social="${k}"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">${d}</svg><span>${l}</span></a>`).join('')}</div></div>
+        <div class="socials">${[['ig', 'Instagram', 'https://www.instagram.com/playstudiohustle/', '<rect x="4" y="4" width="16" height="16" rx="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="16.8" cy="7.2" r="1.3" fill="currentColor"/>'], ['tt', 'TikTok', 'https://www.tiktok.com/@playstudiohustle', '<path d="M10 9.5v6.2a2.6 2.6 0 1 1-2.6-2.6M10 15.7V4h3.2a4.2 4.2 0 0 0 4.3 4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'], ['invite', 'Invite', INVITE_URL, '<circle cx="9" cy="8.5" r="3.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M18 8v6M15 11h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>']].map(([k, l, u, d]) => `<a class="soc" href="${u}" target="_blank" rel="noopener" data-social="${k}"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">${d}</svg><span>${l}</span></a>`).join('')}</div></div>
       <div class="sec ctr"><h3>Playtest feedback</h3>
         <button class="cta" data-tab-go="feedback">Give feedback</button>
         <p class="supcode">${FB_QS.length} quick questions to help shape the game.</p>
