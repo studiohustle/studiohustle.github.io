@@ -4034,6 +4034,20 @@ html .lb-mc-rw .enc-card { margin: 30px 2px 4px; }
 html .lb-mc-rw .enc-card { margin: 26px 2px 4px; }
 .enc-card .bt small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .lb-top-bar.enc i { background: #A77BFF; } .lb-top-bar.enc span { color: #fff; }
+/* Build 452: new players see events after their first album; Hype glows while it's off during album one */
+#app[data-nt="3"] #eventsBtn { display: none !important; }
+#hypeBtn.hype-nudge { animation: hypeNudge 1.2s ease-in-out infinite; }
+@keyframes hypeNudge { 0%, 100% { box-shadow: 0 6px 0 var(--hype-edge, #6B47C9), 0 0 0 3px #FFC94A, 0 0 12px 4px rgba(255,201,74,.45); } 50% { box-shadow: 0 6px 0 var(--hype-edge, #6B47C9), 0 0 0 5px #FFC94A, 0 0 26px 10px rgba(255,201,74,.7); } }
+@media (prefers-reduced-motion: reduce) { #hypeBtn.hype-nudge { animation: none; box-shadow: 0 6px 0 var(--hype-edge, #6B47C9), 0 0 0 4px #FFC94A; } }
+@keyframes hypeNudge { 0%, 100% { box-shadow: 0 0 0 3px #FFC94A, 0 0 12px 4px rgba(255,201,74,.45); } 50% { box-shadow: 0 0 0 5px #FFC94A, 0 0 26px 10px rgba(255,201,74,.7); } }
+#hypeBtn.hype-nudge { border-radius: 14px; }
+/* Build 453: spare-copy count */
+.item .cp-n { position: absolute; right: 7px; top: 7px; z-index: 3; min-width: 26px; height: 22px; padding: 0 6px; border-radius: 999px; background: #14122A; color: #fff; font: 400 13px/22px var(--display); text-align: center; box-shadow: 0 2px 0 rgba(0,0,0,.2); }
+.bp-part { position: relative; } .bp-part .cp-n.bp { position: absolute; left: 4px; top: 4px; min-width: 22px; height: 19px; padding: 0 5px; border-radius: 999px; background: #14122A; color: #fff; font: 400 11.5px/19px var(--display); text-align: center; }
+.bp-use { margin: 10px 4px 2px; font: 700 13px/1.35 var(--body); color: #6E6A88; text-align: center; }
+.bx-c.sp { background: #14122A; color: #fff; }
+html .bp-mc .bp-use { color: #4A4470; }
+.bp-use .bp-carry { display: block; color: #1F8A47; font-weight: 800; margin-bottom: 2px; }
 </style>
 </head>
 <body>
@@ -5667,7 +5681,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 451, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 453, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -5713,7 +5727,7 @@ const TUT = [
 ];
 // ---- Build 429: brand-new players see the screen fill in as they learn. Stage 0: stations, Crew, Career. 1 (first hire): Goals, Gifts.
 // 2 (core steps done): Shop, Style, Hype. 3 (first map): everything. Players from before this build never have S.ntut, so nothing changes for them.
-const NT_KEYS = { 1: ['goals', 'crate'], 2: ['shop', 'style', 'hype'], 3: ['vault', 'pass', 'charts', 'events'], 4: ['labels'] };
+const NT_KEYS = { 1: ['goals', 'crate'], 2: ['shop', 'style', 'hype'], 3: ['vault', 'pass', 'charts'], 4: ['events', 'labels'] };
 const NT_EL = { goals: '#goalsBtn', crate: '#crateBtn', shop: '#shopBtn', style: '.tab[data-tab="style"]', hype: '#hypeBtn', vault: '#vaultTab', pass: '#passBtn', charts: '#chartsBtn', events: '#eventsBtn', labels: '#labelsBtn' };
 const NT_LATE = ['remote', 'vault', 'pass', 'events', 'charts', 'album1'];   // tips that wait for the first map
 let lastStTap = 0;
@@ -5734,7 +5748,7 @@ function ntApply() {
 document.addEventListener('click', e => { if (!S || !S.ntNew) return; for (const k in NT_EL) if (S.ntNew[k] && e.target.closest(NT_EL[k])) { delete S.ntNew[k]; save(); ntApply(); } }, true);
 function ntSpot(el) {
   let s = $('ntSpot'); if (!s) { s = document.createElement('div'); s.id = 'ntSpot'; s.hidden = true; s.setAttribute('aria-hidden', 'true'); $('app').appendChild(s); }
-  const on = !!el && S.ntut === 1 && (tutActive() || !!(tipNow && tipNow.nt)) && $('scrim').hidden && !storyBusy && el.getBoundingClientRect().width > 0;
+  const on = !!el && (S.ntut === 1 || !!(tipNow && tipNow.dim)) && (tutActive() || !!(tipNow && (tipNow.nt || tipNow.dim))) && $('scrim').hidden && !storyBusy && el.getBoundingClientRect().width > 0;
   s.hidden = !on; $('app').classList.toggle('nt-dim', on); if (!on) return;
   const a = $('app').getBoundingClientRect(), r = el.getBoundingClientRect(), p = 7;
   Object.assign(s.style, { left: r.left - a.left - p + 'px', top: r.top - a.top - p + 'px', width: r.width + 2 * p + 'px', height: r.height + 2 * p + 'px',
@@ -5751,12 +5765,15 @@ const TIPS = [
       ['vault', 'celebrating', 'New! The Vault has upgrades that never reset. The Remote makes Hype stronger.', () => tabTile('vault'), ['vault']],
       ['pass', 'celebrating', 'New! The Backstage Pass gives free rewards as you play. Check it out!', () => $('passBtn'), []],
       ['charts', 'explaining', 'New! The Charts show how you rank against other artists.', () => $('chartsBtn'), ['charts']],
-      ['events', 'explaining', 'New! Events run all the time with their own rewards. Take a look!', () => $('eventsBtn'), []],
+      ['events', 'celebrating', 'New! Your first album unlocked Events. They run all the time with their own rewards. Take a look!', () => $('eventsBtn'), []],
       ['labels', 'celebrating', 'New! Your first album unlocked Labels. Team up with friends for rewards and a big profit boost!', () => $('labelsBtn'), []],
     ].map(([k, pose, line, target, also]) => ({ id: 'nt_' + k, nt: true, also, text: () => say(pose, line), target,
       show: () => S.ntut === 1 && !!(S.ntNew || {})[k] && ntStage() >= +Object.keys(NT_KEYS).find(g => NT_KEYS[g].includes(k)) && (k !== 'shop' || !!$('shopBtn')),
       done: () => !(S.ntNew || {})[k] })),
   { id: 'hype', text: () => say('explaining', 'Hype doubles your income for a while. Make it stronger with the Remote in the Vault.'), show: () => S.stats.lifetime > 2000 && !(S.hypeUntil > Date.now()), target: () => $('hypeBtn').querySelector('.orb'), done: () => S.hypeUntil > Date.now() || sheetKey === 'hype', info: 'Got it' },
+  { id: 'hypeoff', dim: true, text: () => say('explaining', "Hey, your Hype isn't on! Turn it on to double your earnings."),
+    show: () => (S.albums || 0) === 0 && hypeIdle >= 60 && !hypeOn() && !hypeTaught() && Date.now() - (S.hypeNudgeAt || 0) >= 300000,
+    target: () => $('hypeBtn').querySelector('.orb') || $('hypeBtn'), done: () => hypeOn() || sheetKey === 'hype', info: 'Got it' },
   { id: 'remote', text: () => { const open = !$('scrim').hidden;
       if (open && sheetKey === 'vitem') return say('celebrating', 'Tap Free to unlock it!');
       return say('celebrating', open && sheetKey === 'vault' ? 'Your first Remote level is free! Tap the Remote for stronger Hype.' : 'Your first Remote level is free! Open the Vault to make Hype stronger.'); },
@@ -5854,6 +5871,22 @@ const TAP_HAND2 = '<span class="tap-hand"><svg viewBox="8 0 66 90"><g transform=
 const TAP_HAND3 = '<span class="tap-hand"><svg viewBox="4 0 64 88"><g transform="rotate(28 36 44)"><defs><clipPath id="tapgc"><rect x="21" y="5" width="13" height="40" rx="6.5"/><rect x="15" y="31" width="36" height="41" rx="15"/><circle cx="48" cy="38" r="8.5"/><circle cx="51" cy="50.5" r="8.5"/><circle cx="48" cy="63" r="8.5"/><rect x="19" y="68" width="30" height="13" rx="4"/></clipPath></defs><g fill="#fff" stroke="#fff" stroke-width="13" stroke-linejoin="round"><rect x="21" y="5" width="13" height="40" rx="6.5"/><rect x="15" y="31" width="36" height="41" rx="15"/><circle cx="48" cy="38" r="8.5"/><circle cx="51" cy="50.5" r="8.5"/><circle cx="48" cy="63" r="8.5"/><rect x="19" y="68" width="30" height="13" rx="4"/></g><g fill="#14122A" stroke="#14122A" stroke-width="7" stroke-linejoin="round"><rect x="21" y="5" width="13" height="40" rx="6.5"/><rect x="15" y="31" width="36" height="41" rx="15"/><circle cx="48" cy="38" r="8.5"/><circle cx="51" cy="50.5" r="8.5"/><circle cx="48" cy="63" r="8.5"/><rect x="19" y="68" width="30" height="13" rx="4"/></g><g fill="#C9CBDA"><rect x="21" y="5" width="13" height="40" rx="6.5"/><rect x="15" y="31" width="36" height="41" rx="15"/><circle cx="48" cy="38" r="8.5"/><circle cx="51" cy="50.5" r="8.5"/><circle cx="48" cy="63" r="8.5"/><rect x="19" y="68" width="30" height="13" rx="4"/></g><g clip-path="url(#tapgc)"><g fill="#fff" transform="translate(2.6 -2)"><rect x="21" y="5" width="13" height="40" rx="6.5"/><rect x="15" y="31" width="36" height="41" rx="15"/><circle cx="48" cy="38" r="8.5"/><circle cx="51" cy="50.5" r="8.5"/><circle cx="48" cy="63" r="8.5"/><rect x="19" y="68" width="30" height="13" rx="4"/></g></g><path d="M21 71.5 H47" stroke="#14122A" stroke-width="2.6" stroke-linecap="round"/><path d="M21.5 76 H46.5" stroke="#D9DAE6" stroke-width="2.4" stroke-linecap="round"/><path d="M41 44.3 C45 43.6 49 44 52.5 45.5 M42 56.8 C46 56.3 50 56.8 53 58" fill="none" stroke="#14122A" stroke-width="2.6" stroke-linecap="round"/><path d="M22 33 C25 34.5 29.5 34.6 33.5 33" fill="none" stroke="#14122A" stroke-width="2.4" stroke-linecap="round"/><path d="M14.5 52 C14.5 45.5 22 44.5 30 46.5 L40.5 48.8 C46 50 46 57.5 40.5 58.3 L28 59 C20 59.3 14.5 58 14.5 52 Z" fill="#fff" stroke="#14122A" stroke-width="3" stroke-linejoin="round"/><path d="M17.5 56 C22 57.5 30 57.6 38 57" fill="none" stroke="#C9CBDA" stroke-width="2.4" stroke-linecap="round"/></g></svg></span>';
 const TAP_HAND4 = '<span class="tap-hand"><svg viewBox="4 0 64 80"><g transform="rotate(28 36 40)"><defs><clipPath id="tapgc"><rect x="21" y="5" width="13" height="40" rx="6.5"/><rect x="15" y="31" width="36" height="41" rx="15"/><circle cx="48" cy="38" r="8.5"/><circle cx="51" cy="50.5" r="8.5"/><circle cx="48" cy="63" r="8.5"/></clipPath></defs><g fill="#fff" stroke="#fff" stroke-width="13" stroke-linejoin="round"><rect x="21" y="5" width="13" height="40" rx="6.5"/><rect x="15" y="31" width="36" height="41" rx="15"/><circle cx="48" cy="38" r="8.5"/><circle cx="51" cy="50.5" r="8.5"/><circle cx="48" cy="63" r="8.5"/></g><g fill="#14122A" stroke="#14122A" stroke-width="7" stroke-linejoin="round"><rect x="21" y="5" width="13" height="40" rx="6.5"/><rect x="15" y="31" width="36" height="41" rx="15"/><circle cx="48" cy="38" r="8.5"/><circle cx="51" cy="50.5" r="8.5"/><circle cx="48" cy="63" r="8.5"/></g><g fill="#C9CBDA"><rect x="21" y="5" width="13" height="40" rx="6.5"/><rect x="15" y="31" width="36" height="41" rx="15"/><circle cx="48" cy="38" r="8.5"/><circle cx="51" cy="50.5" r="8.5"/><circle cx="48" cy="63" r="8.5"/></g><g clip-path="url(#tapgc)"><g fill="#fff" transform="translate(2.6 -2)"><rect x="21" y="5" width="13" height="40" rx="6.5"/><rect x="15" y="31" width="36" height="41" rx="15"/><circle cx="48" cy="38" r="8.5"/><circle cx="51" cy="50.5" r="8.5"/><circle cx="48" cy="63" r="8.5"/></g></g><path d="M42.5 42.5 C47 43 50.3 45.6 50.8 49.2 M42 55 C46.5 55.6 49.6 58.2 50 61.8" fill="none" stroke="#14122A" stroke-width="2.6" stroke-linecap="round"/><path d="M14.5 52 C14.5 45.5 22 44.5 30 46.5 L40.5 48.8 C46 50 46 57.5 40.5 58.3 L28 59 C20 59.3 14.5 58 14.5 52 Z" fill="#fff" stroke="#14122A" stroke-width="3" stroke-linejoin="round"/></g></svg></span>';
 const TAP_HAND5 = '<span class="tap-hand"><img src="art/tap-glove.webp" alt="" draggable="false"></span>';
+let hypeIdle = 0, lastAct = 0;
+document.addEventListener('pointerdown', () => { lastAct = Date.now(); }, true);
+let wasHype = false;
+// at most 3 reminders, at least 5 minutes apart, and none once the player turns Hype on by themselves 3 times
+const hypeTaught = () => (S.hypeNudges || 0) >= 3 || (S.hypeSelf || 0) >= 3;
+setInterval(() => {
+  const on = hypeOn();
+  if (on && !wasHype && Date.now() - (S.hypeNudgeAt || 0) > 60000) S.hypeSelf = (S.hypeSelf || 0) + 1;   // turned on without being asked
+  wasHype = on;
+  if (on || (S.albums || 0) > 0 || hypeTaught()) { hypeIdle = 0; return; }
+  if ((S.coach || {}).hypeoff) { if (tipNow && tipNow.id === 'hypeoff') return;
+    delete S.coach.hypeoff; S.hypeNudges = (S.hypeNudges || 0) + 1; S.hypeNudgeAt = Date.now(); hypeIdle = 0; return; }
+  if (Date.now() - (S.hypeNudgeAt || 0) < 300000) return;
+  const ready = !!S.onboarded && S.tut >= TUT.length && (S.ntut !== 1 || (ntStage() >= 2 && !(S.ntNew || {}).hype)) && !document.hidden && $('scrim').hidden;
+  if (ready && Date.now() - lastAct < 8000) hypeIdle++;   // only minutes spent actually playing count
+}, 1000);
 function updateTut() {
   const tip = $('tut'), ptr = $('tutPtr');
   ntApply();
@@ -5908,7 +5941,8 @@ function updateTut() {
   ptr.style.left = (r.left - base.left - pad) + 'px';
   ptr.style.top = (r.top - base.top - pad) + 'px';
   ptr.style.width = (r.width + pad * 2) + 'px';
-  ptr.style.height = (r.height + pad * 2) + 'px';
+  const ledge = (/^(?:rgba?\([^)]*\)\s*)?0px (\d+(?:\.\d+)?)px 0px(?: 0px)?(?:\s*rgba?\([^)]*\))?$/.exec(getComputedStyle(el).boxShadow.split(/,(?![^(]*\))/).map(x => x.trim()).find(x => !/inset/.test(x)) || '') || [])[1];
+  ptr.style.height = (r.height + pad * 2 + (+ledge || 0)) + 'px';
   ptr.style.borderRadius = (Math.max(10, parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0) + pad) + 'px';
 }
 // 40 career goals in three tiers (Build 310: plaque goals folded into the album ladder). Moving maps is rewarded by plaques only, so there are no "move into" goals.
@@ -9740,7 +9774,12 @@ const RARITY = { goat: ['GOAT', '#C99A2E'], vip: ['VIP', '#549688'], seasonal: [
 const topTier = it => it && (it.rar === 'ultimate' || it.rar === 'mythic');
 // Build 286: Ultimates and Mythics from boxes arrive as blueprints (no boost, can't be worn). Build an Ultimate once you own all 3 box Legendaries of its slot;
 // build a Mythic once you've built all 3 Ultimates of its slot. The server checks the same thing (sbox_build).
-const SBOX_V = 336;   // Build 336: the server rolls pet items (eggs, Pet Food) in place of some outfits
+const SBOX_V = 453;   // 453: spare copies of Legendaries/Ultimates, forging uses them (was 336)   // Build 336: the server rolls pet items (eggs, Pet Food) in place of some outfits
+const COPY_MAX = 4, copyRar = it => it && (it.rar === 'legendary' || it.rar === 'ultimate');
+const copiesOf = it => S.owned[it.id] ? Math.max(1, Math.min(COPY_MAX, (S.copies || {})[it.id] || 1)) : 0;
+const copyPill = (it, cls = '') => copyRar(it) && copiesOf(it) > 1 ? `<span class="cp-n ${cls}">\u00d7${copiesOf(it)}</span>` : '';
+const itSpent = it => { let t = itFed(it); for (let l = 1; l < itLv(it); l++) t += itLvCost(it, l); return t; };
+const bpCarry = it => bpParts(it).filter(p => copiesOf(p) <= 1).reduce((a, p) => a + itSpent(p), 0);
 const bpHas = id => !!(S.bp && S.bp[id]) && !S.owned[id];
 const bpNeed = it => it.rar === 'mythic' ? 'ultimate' : 'legendary';
 const bpParts = it => ITEMS.filter(i => i.slot === it.slot && i.rar === bpNeed(it) && i.gems > 0 && !i.album && !i.gift);
@@ -9774,8 +9813,8 @@ function styleCard(it, still) {
         const bar = own || bp ? rn : it.album ? `Album ${it.album}` : it.cm ? 'Style Box' : topTier(it) ? (it.rar === 'mythic' ? 'Label Box' : 'Event Box') : it.gems ? 'Style Box' : (it.perk || 'Locked');
         const tier = topTier(it) ? tierCls(it) : ['epic', 'legendary', 'signature'].includes(it.rar) ? it.rar : '', best = own && it.bonus && bestInSlot(it.slot) === it;
         return `<${still ? 'div' : 'button'} class="item ${own ? 'own' : 'locked'} ${bp ? 'bp' : ''} ${rdy ? 'rdy' : ''} ${tier} ${it.album ? 'album' : ''}" ${still ? '' : `data-item="${it.id}"`} style="--rc:${rc}" aria-label="${it.name}${own ? (on ? ', wearing' : '') : bp ? (rdy ? ', blueprint, ready to build' : ', blueprint, ' + bpLine(it)) : it.album ? ', unlocks with album ' + it.album : ', ' + it.gems + ' gems'}">
-          ${on ? '<span class="eq">Wearing</span>' : ''}${rdy && !still ? '<span class="bpdot"></span>' : ''}${best ? '<span class="bestb" title="This item gives your bonus for this slot">Bonus</span>' : ''}<span class="art ${own ? 'glow' : ''}">${own && tier ? '<i class="spk" style="left:14%;top:12%"></i><i class="spk" style="left:78%;top:30%;animation-delay:-1.2s;--k:.7"></i>' : ''}${itemArt(it, 78)}</span>
-          ${own && it.bonus ? `<span class="ilv">${itLv(it)}</span>` : ''}<span class="nm">${it.name}${it.bonus ? ` <em>+${Math.round((own ? itBonus(it) : it.bonus) * 100).toLocaleString('en-US')}%</em>` : ''}${it.perk ? `<em class="perk">${it.perkShort || it.perk}</em>` : ''}</span>
+          ${on ? '<span class="eq">Wearing</span>' : ''}${rdy && !still ? '<span class="bpdot"></span>' : ''}<span class="art ${own ? 'glow' : ''}">${own && tier ? '<i class="spk" style="left:14%;top:12%"></i><i class="spk" style="left:78%;top:30%;animation-delay:-1.2s;--k:.7"></i>' : ''}${itemArt(it, 78)}</span>
+          ${own && it.bonus ? `<span class="ilv">${itLv(it)}</span>` : ''}${copyPill(it)}<span class="nm">${it.name}${it.bonus ? ` <em>+${Math.round((own ? itBonus(it) : it.bonus) * 100).toLocaleString('en-US')}%</em>` : ''}${it.perk ? `<em class="perk">${it.perkShort || it.perk}</em>` : ''}</span>
           <span class="bar" style="background:${own ? rc : bp ? '#fff' : '#8C86A6'}">${bar}</span></${still ? 'div' : 'button'}>`;
 }
 let bpInfo = false, bpPeek = null;
@@ -9810,9 +9849,9 @@ function styleModalHtml() {
     const CK = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.5 5.5L20.5 6" stroke="#fff" stroke-width="7"/><path d="M4 12.5l5.5 5.5L20.5 6" stroke="#2BB673" stroke-width="3.6"/></svg>';
     return `<div class="lb-modal" data-stymodalbg><div class="lb-mc bp-mc" role="dialog" aria-label="${it.name} blueprint" style="--rc:${rc}"><div class="lb-mc-h"><b>${it.name}</b><small>${rn} Blueprint</small>${X}</div>
       <div class="bp-hero">${itemArt(it, 96)}<button class="lb-i bp-i" data-bpinfo aria-label="More info"><span>i</span></button></div>
-      ${bpInfo ? `<p class="bp-info">Blueprints give no income and can't be worn yet. Build it once you own all ${parts.length} ${nn} ${BP_SLOT[it.slot]}${need === 'ultimate' ? ' (built, not blueprints)' : ''}. It keeps all of them: nothing gets used up.</p>` : ''}
+      ${bpInfo ? `<p class="bp-info">Blueprints give no income and can't be worn yet. Build it once you own all ${parts.length} ${nn} ${BP_SLOT[it.slot]}${need === 'ultimate' ? ' (built, not blueprints)' : ''}. Building uses one copy of each. Spare copies stay yours, up to ${COPY_MAX} of each item.</p>` : ''}
       <p class="bp-need">Items needed to build:</p>
-      <div class="bp-parts">${parts.map(p => { const has = !!S.owned[p.id]; return `<button class="bp-part ${has ? 'got' : 'miss'}" style="--pc:${nc}" data-bppeek="${p.id}" aria-label="${p.name}${has ? ', you have it' : ', still needed'}"><span class="bp-pa">${itemArt(p, 58)}</span><span class="bp-pb">${nn}</span>${has ? `<i class="bp-ck">${CK}</i>` : ''}</button>`; }).join('')}</div>
+      <div class="bp-parts">${parts.map(p => { const has = !!S.owned[p.id]; return `<button class="bp-part ${has ? 'got' : 'miss'}" style="--pc:${nc}" data-bppeek="${p.id}" aria-label="${p.name}${has ? ', you have it' : ', still needed'}"><span class="bp-pa">${itemArt(p, 58)}</span><span class="bp-pb">${nn}</span>${has ? `<i class="bp-ck">${CK}</i>` : ''}${copyPill(p, 'bp')}</button>`; }).join('')}</div>
       <button class="cta" data-bpbuild="${it.id}" ${rdy ? '' : 'disabled'}>Build</button></div>${bpPeekHtml()}</div>`; }
   if (styleModal === 'rename-ok') { const c = nameCost();
     return `<div class="lb-modal" data-stymodalbg><div class="lb-mc sty-mc" role="dialog" aria-label="Change name"><div class="lb-mc-h"><b>Change name?</b>${X}</div>
@@ -11370,7 +11409,8 @@ async function sboxOpenSrv(kind, n, src) {
     d.items.forEach(x => { if (x.pet) { out.push(x.pet === 'egg' ? petEggRes(x.rar, b0 + x.box) : petFoodRes(x.n || 0, b0 + x.box)); st.opened[kind] = (st.opened[kind] || 0) + (x.k === 0 ? 1 : 0); return; }
       const it = itemById(x.id), bp = !!x.bp && !S.owned[it.id];
       if (!x.dup && !S.owned[it.id] && !(S.bp || {})[it.id]) { if (bp) S.bp = Object.assign({}, S.bp, { [it.id]: true }); else S.owned[it.id] = true; S.newItems = [...(S.newItems || []), it.id]; }
-      st.opened[kind] = (st.opened[kind] || 0) + (x.k === 0 ? 1 : 0); out.push({ it, rar: x.rar, dup: x.dup, tk: x.tk, box: b0 + x.box, pity: x.pity, bp }); });
+      if (x.spare) S.copies = Object.assign({}, S.copies, { [it.id]: x.spare });
+      st.opened[kind] = (st.opened[kind] || 0) + (x.k === 0 ? 1 : 0); out.push({ it, rar: x.rar, dup: x.dup, tk: x.tk, box: b0 + x.box, pity: x.pity, bp, spare: x.spare || 0 }); });
     left -= c; b0 += c;
   }
   if (out.some(x => x.pet)) save();
@@ -11412,25 +11452,36 @@ async function itLvUp(it) { if (itLvBusy || !S.owned[it.id] || !it.bonus) return
 async function bpBuild(it) {
   if (bpBusy || !bpHas(it.id) || !bpReady(it)) return; bpBusy = true;
   try {
-    if (SRV_BOX) { const r = await lbCall('sbox_build', { item: it.id }); if (!r.ok) { sfx('denied'); toast(lbNet(r) ? BOX_OFFLINE : lbErr(r)); return; } }
+    let res = null;
+    if (SRV_BOX) { const r = await lbCall('sbox_build', { item: it.id, v: SBOX_V }); if (!r.ok) { sfx('denied'); toast(lbNet(r) ? BOX_OFFLINE : lbErr(r)); return; } res = r.data; }
+    else {   // offline/test: the same rule, worked out here
+      let carried = 0; const used = bpParts(it).map(p => { const left = copiesOf(p) - 1; if (left <= 0) carried += itSpent(p); return { id: p.id, left }; });
+      let lv = 1, pool = carried; while (lv < IT_LV_MAX && pool >= itLvCost(it, lv)) { pool -= itLvCost(it, lv); lv++; } if (lv >= IT_LV_MAX) pool = 0;
+      res = { used, carried, lv, fed: pool }; }
+    const cp = Object.assign({}, S.copies), lvs = Object.assign({}, S.ilv), fed = Object.assign({}, S.ifed);
+    (res && res.used || []).forEach(u => { if (u.left > 0) cp[u.id] = u.left; else { delete cp[u.id]; delete lvs[u.id]; delete fed[u.id]; S.owned[u.id] = false; } });
+    if (res && res.carried > 0) { lvs[it.id] = res.lv; fed[it.id] = res.fed || 0; }
+    S.copies = cp; S.ilv = lvs; S.ifed = fed;
     S.owned[it.id] = true; S.stats.bpBuilt = (S.stats.bpBuilt || 0) + 1; const b = Object.assign({}, S.bp); delete b[it.id]; S.bp = b; styleModal = null; S.equip[it.slot] = it.id; applyLook();
-    sfx('bling'); toast(`${it.name} built! +${Math.round(it.bonus * 100)}% income`); track('build/' + it.id); save(); render(); openTab('style');
+    sfx('bling'); toast(`${it.name} built! +${Math.round(it.bonus * 100)}% income`);   // tokens carry over quietly track('build/' + it.id); save(); render(); openTab('style');
   } finally { bpBusy = false; } }
 // blueprints follow the account: anything the server holds as a blueprint that this save doesn't have yet
 function sboxMine() { if (!SRV_BOX) return Promise.resolve();
   return lbCall('sbox_mine').then(r => { if (!r.ok || !r.data) return; const add = (r.data.bp || []).filter(id => itemById(id) && !S.owned[id] && !(S.bp || {})[id]);
     if (add.length) { S.bp = Object.assign({}, S.bp, ...add.map(id => ({ [id]: true }))); save(); render(); }
     if (r.data.lv && typeof r.data.lv === 'object') { const lv = Object.assign({}, S.ilv); let ch = 0; Object.entries(r.data.lv).forEach(([k, v]) => { if (itemById(k) && v > (lv[k] || 1)) { lv[k] = v; ch = 1; } }); if (ch) { S.ilv = lv; save(); render(); } }
-    if (r.data.fed && typeof r.data.fed === 'object') S.ifed = Object.assign({}, r.data.fed); }); }
+    if (r.data.fed && typeof r.data.fed === 'object') S.ifed = Object.assign({}, r.data.fed);
+    if (r.data.copies && typeof r.data.copies === 'object') { const cp = {}; Object.entries(r.data.copies).forEach(([k, v]) => { if (itemById(k) && S.owned[k]) cp[k] = Math.min(COPY_MAX, v); }); S.copies = cp; save(); render(); } }); }
 function sboxOpen(kind, n) {
   const st = sboxState(), out = [];
   for (let b = 0; b < n; b++) {
     const r = sboxRollBox(kind, st.pity[kind] || 0); if (boxPity(kind)) st.pity[kind] = r.p; st.opened[kind] = (st.opened[kind] || 0) + 1;
     r.rars.forEach((rar, k) => { const pi = petRollItem(kind); if (pi) { out.push(pi === 'food' ? petFoodRes(6 + Math.floor(Math.random() * 9), b) : petEggRes(pi, b)); return; }
       const pool = sboxPool(rar), it = pool[Math.floor(Math.random() * pool.length)];
-      const dup = !!S.owned[it.id] || !!(S.bp || {})[it.id], tk = dup ? SBOX_TOKENS[rar] : 0, bp = !dup && topTier(it);
+      const dup = !!S.owned[it.id] || !!(S.bp || {})[it.id], spare = dup && S.owned[it.id] && copyRar(it) && copiesOf(it) < COPY_MAX ? copiesOf(it) + 1 : 0, tk = dup && !spare ? SBOX_TOKENS[rar] : 0, bp = !dup && topTier(it);
+      if (spare) S.copies = Object.assign({}, S.copies, { [it.id]: spare });
       if (dup) st.tokens += tk; else { if (bp) S.bp = Object.assign({}, S.bp, { [it.id]: true }); else S.owned[it.id] = true; S.newItems = [...(S.newItems || []), it.id]; }
-      out.push({ it, rar, dup, tk, box: b, pity: r.forced === k, bp }); });
+      out.push({ it, rar, dup, tk, box: b, pity: r.forced === k, bp, spare }); });
   }
   return out;
 }
@@ -11496,7 +11547,7 @@ function boxStackUpd() {
 }
 const boxCardHtml = (x, big) => { if (x.pet) return petBoxCard(x, big); const [rn, rc] = RARITY[x.rar];
   const bpLook = x.bp || (x.dup && x.it && x.it.id && !S.owned[x.it.id] && !!(S.bp || {})[x.it.id]);
-  return `<div class="bx-card ${big ? 'big' : ''} ${bpLook ? 'bpc' : ''}" style="--rc:${rc}">${x.dup ? `<span class="bx-c">+${x.tk}</span>` : '<span class="bx-c new">New</span>'}
+  return `<div class="bx-card ${big ? 'big' : ''} ${bpLook ? 'bpc' : ''}" style="--rc:${rc}">${x.spare ? `<span class="bx-c sp">\u00d7${x.spare}</span>` : x.dup ? `<span class="bx-c">+${x.tk}</span>` : '<span class="bx-c new">New</span>'}
     <span class="bx-art">${itemArt(x.it, big ? 92 : 50)}</span><span class="bx-band">${rn}</span>${big ? `<b class="bx-name">${x.it.name}</b>` : ''}</div>`; };
 const boxSorted = res => [...res].sort((a, b) => sboxRank(b.rar) - sboxRank(a.rar));
 const tokenLine = (res, short) => { const t = res.reduce((a, x) => a + x.tk, 0); return t ? `+<b>${fmtN(t)} Style Token${t === 1 ? '' : 's'}</b>${short ? '' : ' from duplicates'}<i hidden><b>${fmtN(sboxState().tokens)}</b></i>` : ''; };   // short: the narrow Received Items window (Build 266)   // Build 261: every box kind
@@ -11536,7 +11587,7 @@ function boxOpenDraw() {
   const { res, kind, i, src } = BOXO, n = res.length, done = i >= n, left = Math.max(0, n - Math.max(0, i + 1));
   const B = BOXES[kind];
   let mid = '';
-  if (i >= 0 && !done) mid = `<div class="bo-one" key="${i}">${boxCardHtml(res[i], true)}<p class="bo-name">${res[i].it.name}</p><p class="bo-res">${res[i].pet ? petResLine(res[i]) : res[i].dup ? `Duplicate · +${res[i].tk} Style Token${res[i].tk === 1 ? '' : 's'}` : res[i].bp ? `New ${RARITY[res[i].rar][0]}! Collect all ${bpProg(res[i].it)[1]} ${RARITY[bpNeed(res[i].it)][0]} ${BP_SLOT[res[i].it.slot]} to build it` : 'New outfit!'}${res[i].pity ? ' · guaranteed' : ''}</p></div>`;
+  if (i >= 0 && !done) mid = `<div class="bo-one" key="${i}">${boxCardHtml(res[i], true)}<p class="bo-name">${res[i].it.name}</p><p class="bo-res">${res[i].pet ? petResLine(res[i]) : res[i].spare ? `Spare copy · ${res[i].spare} of ${COPY_MAX}` : res[i].dup ? `Duplicate · +${res[i].tk} Style Token${res[i].tk === 1 ? '' : 's'}` : res[i].bp ? `New ${RARITY[res[i].rar][0]}! Collect all ${bpProg(res[i].it)[1]} ${RARITY[bpNeed(res[i].it)][0]} ${BP_SLOT[res[i].it.slot]} to build it` : 'New outfit!'}${res[i].pity ? ' · guaranteed' : ''}</p></div>`;
   if (done) mid = `<div class="bo-all c${Math.min(petResGrid(res).length, 3)}">${petResGrid(res).map(x => boxCardHtml(x)).join('')}</div>${tokenLine(res) ? `<p class="bo-tk">${tokenLine(res)}</p>` : ''}`;
   const more = done ? (src === 'shop' ? (boxBuyable(kind) ? `<button class="cta gemcta bo-more" data-sbox-open="${kind}:1" ${S.gems < B.cost ? 'disabled' : ''}>Open 1 more <span class="gemprice">${GEM_MINI}${B.cost}</span></button>` : '')
     : boxOwned(kind) ? `<button class="cta bo-more" data-boxopen="${kind}:1">Open next <small>${boxOwned(kind)} left</small></button>` : '') : '';
@@ -12383,7 +12434,7 @@ function evLive(t = Date.now()) {
 }
 function evNext(t = Date.now()) { const o = TEST && S && S.test && S.test.evOv; if (o && t < o.start) return o;
   const w = evWindowAt(t); return t < w.start ? w : evWindowAt(t + 7 * 86400000); }
-const evUnlocked = () => (S.maxLoc || 0) >= 1 || (S.albums || 0) > 0 || (S.loc || 0) >= 1 || !!(TEST && S.test && S.test.evUnlock);   // test profile only: join before Map 2
+const evUnlocked = () => (S.ntut === 1 && !((S.albums || 0) > 0)) ? !!(TEST && S.test && S.test.evUnlock) : ((S.maxLoc || 0) >= 1 || (S.albums || 0) > 0 || (S.loc || 0) >= 1 || !!(TEST && S.test && S.test.evUnlock));   // test profile only: join before Map 2
 const evFame = () => (TEST && S.test && S.test.evFame != null) ? fameAt(S.test.evFame) : careerProfit();   // Build 206: events use the career's All Profit (outfits + Fame), so the multiplier matches the career exactly
 const evStateNow = () => isEv() ? S : (S.ev && S.ev.state);
 const evStarList = () => (ECON.UPG[EV_LOCS[S.ev.id].id] || []).filter(u => !u[5]);
