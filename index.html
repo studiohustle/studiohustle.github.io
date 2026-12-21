@@ -5681,7 +5681,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 453, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 454, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -5702,7 +5702,7 @@ const TUT = [
       return S.cash >= c ? say('explaining', 'Tap Upgrade. Higher levels earn more.') : say('thinking', `Keep tapping the ${st.name} to earn ${fmt(c)}, then tap Upgrade.`); },
     target: () => { const st = def(S.selected) || tutFirst(); return $('pop').hidden || S.cash < buyPlan(st).cost ? stBtn(st) : $('upBtn'); },
     tap: () => { const st = def(S.selected) || tutFirst(); return $('pop').hidden || S.cash < buyPlan(st).cost; },
-    done: () => S.stats.upgrades > tutBase().upgrades },
+    done: () => S.stats.upgrades > tutBase().upgrades || !isFinite(buyPlan(def(S.selected) || tutFirst()).cost) },
   { text: () => { const st = tutLocked(); if (S.cash >= st.unlock) return say('explaining', `You're ready! Tap ${st.name} to unlock it.`);
       if (ntSkipOffer()) return say('celebrating', "Short on cash? Gems can skip the wait. This one's on me!");
       if (S.ntut === 1 && Date.now() - Math.max(lastStTap, tutShownAt) > 20000) return say('thinking', 'Tap and hold a station to earn faster!');
@@ -5771,6 +5771,8 @@ const TIPS = [
       show: () => S.ntut === 1 && !!(S.ntNew || {})[k] && ntStage() >= +Object.keys(NT_KEYS).find(g => NT_KEYS[g].includes(k)) && (k !== 'shop' || !!$('shopBtn')),
       done: () => !(S.ntNew || {})[k] })),
   { id: 'hype', text: () => say('explaining', 'Hype doubles your income for a while. Make it stronger with the Remote in the Vault.'), show: () => S.stats.lifetime > 2000 && !(S.hypeUntil > Date.now()), target: () => $('hypeBtn').querySelector('.orb'), done: () => S.hypeUntil > Date.now() || sheetKey === 'hype', info: 'Got it' },
+  { id: 'movenudge', dim: true, text: () => say('explaining', `Every station is maxed! Open Career to move up to the ${(LOCATIONS[S.loc + 1] || {}).name}.`),
+    show: () => moveIdle >= 60 && moveNudgeOk(), target: () => tabTile('career'), done: () => sheetKey === 'career' || !moveNudgeOk(), info: 'Got it' },
   { id: 'hypeoff', dim: true, text: () => say('explaining', "Hey, your Hype isn't on! Turn it on to double your earnings."),
     show: () => (S.albums || 0) === 0 && hypeIdle >= 60 && !hypeOn() && !hypeTaught() && Date.now() - (S.hypeNudgeAt || 0) >= 300000,
     target: () => $('hypeBtn').querySelector('.orb') || $('hypeBtn'), done: () => hypeOn() || sheetKey === 'hype', info: 'Got it' },
@@ -5873,7 +5875,15 @@ const TAP_HAND4 = '<span class="tap-hand"><svg viewBox="4 0 64 80"><g transform=
 const TAP_HAND5 = '<span class="tap-hand"><img src="art/tap-glove.webp" alt="" draggable="false"></span>';
 let hypeIdle = 0, lastAct = 0;
 document.addEventListener('pointerdown', () => { lastAct = Date.now(); }, true);
-let wasHype = false;
+let wasHype = false, moveIdle = 0;
+const moveNudgeOk = () => (S.albums || 0) === 0 && !!LOCATIONS[S.loc + 1] && !(S.maxLoc > S.loc) && movePct() >= 100 && !!(S.coach || {}).move1;
+setInterval(() => {
+  const mn = S.moveNudge && S.moveNudge.loc === S.loc ? S.moveNudge : (S.moveNudge = { loc: S.loc, n: 0, at: 0 });
+  if ((S.coach || {}).movenudge) { if (tipNow && tipNow.id === 'movenudge') return;
+    delete S.coach.movenudge; mn.n++; mn.at = Date.now(); moveIdle = 0; return; }
+  if (!moveNudgeOk() || mn.n >= 3 || Date.now() - mn.at < 180000) { moveIdle = 0; return; }
+  if (!!S.onboarded && S.tut >= TUT.length && !document.hidden && $('scrim').hidden) moveIdle++;
+}, 1000);
 // at most 3 reminders, at least 5 minutes apart, and none once the player turns Hype on by themselves 3 times
 const hypeTaught = () => (S.hypeNudges || 0) >= 3 || (S.hypeSelf || 0) >= 3;
 setInterval(() => {
@@ -5938,6 +5948,9 @@ function updateTut() {
   if (ptr.parentNode !== host) host.insertBefore(ptr, host === $('app') ? $('tut') : $('stage').nextSibling);
   const base = host.getBoundingClientRect();
   const pad = 5;
+  { const k = [r.left - base.left, r.top - base.top, r.width, r.height], now = Date.now(), moved = !ptr._k || k.some((v, i) => Math.abs(v - ptr._k[i]) > 2);
+    if (moved || ptr._el !== el) { ptr._k = k; ptr._el = el; ptr._kSince = now; ptr.style.visibility = 'hidden'; clearTimeout(ptr._kT); ptr._kT = setTimeout(updateTut, 150); }   // show it once the target has held still
+    else if (now - ptr._kSince >= 130) ptr.style.visibility = ''; }
   ptr.style.left = (r.left - base.left - pad) + 'px';
   ptr.style.top = (r.top - base.top - pad) + 'px';
   ptr.style.width = (r.width + pad * 2) + 'px';
@@ -6793,6 +6806,7 @@ const CUR = () => isEv() ? '' : '$';   // events use the game's regular money, s
 let EV_COIN = { western: 'tan', island: 'aqua', galaxy: 'lilac' };   // own light colors, so the coin stands out on the blue price buttons   // coin art per event: art/evcoin-<event>-<style>.svg
 const SUFS = ['K', 'M', 'B', 'T', ...Array.from({ length: 26 * 26 }, (_, i) => String.fromCharCode(97 + Math.floor(i / 26), 97 + i % 26))];   // Build 380: aa, ab ... zz
 function fmt(n) {
+  if (!isFinite(n)) return 'MAX';
   if (n < 1000) return CUR() + (n < 10 && n % 1 ? n.toFixed(1).replace(/\.0$/, '') : Math.floor(n));
   const u = SUFS;
   let i = -1; while (n >= 1000 && i < u.length - 1) { n /= 1000; i++; }
