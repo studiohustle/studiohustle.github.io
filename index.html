@@ -4050,6 +4050,29 @@ html .bp-mc .bp-use { color: #4A4470; }
 .bp-use .bp-carry { display: block; color: #1F8A47; font-weight: 800; margin-bottom: 2px; }
 /* Build 455: the ready-to-build dot sits inside the card (the card clips its corners, which cut the dot to a sliver) */
 html .item .bpdot { top: 7px; right: 7px; width: 18px; height: 18px; z-index: 5; box-shadow: 0 1px 2px rgba(0,0,0,.25); }
+/* Build 456: Welcome Back gift */
+.wb-scrim { position: absolute; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 18px;
+  background: radial-gradient(120% 80% at 50% 30%, #6B4BD8 0%, #3B2A8C 55%, #241A5E 100%); animation: wbIn .35s ease-out; }
+@keyframes wbIn { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }
+.wb-card { width: min(340px, 100%); display: flex; flex-direction: column; align-items: center; text-align: center; color: #fff; gap: 14px; }
+.wb-card h2 { font-family: var(--fd, 'Bungee', sans-serif); font-size: 28px; line-height: 1.05; letter-spacing: .5px; margin: 0; text-shadow: 0 3px 0 rgba(0,0,0,.25); }
+.wb-maya { position: relative; width: 190px; height: 190px; display: flex; align-items: flex-end; justify-content: center; }
+.wb-maya img { position: relative; width: 175px; height: auto; filter: drop-shadow(0 6px 10px rgba(0,0,0,.3)); }
+.wb-rays { position: absolute; inset: -30px; border-radius: 50%; background: repeating-conic-gradient(rgba(255,255,255,.13) 0 10deg, transparent 10deg 22deg);
+  -webkit-mask: radial-gradient(circle, #000 35%, transparent 70%); mask: radial-gradient(circle, #000 35%, transparent 70%); animation: wbSpin 14s linear infinite; }
+@keyframes wbSpin { to { transform: rotate(360deg); } }
+.wb-sub { font-size: 16px; line-height: 1.35; margin: 0; color: #E9E3FF; max-width: 290px; } .wb-sub b { color: #FFD93D; }
+.wb-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 18px; margin: 4px 0 6px; }
+.wb-it { position: relative; width: 84px; height: 84px; border-radius: 22px; background: rgba(255,255,255,.14); box-shadow: inset 0 0 0 2px rgba(255,255,255,.18);
+  display: flex; align-items: center; justify-content: center; }
+.wb-ic { display: flex; align-items: center; justify-content: center; }
+.wb-it i { position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); font-style: normal; font-family: var(--fd, 'Bungee', sans-serif); font-size: 14px;
+  background: #14122A; color: #fff; padding: 3px 10px; border-radius: 999px; white-space: nowrap; box-shadow: 0 2px 0 rgba(0,0,0,.25); }
+.wb-go { width: 100%; max-width: 300px; margin-top: 10px; }
+.wb-card h2 { position: relative; z-index: 2; }
+.wb-maya { height: 200px; width: 220px; overflow: visible; }
+.wb-maya img { width: auto; height: 200px; max-width: none; object-fit: contain; }
+.wb-ic .lb-ric.hype { border-radius: 18px; box-shadow: none; border: 0; }
 </style>
 </head>
 <body>
@@ -5683,7 +5706,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 455, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 456, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -7872,6 +7895,38 @@ function lbRwPop(title, items, note, badge) {
       <span class="rw-items ${items.length > 3 ? 'many' : ''}">${items.map(([ic, n]) => `<span class="rw-it"><span class="rw-ic">${lbRewardIc(ic.replace(/^(box:\w+):\d+$/, '$1:1'), items.length > 4 ? 38 : items.length > 3 ? 46 : 58)}</span><i>${ic === 'gems' ? '+' + fmtN(n) : 'x' + n}</i></span>`).join('')}</span></div>
       <p class="rw-note">${note}</p><button class="cta" data-boxpop-x>Collect</button></div></div>`;
   $('boxPop').dataset.fly = items.some(([ic]) => ic === 'gems') ? 'gems' : ''; $('boxPop').hidden = false; sfx('bling');
+}
+// Welcome Back gift: 3+ / 7+ / 14+ days away, measured by the server's clock; one per account and one per device every 7 days
+const WB_DEV = 'sh-wb-at', WB_GAP = 7 * 864e5;
+let wbBusy = false, wbAt = 0;
+const wbDevOk = () => { try { return Date.now() - (+localStorage.getItem(WB_DEV) || 0) >= WB_GAP; } catch (e) { return true; } };
+async function wbCheck(ping) {
+  if (!SRV_BOX || wbBusy || !S || !S.onboarded) return; wbBusy = true; wbAt = Date.now();
+  try {
+    const pg = !!ping || !wbDevOk(), r = await lbCall('wb_check', { ping: pg });
+    const d = r.ok && r.data; if (pg || !d || !(d.days >= 3)) return;
+    // the server has already counted the claim and added the boxes, so pay out now; the card just shows it
+    S.gems += d.gems || 0; if (d.food) petS().food = (petS().food || 0) + d.food;
+    if (d.big) boxGive('big', d.big, 'label'); if (d.small) boxGive('small', d.small, 'label');
+    const now = Date.now(); S.hypeUntil = Math.max(now, S.hypeUntil || 0) + (d.hype_h || 0) * 3600000;   // can go past the Hype cap
+    try { localStorage.setItem(WB_DEV, String(now)); } catch (e) {}
+    track('welcome-back/' + d.tier); save(); render(); wbPop(d.days, d);
+  } finally { wbBusy = false; } }
+setInterval(() => { if (!document.hidden && S && S.onboarded) wbCheck(true); }, 300000);   // still here: keeps "last seen" fresh
+document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - wbAt > 60000) wbCheck(false); });
+function wbPop(days, t) {
+  const old = document.getElementById('wbPop'); if (old) old.remove();
+  const it = [['hype', t.hype_h + 'h'], ['gems', fmtN(t.gems)],
+    ...(t.big ? [['box:big:1', 'x' + t.big]] : []), ['box:small:1', 'x' + t.small], ...(t.food ? [['pfood:0', fmtN(t.food)]] : [])];
+  const el = document.createElement('div'); el.className = 'wb-scrim'; el.id = 'wbPop';
+  el.innerHTML = `<div class="wb-card" role="dialog" aria-label="Welcome back gift">
+    <h2>Welcome back,<br>${esc(S.name || 'New Artist')}!</h2>
+    <div class="wb-maya"><span class="wb-rays"></span><img src="art/maya-celebrating.webp" alt=""></div>
+    <p class="wb-sub">You were away <b>${days} days</b>. Here's a little boost to get you right back in the studio!</p>
+    <div class="wb-grid n${it.length}">${it.map(([ic, n]) => `<span class="wb-it"><span class="wb-ic">${lbRewardIc(ic, 64)}</span><i>${n}</i></span>`).join('')}</div>
+    <button class="cta wb-go" data-wb-claim>Claim</button></div>`;
+  el.querySelector('[data-wb-claim]').addEventListener('click', () => { el.remove(); sfx('bling'); owe('gems', 6); render(); });
+  document.getElementById('app').appendChild(el); sfx('bling');
 }
 function lbWeekPop(w) {   // w: { place, name, color, glyph, xp }
   const rw = lbWeekRw(w.place); if (!rw) return;
@@ -13880,6 +13935,7 @@ function start(data) {
   pass();   // a new month delivers last season's unclaimed rewards
   setTimeout(loadTestAccess, 2500);
   setTimeout(startHeartbeat, 4000);
+  if (S.onboarded) setTimeout(() => wbCheck(false), 2500);   // Build 456: Welcome Back gift, over the Welcome back earnings card
   if (S.onboarded) setTimeout(() => lbLoad(true).then(() => { lbFlush(); lbRefresh(); frLoad(); if (SRV_BOX) sboxSync().then(sboxFlush).then(sboxMine).then(lbRewardsCheck); else lbRewardsCheck(); }), 5000);
   window.addEventListener('online', () => { if (SRV_BOX && S.onboarded) sboxSync().then(sboxFlush); });
   setInterval(() => { if (!document.hidden && S.onboarded) frLoad(); }, 300000);   // Labels: Hype from labelmates, queued XP
