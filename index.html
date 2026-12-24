@@ -4048,6 +4048,8 @@ html .lb-mc-rw .enc-card { margin: 26px 2px 4px; }
 .bx-c.sp { background: #14122A; color: #fff; }
 html .bp-mc .bp-use { color: #4A4470; }
 .bp-use .bp-carry { display: block; color: #1F8A47; font-weight: 800; margin-bottom: 2px; }
+/* Build 455: the ready-to-build dot sits inside the card (the card clips its corners, which cut the dot to a sliver) */
+html .item .bpdot { top: 7px; right: 7px; width: 18px; height: 18px; z-index: 5; box-shadow: 0 1px 2px rgba(0,0,0,.25); }
 </style>
 </head>
 <body>
@@ -5681,7 +5683,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 454, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 455, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -6740,7 +6742,7 @@ const tourNum = n => String(n).split('').map(c => { const [w, h, d] = TOUR_DIG[c
 const IT_LV_MAX = 50, IT_LV_BASE = { common: 1, rare: 2, epic: 5, legendary: 10, ultimate: 15, mythic: 20 };
 const itLv = it => (it && it.bonus && S && S.ilv && S.ilv[it.id]) ? Math.min(IT_LV_MAX, Math.max(1, S.ilv[it.id])) : 1;
 const itBonus = (it, L = itLv(it)) => it && it.bonus ? it.bonus * Math.pow(1.05, L - 1) : 0;
-const itLvCost = (it, L = itLv(it)) => Math.round((IT_LV_BASE[it.rar] || 1) * (1 + (L - 1) / 3));
+const itLvCost = (it, L = itLv(it)) => Math.round((IT_LV_BASE[it.rar] || 1) * (L + 2) * (L + 19) / 60);   // Build 455: base x (1+(L-1)/3) x (1+(L-1)/20), in whole numbers so it rounds exactly like the server
 const bestInSlot = sl => ITEMS.filter(i => i.slot === sl && S.owned && S.owned[i.id]).sort((a, b) => itBonus(b) - itBonus(a))[0];
 const gearMult = () => 1 + SLOTS.reduce((a, [sl]) => { const it = bestInSlot(sl); return a + itBonus(it); }, 0);
 const wearingUlt = () => SLOTS.some(([sl]) => { const it = itemById(S.equip && S.equip[sl]); return it && it.rar === 'ultimate'; });
@@ -11445,13 +11447,15 @@ function itFeedStep(it) { const st = sboxState(), L = itLv(it), cost = itLvCost(
   const now = fed + g, bar = $('itBar'), hv = $('itHave');
   if (bar) { bar.firstElementChild.style.width = (now / cost * 100) + '%'; bar.lastElementChild.textContent = fmtN(now) + '/' + fmtN(cost); bar.classList.remove('bump'); void bar.offsetWidth; bar.classList.add('bump'); }
   if (hv) hv.textContent = fmtN(st.tokens);
-  if (now >= cost) { itFeedStop(); return false; } return true; }
+  if (now >= cost) { itFeedStop(); if (styleModal === 'it:' + it.id) openTab('style'); return false; } return true; }
 function itFeedStop() { if (!itHold) return; clearTimeout(itHold.t); const h = itHold; itHold = null; save();
   if (h.n > 0 && SRV_BOX) lbCall('item_feed', { item: h.it.id, rar: h.it.rar, amount: h.n }).then(r => { if (!r.ok) { toast(lbNet(r) ? BOX_OFFLINE : lbErr(r)); sboxSync && sboxSync(); return; }
     sboxState().tokens = r.data.tokens; S.ifed = Object.assign({}, S.ifed, { [h.it.id]: r.data.fed }); save(); if (styleModal === 'it:' + h.it.id) openTab('style'); });
   else if (styleModal === 'it:' + h.it.id) openTab('style'); }
 document.addEventListener('pointerdown', e => { const f = e.target.closest && e.target.closest('[data-itfeed]'); if (!f) return; e.preventDefault(); itFeedStop();
-  const it = itemById(f.dataset.itfeed); if (!it) return; itHold = { it, n: 0, t: 0 }; if (!itFeedStep(it)) return; let d = 280;
+  const it = itemById(f.dataset.itfeed); if (!it) return;
+  if (itLv(it) < IT_LV_MAX && itFed(it) >= itLvCost(it)) { itLvUp(it); return; }   // already full: this tap is the level up
+  itHold = { it, n: 0, t: 0 }; if (!itFeedStep(it)) return; let d = 280;
   const step = () => { if (!itHold) return; if (!itFeedStep(it)) return; d = Math.max(33, d * 0.76); itHold.t = setTimeout(step, d); };
   itHold.t = setTimeout(step, d); });
 document.addEventListener('pointerleave', e => { if (itHold && e.target.closest && e.target.closest('[data-itfeed]')) itFeedStop(); }, true);
@@ -11477,7 +11481,7 @@ async function bpBuild(it) {
     if (res && res.carried > 0) { lvs[it.id] = res.lv; fed[it.id] = res.fed || 0; }
     S.copies = cp; S.ilv = lvs; S.ifed = fed;
     S.owned[it.id] = true; S.stats.bpBuilt = (S.stats.bpBuilt || 0) + 1; const b = Object.assign({}, S.bp); delete b[it.id]; S.bp = b; styleModal = null; S.equip[it.slot] = it.id; applyLook();
-    sfx('bling'); toast(`${it.name} built! +${Math.round(it.bonus * 100)}% income`);   // tokens carry over quietly track('build/' + it.id); save(); render(); openTab('style');
+    sfx('bling'); toast(`${it.name} built! +${Math.round(it.bonus * 100)}% income`); track('build/' + it.id); save(); render(); openTab('style');
   } finally { bpBusy = false; } }
 // blueprints follow the account: anything the server holds as a blueprint that this save doesn't have yet
 function sboxMine() { if (!SRV_BOX) return Promise.resolve();
