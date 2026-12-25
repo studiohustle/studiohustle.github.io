@@ -4073,6 +4073,19 @@ html .item .bpdot { top: 7px; right: 7px; width: 18px; height: 18px; z-index: 5;
 .wb-maya { height: 200px; width: 220px; overflow: visible; }
 .wb-maya img { width: auto; height: 200px; max-width: none; object-fit: contain; }
 .wb-ic .lb-ric.hype { border-radius: 18px; box-shadow: none; border: 0; }
+/* Build 457: Fan Friday box offers */
+.backer .bub.two { width: 56px; gap: 2px; grid-auto-flow: column; padding: 0 5px; }
+.backer .bub.two .boxart { width: 22px; height: 22px; }
+.bk-say.two { gap: 6px; }
+.bk-say .bk-plus { font-family: var(--fd, 'Bungee', sans-serif); font-size: 20px; opacity: .55; margin: 0 2px; }
+.bk-say .boxart { width: 34px; height: 34px; }
+.bk-say .bk-sep { width: 10px; }
+/* Build 457: two-reward Backer offer: same-size icons, tight spacing */
+html .bk-say.two { gap: 6px; }
+html .bk-say.two .bk-sep { width: 4px; }
+html .bk-say.two .fcoin, html .sheet.float .bk-say.two .fcoin { width: 28px; height: 28px; font-size: 16px; }
+html .bk-say.two > img:not(.boxart), html .sheet.float .bk-say.two > img:not(.boxart) { width: 30px; height: auto; }
+html .bk-say.two .boxart, html .sheet.float .bk-say.two .boxart { width: 28px; height: 28px; }
 </style>
 </head>
 <body>
@@ -5706,7 +5719,7 @@ const ITEMS = (() => { const list = [
     if (it.gems) { it.oldGems = it.gems; it.gems = Math.round(GEAR_PRICE_TOP[pw] * GEAR_SLOT_W[it.slot] / 10) * 10; } });
   return list; })();
 const itemById = id => ITEMS.find(i => i.id === id);
-const BUILD = 456, CONTACT = 'playstudiohustle@gmail.com';
+const BUILD = 457, CONTACT = 'playstudiohustle@gmail.com';
 const tabTile = t => { const b = document.querySelector(`[data-tab="${t}"]`); return b && (b.querySelector('.ticon') || b); };
 // ---------- tutorial: the core loop first, one highlighted action at a time ----------
 // Each step works on whatever map you're on (so Settings > Replay works anywhere) and compares against the numbers when the run
@@ -7146,7 +7159,7 @@ const EVENTS = {
   monday: { name: 'Music Monday', short: 'Crates pay 2x cash and 2x gems, and the daily ad gem limit is doubled', color: '#9BEBC8' },
   tuesday: { name: 'Label Tuesday', short: 'Label XP from play counts double, up to 800 for the day', color: '#BDE38A' },
   wed: { name: 'Studio Sprint', short: 'Race for milestone stars and gems', color: '#FFB3D1' },
-  friday: { name: 'Fan Friday', short: 'The Backer visits 1.5x as often', color: '#8FE3DA' },
+  friday: { name: 'Fan Friday', short: 'Every Backer offer pays double, he visits 1.5x as often, and 1 in 4 of his offers comes with a Small Style Box', color: '#8FE3DA' },
   fans: { name: 'Fan Weekend', short: 'All weekend (Sat + Sun): the Backer visits 2x as often', color: '#8FE3DA' },
   gems: { name: 'Gem Rush', short: 'All weekend: station milestones, ads, the Backer, fans and albums give double gems', color: '#C9B0FF' },
   tour: { name: 'Tour Rush', short: 'All weekend: move up once every station reaches level 90', color: '#A9C1FF' },
@@ -7157,13 +7170,13 @@ const EVENTS = {
 // Build 285: the weekend event (Saturday + Sunday) rotates the three that don't repeat a weekday event: Fan Weekend (Fan Friday covers
 // the Backer) and Crate Party (Music Monday covers crates) are retired.
 const WEEKEND = ['gems', 'hype', 'tour'];
-const EV_TAGS = { monday: ['2× crate cash', '2× crate gems', '2× ad gem limit'], tuesday: ['2× Label XP', 'Albums up to 1,200', 'Donations stay 1:1'], wed: [], friday: ['1.5× Backer visits'],
+const EV_TAGS = { monday: ['2× crate cash', '2× crate gems', '2× ad gem limit'], tuesday: ['2× Label XP', 'Albums up to 1,200', 'Donations stay 1:1'], wed: [], friday: ['2× Backer offers', '1.5× Backer visits', 'Style Boxes from the Backer'],
   fans: ['2× Backer visits'], gems: ['2× milestone gems', '2× ad gems', '2× Backer gems', '2× album gems'],
   tour: ['Move up at level 90'], crates: ['Free crate every 5 min', 'Normal crate payouts'], hype: ['2× Hype time per boost', '+1 h Hype cap', '1 free Hype boost'] };
 // the fine print: limits, what isn't affected, and how it ends
 const EV_NOTE = k => ({
   monday: 'Richer crates: each pays double. They still come every 10 minutes. Daily task and map rewards are unchanged.',
-  friday: 'The Backer drops by 1.5× as often. A Fan Frenzy still brings its own crowd. Ends at midnight, before the weekend event starts.',
+  friday: `Every Backer offer pays double (cash and gems). He drops by 1.5× as often, and about 1 in 4 of his offers adds a Small Style Box, up to ${FRI_BOX_MAX} boxes today. Ends at midnight, before the weekend event starts.`,
   fans: 'Stacks with a Fan Frenzy for 4× fans (they add up, not multiply). More Frenzies add time, not speed.',
   gems: `The ad limit counts ads, not gems, so you get the full doubled amount: up to ${AD_GEM_LIMIT * AD_GEMS * 2} ad gems a day. Backer gem offers are doubled too. Crates, tasks and map rewards are unchanged.`,
   tour: 'Goals you reach this weekend stay reached, even after it ends. Unfinished goals go back to normal size on Monday; the cash you earned stays.',
@@ -9677,6 +9690,8 @@ const backerFigure = (w = 62, h = 83) => miniFigure({ body: '#16141F', trim: '#F
 const CASE_SVG = (w = 26) => `<svg class="case" width="${w}" height="${w * .8}" viewBox="0 0 30 24" aria-hidden="true"><path d="M10 6 V3.5 Q10 2 11.5 2 H18.5 Q20 2 20 3.5 V6" fill="none" stroke="#1B1830" stroke-width="2.4"/><rect x="2" y="6" width="26" height="16" rx="3.5" fill="#3B3552" stroke="#1B1830" stroke-width="2.4"/><path d="M2.5 12.5 H27.5" stroke="#1B1830" stroke-width="1.6" opacity=".55"/><rect x="12.5" y="10.5" width="5" height="4.5" rx="1" fill="#FFD93D" stroke="#1B1830" stroke-width="1.4"/></svg>`;
 const SPARKS = n => Array.from({ length: n }, (_, i) => `<i style="--d:${(i * 0.37) % 1.6}s;--x:${[8, 52, 4, 56, 30, 18, 44][i % 7]}px;--y:${[22, 18, 52, 50, 4, 72, 70][i % 7]}px"></i>`).join('');
 const PLAY_IC = '<svg width="22" height="18" viewBox="0 0 22 18" aria-hidden="true"><rect x="1.5" y="1.5" width="19" height="15" rx="3.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 5.5 L14.5 9 L9 12.5 Z" fill="currentColor"/></svg>';
+const FRI_BOX_MAX = 5, FRI_BOX_ODDS = 0.25;
+const friBoxLeft = () => ev() !== 'friday' ? 0 : Math.max(0, FRI_BOX_MAX - (S.friBox && S.friBox.d === dayKey() ? S.friBox.n : 0));
 const backerRate = () => 1 + (ev() === 'fans' ? 1 : ev() === 'friday' ? 0.5 : 0);
 function backerTick(dt) {
   if (S.ntut === 1 && ntStage() < 3) return;   // Build 430: new players meet the Backer after the first map, with Maya's tip
@@ -9688,11 +9703,11 @@ function backerTick(dt) {
   spawnBacker();
 }
 function spawnBacker() {
-  const gem = Math.random() < vaultFx('gem') / 100;
+  const gem = Math.random() < vaultFx('gem') / 100, bx = friBoxLeft() > 0 && Math.random() < FRI_BOX_ODDS;
   const el = document.createElement('button');
-  el.className = 'backer' + (gem ? ' gemoffer' : ''); el.setAttribute('aria-label', 'The Backer has an offer for you');
-  el.innerHTML = `<span class="bub${gem ? ' gem' : ''}">${gem ? GEM_MINI : COIN_MINI}</span><div class="fig">${backerFigure()}${CASE_SVG()}</div><span class="sparks">${SPARKS(7)}</span>`;
-  el._gem = gem; el._until = Date.now() + BACKER_LIFE;
+  el.className = 'backer' + (gem ? ' gemoffer' : '') + (bx ? ' boxoffer' : ''); el.setAttribute('aria-label', 'The Backer has an offer for you');
+  el.innerHTML = `<span class="bub${gem ? ' gem' : ''}${bx ? ' two' : ''}">${gem ? GEM_MINI : COIN_MINI}${bx ? boxArt('small', 22) : ''}</span><div class="fig">${backerFigure()}${CASE_SVG()}</div><span class="sparks">${SPARKS(7)}</span>`;
+  el._gem = gem; el._box = bx; el._until = Date.now() + BACKER_LIFE;
   const uo = petPerkX('backer', 'offer'); if (uo) { el.classList.add('uni'); el._uo = uo; el.insertAdjacentHTML('beforeend', petChip('backer', pcxs(uo))); }   // an Ultimate Backer pet makes his offers bigger
   stage.appendChild(el); backerEl = el; sfx('doorbell');   // part of the room: same wall spot on every map, and he moves with the room when you drag it
   el.addEventListener('click', e => { e.stopPropagation(); openBacker(); });
@@ -9701,6 +9716,8 @@ function backerLeave() { const el = backerEl; backerEl = null; backerOffer = nul
 function openBacker() {
   if (!backerEl) return;
   if (!backerOffer) { const uo = backerEl._uo || 0; backerOffer = backerEl._gem ? { gems: Math.round(vaultFx('pouch') * (ev() === 'gems' ? 2 : 1) * (1 + uo)), uo } : { cash: Math.max(50, Math.round(skipValue(BACKER_CASH_SECS) * upgFx().fanVal * vaultFx('case') * (1 + uo))), uo }; }   // the amount is fixed when you look at it
+  if (backerOffer && ev() === 'friday' && !backerOffer.fri) { backerOffer.fri = 1; if (backerOffer.gems) backerOffer.gems *= 2; else backerOffer.cash *= 2; }   // Fan Friday: 2x offers
+  if (backerOffer && backerEl._box) backerOffer.box = 1;
   if (!backerEl._met) { backerEl._met = true; S.stats.fans = (S.stats.fans || 0) + 1; S.stats.backer = (S.stats.backer || 0) + 1; }
   openTab('backer');
 }
@@ -9708,9 +9725,10 @@ function payBacker() {
   const o = backerOffer; if (!o || !backerEl) return;
   const k = 1;
   if (o.gems) { S.gems += o.gems * k; owe('gems', o.gems * k); } else { earn(o.cash * k); owe('cash'); }
+  if (o.box && friBoxLeft() > 0) { boxGive('small', 1); const d = dayKey(); S.friBox = { d, n: (S.friBox && S.friBox.d === d ? S.friBox.n : 0) + 1 }; track('backer/box'); } else o.box = 0;
   sfx('claim'); track('backer/' + (o.gems ? 'gems' : 'cash'));
   backerLeave(); closeSheet(); save(); render();
-  toast(o.gems ? `+${o.gems * k} gems from the Backer` : `+${fmt(o.cash * k)} from the Backer`);
+  toast((o.gems ? `+${o.gems * k} gems` : `+${fmt(o.cash * k)}`) + (o.box ? ' and a Small Style Box' : '') + ' from the Backer');
 }
 const myLook = (bt = S.bt) => ({ hs: S.hs || defaultHair(bt), hc: S.hc || HAIR_COLORS[0], fd: S.fd || null, fm: S.fm || null, ph: S.phones !== 'none' });
 // ears only show when the headphones are off (the cups normally sit right where they are)
@@ -10626,9 +10644,9 @@ function openTab(tab) {
     const o = backerOffer; if (!o) return closeSheet();
     const amt = o.gems ? `+${o.gems} gems` : `+${fmt(o.cash)}`;
     openSheet(`<div class="sheet-head"><h2>The Backer</h2>${closeBtn()}</div>
-      <div class="bk-pop ${o.uo ? 'uni' : ''}"><div class="bk-say">${o.gems ? GEM_MINI : COIN_MINI}<b>${o.gems ? o.gems : fmt(o.cash).replace(/^\$/, "")}</b></div>
+      <div class="bk-pop ${o.uo ? 'uni' : ''}"><div class="bk-say${o.box ? ' two' : ''}">${o.gems ? GEM_MINI : COIN_MINI}<b>${o.gems ? o.gems : fmt(o.cash).replace(/^\$/, "")}</b>${o.box ? `<span class="bk-sep"></span>${boxArt('small', 34)}<b>1</b>` : ''}</div>
         <div class="bk-stage"><div class="bk-fig">${backerFigure(96, 128)}${CASE_SVG(40)}</div></div>
-        <p>${o.gems ? 'Free gems for the studio!' : 'Free cash for the studio!'}</p>${o.uo ? petChip('backer', PET_SP[petPerkPet('backer').sp].name + ' bonus ' + pcxs(o.uo)) : ''}</div>
+        <p>${o.box ? (o.gems ? 'Free gems and a Small Style Box!' : 'Free cash and a Small Style Box!') : o.gems ? 'Free gems for the studio!' : 'Free cash for the studio!'}</p>${o.uo ? petChip('backer', PET_SP[petPerkPet('backer').sp].name + ' bonus ' + pcxs(o.uo)) : ''}</div>
       <button class="cta pink bk-claim" data-backer-ad>${S.perks.adFree ? '' : PLAY_IC}Claim</button>`);
   } else if (tab === 'testaccess') {
     if (!TESTG) return closeSheet();
@@ -13262,8 +13280,8 @@ const PET_RAR = ['common', 'rare', 'epic', 'legendary', 'ultimate', 'mythic'];
 const PET_PCT = { common: 0.06, rare: 0.18, epic: 0.54, legendary: 1.62, ultimate: 4.86, mythic: 7.29 };   // Build 362: Eatventure's pet numbers
 // Build 359: pet levels, like Eatventure. Feed Pet Food to raise a pet to Lv 50; each level multiplies its All Profit by 1.05 (x10.9 at Lv 50).
 // Food per level starts at the base and grows by a third of it each level (Ultimate: 103 at Lv 1, about 790 at Lv 21, about 45,000 food from 1 to 50)
-const PET_LV_MAX = 50, PET_LV_X = 1.05, PET_LV_BASE = { common: 4, rare: 10, epic: 20, legendary: 45, ultimate: 103 };
-const petLvOk = r => r in PET_LV_BASE;   // Bassline Jr. (Mythic) grows through his album colours instead
+const PET_LV_MAX = 50, PET_LV_X = 1.05, PET_LV_BASE = { common: 4, rare: 10, epic: 20, legendary: 45, ultimate: 103, mythic: 155 };   // Build 457: Mythic = 1.5x Ultimate
+const petLvOk = r => r in PET_LV_BASE;
 const petLvCost = (r, L) => Math.round(PET_LV_BASE[r] * (1 + (L - 1) / 3));
 const PET_HATCH = { common: 100, rare: 300, epic: 900, legendary: 2700, ultimate: 8100, mythic: 24300 };   // Eatventure's Feed to hatch
 const pcx = x => Math.round(x * 100) + '%';
@@ -13277,7 +13295,7 @@ const PET_PERKS = {
     txt: (x, r) => `Collects bonus coins ${x ? 'within ' + x + 's' : 'instantly'}${PET_PERKS.collect.bonus[r] ? `, worth +${pcx(PET_PERKS.collect.bonus[r])}` : ''}` },
   food: { fx: [0.1, 0.25, 0.5, 0.75, 1, 1.25], txt: x => `+${pcx(x)} Pet Food` },
   // Build 354: Bassline Jr.'s own perk (Mythic only): away earnings at 100%, +4h away time, collects bonus coins instantly
-  steady: { fx: [0, 0, 0, 0, 0, 4], txt: () => 'Slow & Steady: away earnings at 100%, +4h away time, collects bonus coins instantly' },
+  steady: { fx: [0, 0, 0, 0, 0, 4], txt: () => 'Away earnings at 100%, +4h away time, collects bonus coins instantly' },
 };
 const PET_SP = {
   chick: { name: 'Chick', home: 'common', perk: 'backer' },
@@ -13311,7 +13329,7 @@ const petEggSlot = r => [0, 1].find(i => petEggEq(i) === r);
 function petEqClean() { const p = petS(); p.eq = p.eq.map((k, i) => !k ? null : k.startsWith('egg:') ? ((p.eggs[k.slice(4)] || 0) > 0 ? k : null) : p.have[k] > 0 ? k : null); }
 // Build 360: Bassline Jr. gains a level every 2 albums dropped with him in a pet slot (the same count that unlocks his colors)
 const BASS_LV_EVERY = 2, bassLv = () => Math.min(PET_LV_MAX, 1 + Math.floor(((S && S.dex && S.dex.ba) || 0) / BASS_LV_EVERY));
-const petLv = k => { const p = S && S.pet, q = petParse(k); if (q && q.sp === 'bassjr') return bassLv(); return q && petLvOk(q.r) ? Math.min(PET_LV_MAX, Math.max(1, (p && p.lv && p.lv[k]) || 1)) : 1; };
+const petLv = k => { const p = S && S.pet, q = petParse(k); return q && petLvOk(q.r) ? Math.min(PET_LV_MAX, Math.max(1, (p && p.lv && p.lv[k]) || 1)) : 1; };
 const petPct = (q, L = petLv(q.k)) => PET_PCT[q.r] * Math.pow(PET_LV_X, L - 1);
 const petPctTxt = x => '+' + Math.round(x * 100).toLocaleString('en-US') + '%';
 const petIncome = () => { if (!S || !S.pet) return 0; return [0, 1].reduce((a, i) => { const q = petEq(i); return a + (q ? petPct(q) : 0); }, 0); };   // Build 362: both pets add their All Profit; Pet 2 also gives its perk
@@ -13624,7 +13642,7 @@ function petModalHtml() {
       return here ? `<button class="pslotb rm" data-petequip="${i}|${q.k}" aria-label="Remove from Pet ${i + 1}"><b>Remove</b></button>` : `<button class="pslotb ${i ? 'pk' : 'inc'}" data-petequip="${i}|${q.k}"><b>Pet ${i + 1}</b><small>${i ? 'Perk' : 'Income'}</small></button>`; };
     const lvOk = petLvOk(q.r) && kind === 'pet', L = petLv(q.k), max = L >= PET_LV_MAX, c = max ? 0 : petLvCost(q.r, L), fed = Math.min(p.lvFed[q.k] || 0, c), full = !max && fed >= c;
     const dg = max ? 0 : (petPct(q, L + 1) - petPct(q, L)) * 100, gain = max ? '' : `<em>+${dg < 1 ? dg.toFixed(1) : Math.round(dg)}%</em>`;
-    const bj = q.sp === 'bassjr', bn = ((S.dex && S.dex.ba) || 0) % BASS_LV_EVERY;
+    const bj = false, bn = ((S.dex && S.dex.ba) || 0) % BASS_LV_EVERY;
     const lvUi = `<p class="plv-st">${petPctTxt(petPct(q, L))} All Profit ${lvOk && full ? gain : ''}</p><p class="plv-pk">${petPerkTxt(q)}<small>Pet 2 perk</small></p>` + (bj ? `<div class="pf-lab">Drop albums with him to level up</div><div class="pf-bar"><i style="width:${max ? 100 : bn / BASS_LV_EVERY * 100}%"></i><span>${max ? 'MAX' : bn + '/' + BASS_LV_EVERY + ' albums'}</span></div><div class="plv-gap"></div>` : '') + (!lvOk ? '' : `
       <div class="pf-lab">Feed to level up</div><div class="pf-bar" id="pfBar"><i style="width:${max ? 100 : fed / c * 100}%"></i><span>${max ? 'MAX' : fed.toLocaleString('en-US') + '/' + c.toLocaleString('en-US')}</span></div>
       ${max ? '' : `<div class="pf-have">${petFoodImg(26, 'inl')}<b id="pfHave">${fmtN(p.food)}</b></div>`}`);
